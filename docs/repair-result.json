@@ -1,0 +1,60 @@
+{
+  "before": {
+    "essay": {
+      "words": 353,
+      "placed": 291,
+      "unplaced": 62
+    }
+  },
+  "blocked": "preflight",
+  "choices": [
+    {
+      "height": 188.0,
+      "errors": []
+    },
+    {
+      "height": 220.0,
+      "errors": []
+    },
+    {
+      "height": 275.0,
+      "errors": [
+        "text_collision",
+        "text_collision"
+      ]
+    },
+    {
+      "height": 160.0,
+      "errors": [
+        "overset"
+      ]
+    },
+    {
+      "height": 125.0,
+      "errors": [
+        "overset"
+      ]
+    }
+  ],
+  "repair": {
+    "revision": "35d30478d373e6b433d787079ee3e7796ef67c4dc1925bd3db64225669506b44",
+    "edits": [
+      {
+        "kind": "item",
+        "id": "last",
+        "set": {
+          "h": 188.0
+        }
+      }
+    ]
+  },
+  "after": {
+    "essay": {
+      "words": 353,
+      "placed": 353,
+      "unplaced": 0
+    }
+  },
+  "original_revision_restored": true,
+  "pdf_sha256": "4c24001396464e3ecf2fd19d5e5ff7908fd051c115a1f167cbe46c3a52bdb267"
+}

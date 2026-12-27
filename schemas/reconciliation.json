@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "kernfinch.reconciliation/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "project": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Project",
+      "type": "string"
+    },
+    "folio_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Folio Sha256"
+    },
+    "citations": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "title": "Citations",
+      "type": "object"
+    },
+    "notes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "format",
+    "project",
+    "folio_sha256",
+    "citations"
+  ],
+  "title": "Decisions",
+  "type": "object"
+}

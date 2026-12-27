@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernfinch · Publishing</title>
+<style>
+:root{--pine:#123e34;--ink:#132f28;--line:#d7dcd4;--muted:#54655e;--paper:#faf9f5;--gold:#ae642a;--white:#fff;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header>div{width:min(1440px,93%);margin:auto}header{background:#102f29;color:#f8f9f2}
+header>div,.row,.tabs,.tools,.nav,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{height:68px;flex-wrap:nowrap}.push{margin-left:auto}.version{border-left:1px solid #ffffff40;padding-left:19px;color:#dfd9b6;font-size:13px}
+button,input,select,textarea,.btn{font:inherit;border-radius:6px;padding:9px 13px;border:1px solid #cbd4cd;background:white;color:var(--ink);max-width:100%}
+button,.btn,a{cursor:pointer;font-weight:530;text-decoration:none;color:var(--pine)}
+button:hover,.btn:hover,.tabs button.on{background:#e5efe8;border-color:#7b9e8e}
+button:disabled{opacity:.48;cursor:default}
+.primary,.primary:hover{background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover{background:#27594b}
+button:focus-visible,a:focus-visible{outline:3px solid #d1a754}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(32px,4vw,52px)/1.08 var(--serif);letter-spacing:-1.2px}h2{font-size:29px}
+h3{font-size:15px;line-height:1.3}small,.muted,p,label{color:var(--muted)}p{margin:9px 0}
+.tag,.flag{font-size:11px;font-weight:640;letter-spacing:1.7px;text-transform:uppercase;color:#78623c}.flag{letter-spacing:.7px;color:#dfd9b6;white-space:nowrap}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:44px 0 30px}.intro .tag{margin-bottom:12px}
+.stats{display:flex;gap:34px;padding-right:10px}.stats b{display:block;font:34px var(--serif)}.stats span{font-size:12px;color:var(--muted)}
+.tools{border-top:1px solid var(--line);padding:20px 0}.tools input{width:min(308px,100%)}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px clamp(12px,1.8vw,30px);padding:8px 0 48px}
+.card{text-align:left;display:flex;align-items:stretch;flex-direction:column;padding:0;border:none;background:transparent;gap:6px}
+.card:hover{background:transparent}.card:hover img{transform:translateY(-6px)}
+.shelf{padding:24px 14%;display:flex;align-items:center;justify-content:center;border-radius:8px;margin-bottom:8px;aspect-ratio:.85}
+.shelf img{display:block;width:100%;box-shadow:0 10px 17px #0f251f28,1px 2px 4px #0f251f38;transition:transform .2s}
+.card h3{font:normal 21px/1.14 var(--serif);letter-spacing:-.25px}.card small{font-size:12px}.card .meta{margin-top:auto;padding-top:8px;gap:5px;font-size:12px;color:#52645e;align-items:flex-start;flex-direction:column}
+.dot{display:inline-block;border-radius:10px;background:#337357;width:7px;height:7px}.chip{border-radius:20px;color:#235143;background:#e1eee5;padding:4px 10px;font-size:12px}
+.meta .chip{padding:2px 8px;font-size:11px}
+.nav{margin:26px 0 18px}.nav select{max-width:min(330px,100%)}
+.tabs{border-bottom:1px solid var(--line);gap:6px;margin:16px 0 22px}
+.tabs button{border-radius:0;background:none;border:0;padding:12px 13px;border-bottom:3px solid transparent}
+.tabs button.on{background:transparent;border-bottom-color:var(--pine)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:20px;align-items:start;margin-bottom:44px}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:19px;min-width:0}
+.panel>*+*{margin-top:14px}.panel>h3{margin-top:0}
+.panel label{display:block;font-size:12px}.panel select,.panel input,.panel textarea{display:block;width:100%;margin-top:4px;color:var(--ink);font-size:14px}.panel input[type=checkbox]{display:inline;width:auto}
+.board{background:#e4e7e1;border-radius:9px;padding:12px 14px 24px;min-width:0}.board .row{margin-bottom:16px;justify-content:center}
+.stage{display:flex;align-items:flex-start;justify-content:center;min-height:310px;gap:2px}
+.leaf{position:relative;width:49.6%;box-shadow:0 3px 9px #0d322d26}
+.leaf img{width:100%;display:block}.frame{position:absolute;padding:0;min-height:7px;background:#79cae029;border:1px dashed #148196;border-radius:0;cursor:grab;touch-action:none}.frame.chosen{background:#f6bf4c57;border:2px solid #ba6917;z-index:2}
+.scroller{max-height:70vh;overflow:auto}.note{padding:14px 0;border-top:1px solid var(--line)}.note p{font-size:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.thumb{width:135px;height:112px;object-fit:contain;background:#f3f4f0}.asset{margin-bottom:15px;overflow-wrap:anywhere}.asset .thumb{border-radius:5px}
+.swatch{height:24px;flex:1;border-radius:3px}code{display:block;overflow-wrap:anywhere;font-size:11px;color:#64766e}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#153a31;color:white;border-radius:7px;padding:15px 22px;z-index:20;max-width:90%;box-shadow:0 2px 16px #051d1c25}#message:empty{display:none}
+.busy main{pointer-events:none;opacity:.7}.busy{cursor:progress}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:16px}.prod img{width:100%;border:1px solid var(--line);background:#f0f2ec;object-fit:contain;height:235px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+@media(max-width:1050px){.gallery{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:minmax(0,1fr) 272px}.stats{gap:17px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.intro{flex-wrap:wrap;margin-top:25px}.gallery{grid-template-columns:repeat(2,1fr)}.tools .push{margin-left:0}.scroller{max-height:none}.version{font-size:11px;padding-left:8px}.board{padding:8px}.frame{min-height:6px}.tabs{gap:0}.tabs button{padding:9px}.prod{grid-template-columns:1fr}}
+.story{position:absolute;pointer-events:none;outline:1px dashed #087569b0}.story .grip{position:absolute;pointer-events:auto;top:-9px;left:-10px;padding:0;background:#075f54;color:white;border:1px solid #fff;width:23px;height:23px;touch-action:none;cursor:move}.story .size{left:auto;top:auto;right:-10px;bottom:-9px;cursor:nwse-resize}
+</style></head>
+<body><header><div><!--KERNFINCH--><span class="version">Publishing &nbsp; / &nbsp; <!--VERSION--></span><span class="push flag" id="mode"></span></div></header>
+<main id="main"></main><div id="message" role="status"></div>
+<script>
+const DATA=/*CATALOG*/;
+const $=id=>document.getElementById(id),main=$('main'),books=DATA.books,live=location.protocol==='http:';
+$('mode').textContent=live?'●  Local editor':'Offline proofs';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const copy=x=>JSON.parse(JSON.stringify(x));
+const opt=(value,label,selected)=>'<option value="'+esc(value)+'" '+(selected==value?'selected':'')+'>'+esc(label)+'</option>';
+const opts=(values,selected)=>values.map(x=>opt(x,x,selected)).join('');
+const base=b=>'books/'+b.id+'/'+b.current+'/';
+const link=(file,name)=>'<a class="btn" target="_blank" rel="noopener" href="'+file+'">'+esc(name)+' ↗</a>';
+let b,dir,design,settings,spread,page,tab,preview={},options=[],slot,selected=null,dirty=false,timer,work=false,placements;
+function say(text,delay=5000){clearTimeout(timer);$('message').textContent=text;if(delay)timer=setTimeout(()=>say('',0),delay)}
+function home(){
+ const brands=[...new Set(books.map(v=>v.brand.imprint))],counts=[books.length,brands.length,books.reduce((n,v)=>n+v.spread.count,0),books.length*4];
+ main.innerHTML='<div class="intro"><div><div class="tag">Publishing workspace</div><h1>Book library</h1></div><div class="stats">'+counts.map((n,i)=>'<div><b>'+n+'</b><span>'+['Titles','Imprints','Interior pages','Edition proofs'][i]+'</span></div>').join('')+'</div></div>'+
+ '<div class="tools"><input id="query" type="search" placeholder="Find a title or template" aria-label="Search"><select id="imprint" aria-label="Imprint">'+opt('','All imprints')+opts(brands)+'</select><select id="status" aria-label="Status">'+opt('','All statuses')+opt('native','InDesign checked')+opt('review','Review suggested')+opt('draft','Draft brand')+'</select><small class="push">Select a book to open its workspace</small></div><div class="gallery" id="gallery"></div>';
+ function show(){
+ const visible=books.filter(v=>(!$('imprint').value||v.brand.imprint===$('imprint').value)&&(!$('status').value||({native:v.native,review:v.review.notes.length,draft:!v.brand.approved})[$('status').value])&&[v.title,v.brand.imprint,v.template].join(' ').toLowerCase().includes($('query').value.toLowerCase()));
+ $('gallery').innerHTML=visible.map(v=>'<button class="card" onclick="openBook('+books.indexOf(v)+')"><div class="shelf" style="background:'+esc(v.briefColor)+'15"><img alt="" src="'+base(v)+'cover.webp"></div><small>'+esc(v.brand.imprint)+'</small><h3>'+esc(v.title)+'</h3><div class="meta"><span>'+v.spread.count+' pp &nbsp;·&nbsp; '+esc(v.template)+'</span><span class="chip">'+(v.native?'InDesign ✓':'Proof')+(v.scope?' · '+esc(v.scope):'')+'</span></div></button>').join('')||'<p>No matching titles.</p>';
+ }
+ $('imprint').onchange=$('status').onchange=$('query').oninput=show;show()
+}
+function leave(){return !dirty||confirm('Discard this unsaved design?')}
+function openBook(index){
+ if(!leave())return;
+ b=books[index];dir=base(b);design=copy(b.design);settings=copy(b.production.settings);spread=copy(b.spread);
+ page=Object.keys(spread.pages).map(Number).find(n=>spread.pages[n].kind==='chapter')||Math.min(2,spread.count);tab='Spread';selected=null;slot=Object.keys(b.assets.slots)[0];options=[];dirty=false;preview={};placements=b.assets.placements;
+ draw()
+}
+function go(name){tab=name;selected=null;if(name=='Review')page=Math.min(page,Math.max(b.spread.count,b.review.previous));if(name=='Spread'){page=Math.min(page,spread.count);if(dirty&&!preview[page]){update(design,page);return}}draw()}
+function draw(){
+ main.innerHTML='<div class="nav"><button onclick="if(leave()){dirty=false;home()}">← Library</button><select aria-label="Switch title" onchange="openBook(+this.value)">'+books.map((v,i)=>opt(i,v.title,books.indexOf(b))).join('')+'</select><small>Revision '+Number(b.current)+(dirty?' · unsaved':'')+'</small><div class="push row">'+(live?'<button onclick="openBook(books.indexOf(b))">Reset</button><button class="primary" onclick="save()">Build revision</button>':'<small>Open the local editor to make changes</small>')+'</div></div>'+
+ '<div class="row"><h2>'+esc(b.title)+'</h2><span class="chip">'+esc(b.brand.imprint)+'</span><small>'+esc(b.style)+(b.scope?' · '+esc(b.scope):'')+' · '+(b.brand.approved?'Approved brand':'Draft brand')+'</small></div>'+
+ '<div class="tabs">'+['Spread','Art director','Assets','Review','Production','History'].map(x=>'<button class="'+(x==tab?'on':'')+'" onclick="go(\''+x+'\')">'+x+'</button>').join('')+'</div><div id="work"></div>';
+ ({Spread:editor,'Art director':director,Assets:assets,Review:review,Production:production,History:historyPanel})[tab]()
+}
+async function api(action,extra={}){
+ if(!live){say('Open the local editor to use this action.');return}
+ if(work)return;
+ work=true;document.body.classList.add('busy');say(action==='measure'?'Checking the sheet…':action==='inspect'?'Verifying the print pair…':action==='repair'?'Testing reflow against the entire book…':action==='cover'?'Building draft cover…':action==='direct'?'Composing three alternatives…':action==='preview'?'Recomposing pages…':'Checking and building all four editions…',0);
+ try{
+ const r=await fetch('publishing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id:b.id,current:b.current,checksum:b.checksum,design,binding:settings,page,...extra})});
+ const data=await r.json();if(!r.ok)throw new Error(data.message||'Review the layout settings.');say('');return data
+ }catch(e){say(e.message,9000)}finally{work=false;document.body.classList.remove('busy')}
+}
+async function save(){let result=await api('save',{native:$('native')?.checked||false,preserve_pages:!!($('native')?.checked&&$('preserve')?.checked)});if(result?.ok){dirty=false;location.hash=b.id;location.reload()}}
+async function restore(target){if(!leave())return;let result=await api('restore',{target});if(result?.ok){dirty=false;location.hash=b.id;location.reload()}}
+async function update(candidate,n=page,focus=null,cover=null){
+ const r=await api('preview',{design:candidate,page:n});
+ if(!r)return;
+ if(!r.ok){say('Preflight failed. Review the page positions.');return}
+ if(cover)Object.assign(settings,cover);design=candidate;preview=r.images;spread=r.spread;placements=r.art;page=Math.min(n,spread.count);dirty=true;selected=focus;tab='Spread';draw();
+ say(spread.count+' pages · '+r.flags+' flagged lines · '+Object.keys(r.moved).length+' moved references')
+}
+function change(fn,focus=null){
+ let copyDesign=copy(design);copyDesign.edits??={pages:{},locks:{},pictures:{},breaks:{},links:{}};fn(copyDesign.edits,copyDesign);update(copyDesign,page,focus)
+}
+function nav(count,review=false){
+ return '<div class="row"><button aria-label="Previous" onclick="jump('+(review?page-1:page-page%2-2)+')">←</button><label>Page <input style="width:75px" min="1" max="'+count+'" type="number" value="'+page+'" onchange="jump(+this.value)"> / '+count+'</label><button aria-label="Next" onclick="jump('+(review?page+1:page-page%2+2)+')">→</button></div>'
+}
+function jump(n){page=Math.max(1,Math.min(Math.trunc(n)||1,tab=='Review'?Math.max(b.spread.count,b.review.previous):spread.count));selected=null;if(tab=='Spread'&&dirty)update(design,page);else draw()}
+function panel(content){return '<aside class="panel">'+content+'</aside>'}
+function templateSelect(value){return Object.values(DATA.templates).map(x=>opt(x.key,x.name,value)).join('')}
+function leaf(n){
+ const q=spread.pages[n];if(!q)return '';
+ const W=spread.width+2*spread.bleed,H=spread.height+2*spread.bleed;
+ let frames=live?Object.entries(q.parts||{}).map(([key,f])=>'<button class="frame '+(selected?.key===key&&selected?.n===n?'chosen':'')+'" data-n="'+n+'" data-key="'+esc(key)+'" title="'+esc(key)+' · page '+n+'" style="left:'+100*(f.x+spread.bleed)/W+'%;top:'+100*(f.y+spread.bleed)/H+'%;width:'+100*f.w/W+'%;height:'+100*f.h/H+'%"></button>').join(''):'';
+ return '<div class="leaf"><img alt="Page '+n+'" draggable="false" src="'+(preview[n]||dir+'page-'+n+'.webp')+'">'+frames+storyFrame(n,q.story)+'</div>'
+}
+function modify(n,key,part){change(ed=>{(ed.pages[n]??={})[key]=part},part?{n,key}:null)}
+function drag(el){
+ const n=+el.dataset.n,key=el.dataset.key;
+ el.onpointerdown=ev=>{
+ ev.preventDefault();el.setPointerCapture(ev.pointerId);
+ const start=spread.pages[n].parts[key],area=el.parentNode.getBoundingClientRect(),scale=(spread.width+2*spread.bleed)/area.width;
+ el.onpointermove=m=>el.style.transform='translate('+(m.clientX-ev.clientX)+'px,'+(m.clientY-ev.clientY)+'px)';
+ el.onpointerup=up=>{
+ el.onpointermove=null;el.style.transform='';selected={n,key};
+ const dx=up.clientX-ev.clientX,dy=up.clientY-ev.clientY;
+ if(Math.abs(dx)+Math.abs(dy)>2)modify(n,key,{...start,x:Math.round(start.x+dx*scale),y:Math.round(start.y+dy*scale)});
+ else editor()
+ }}
+ el.onkeydown=ev=>{if(ev.key==='Enter'){selected={n,key};editor()}}
+}
+function field(label,id,v,step='.1'){return '<label>'+esc(label)+'<input id="'+id+'" type="number" step="'+step+'" value="'+(v??'')+'"></label>'}
+function editor(){
+ const start=page-page%2,locked=design.edits?.locks?.[start],target=spread.pages[page];
+ const part=selected&&spread.pages[selected.n]?.parts?.[selected.key];
+ let tools='<h3>Page '+page+' · '+esc(target.kind)+'</h3><p>'+esc(design.template.name)+' · '+design.template.parts.columns+' column layout</p>';
+ if(live){
+ tools+='<p>Drag a marked frame or select it to edit its dimensions in points.</p>';
+ tools+=storyTools(target.story);
+ if(part)tools+='<h3>'+esc(selected.key)+' · page '+selected.n+'</h3><div class="pair">'+['x','y','w','h'].map(k=>field(k.toUpperCase(),k,part[k])).join('')+'</div><label>Color<select id="color">'+opts(['ink','accent','rule','gilt','pale'],part.color)+'</select></label>'+(part.kind==='label'?'<input aria-label="Label text" id="copy" value="'+esc(part.text)+'">':'')+'<div class="row"><button id="apply">Apply</button><button id="remove">Remove</button></div>';
+ if(target.parts)tools+='<div class="row"><button id="add">+ Label</button><button id="rule">+ Rule</button><button onclick="change(e=>delete e.pages[page])">Use parent</button></div>';
+ if(spread.locks[start])tools+='<button id="lock">'+(locked?'Unlock':'Lock')+' pages '+start+'–'+(start+1)+'</button>';
+ if(spread.breaks[start]?.length)tools+='<label>Paragraph break<select id="break">'+opt('','Choose an alternative')+spread.breaks[start].map((v,i)=>opt(i,v.label)).join('')+'</select></label>';
+ tools+='<hr><label>Section<select id="section">'+Object.entries(spread.headings).map(([k,v])=>opt(k,v)).join('')+'</select></label><label>Section layout<select id="layout">'+opt('','Inherit book')+templateSelect('')+'</select></label><button id="sectionChange">Recompose section</button>';
+ }else tools+='<p>Frame editing, paragraph breaks and spread locks are available in the local editor.</p>';
+ $('work').innerHTML='<div class="grid"><div class="board">'+nav(spread.count)+'<div class="stage">'+leaf(start)+leaf(start+1)+'</div></div>'+panel(tools)+'</div>';
+ document.querySelectorAll('.frame').forEach(drag);
+ if(!live)return;
+ $('stories').onchange=ev=>{showStories=ev.target.checked;editor()};
+ document.querySelectorAll('.story button').forEach(dragStory);
+ if($('story-apply')){
+ $('story-apply').onclick=()=>setStory(page,{...target.story,...Object.fromEntries(['x','y','w','h','leading','shift'].map(k=>[k,$('story-'+k).value===''?(k==='shift'?0:null):+$('story-'+k).value]))});
+ $('story-clear').onclick=()=>change(ed=>{if(ed.stories)delete ed.stories[target.story.section]})
+ }
+ if(part){
+ $('apply').onclick=()=>modify(selected.n,selected.key,{...part,...Object.fromEntries(['x','y','w','h'].map(k=>[k,+$(k).value])),color:$('color').value,text:$('copy')?.value??part.text});
+ $('remove').onclick=()=>change(ed=>{let p=ed.pages[selected.n]??={};if(design.builder.components[selected.key])p[selected.key]=null;else delete p[selected.key]})
+ }
+ if(target.parts)for(let type of ['add','rule'])$(type).onclick=()=>modify(page,'local'+Date.now(),{kind:type=='add'?'label':'rule',text:type=='add'?b.brand.imprint:'',color:'accent',x:spread.width/2-95,y:10,w:190,h:type=='add'?12:1,size:8,mirror:false});
+ if($('lock'))$('lock').onclick=()=>change(ed=>{if(locked)delete ed.locks[start];else ed.locks[start]=spread.locks[start]});
+ if($('break'))$('break').onchange=ev=>{const v=spread.breaks[start][ev.target.value];if(v)change(ed=>ed.breaks[v.source]=v.lines)};
+ $('section').onchange=()=>$('layout').value=design.sections[$('section').value]?.key||'';$('section').onchange();
+ $('sectionChange').onclick=()=>change((e,d)=>{const k=$('section').value,t=$('layout').value;if(t)d.sections[k]=DATA.templates[t];else delete d.sections[k]})
+}
+function director(){
+ let left='<div class="panel"><h2>Art director</h2><p>'+esc(b.style)+' · '+esc(b.brand.imprint)+'</p><div class="row">'+b.colors.map(c=>'<div class="swatch" title="'+esc(c)+'" style="background:'+esc(c)+'"></div>').join('')+'</div><label>Editorial brief<textarea id="brief" rows="4" maxlength="1800">'+esc(b.brief)+'</textarea></label><div class="pair"><label>Template<select id="base">'+opt('','Choose from brief')+templateSelect(design.template.key)+'</select></label><label>Engine<select id="engine">'+opt('rules','Local rules',b.engine)+opt('apple','Apple Intelligence',b.engine)+'</select></label></div><button class="primary" id="generate" '+(live?'':'disabled')+'>Compare three directions</button><p>The on-device model receives only the brief and template names. Each direction is measured with this manuscript and imprint. The ranking favors fewer flagged lines, low-resolution images, moved references and page changes.</p></div>';
+ const parts=design.template.parts;
+ $('work').innerHTML='<div class="grid"><div>'+left+'<div id="choices"></div></div>'+panel('<img style="width:100%" src="'+dir+'cover.webp" alt="Current proof"><h3>'+esc(design.template.name)+'</h3><p>'+esc(parts.opener)+' opening · '+esc(parts.divider)+' rule · '+esc(parts.alignment)+' aligned</p><p>'+esc(b.assets.fonts.r.name)+' / '+esc((b.assets.fonts.display||b.assets.fonts.b).name)+'</p>')+'</div>';
+ function choices(){
+ $('choices').innerHTML=options.map((v,i)=>'<div class="panel" style="margin-top:12px"><div class="row"><h3>'+esc(v.name)+' · '+esc(v.design.template.name)+'</h3>'+(v.recommended?'<span class="chip">Recommended</span>':'')+'</div><p>'+esc(v.reason)+'</p><small>'+esc(v.design.template.parts.opener)+' opening · '+v.design.template.parts.columns+' columns · '+esc(v.design.template.parts.divider)+' divider · '+esc(v.cover.motif)+' cover '+esc(v.cover.artwork)+'</small>'+(v.ok?'<div class="row">'+v.pages+' pp · '+v.flags+' flags · '+v.moved+' moved · '+v.low+' low resolution<button class="push" onclick="update(options['+i+'].design,'+v.first+',null,options['+i+'].cover)">Try in spread</button></div>':'<p>'+esc(v.error)+'</p>')+'</div>').join('')
+ }
+ choices();$('generate').onclick=async()=>{
+ let data=await api('direct',{brief:$('brief').value,engine:$('engine').value,template:$('base').value||null});
+ if(data){options=data.options;choices()}
+ }
+}
+function place(n){const dest=Math.min(n,spread.count);if(dirty)update(design,dest);else{page=dest;go("Spread")}}
+function assets(){
+ const {images,slots,fonts}=b.assets,keys=Object.keys(images).filter(k=>k!='logo');
+ const used=k=>placements.filter(v=>(design.edits?.links?.[v.key]?.asset||v.key)==k);
+ let cards=Object.entries(images).map(([k,v])=>'<section class="panel asset"><div class="row"><img class="thumb" src="'+dir+'art-'+v.sha256+'.webp" alt=""><div><h3>'+esc(k)+'</h3><small>'+v.width+' × '+v.height+' px</small><code>'+v.sha256.slice(0,18)+'</code></div></div><div class="row">'+(used(k).map(u=>'<button onclick="place('+u.page+')">p. '+u.page+' · '+u.ppi+' ppi · '+esc(u.fit)+'</button>').join('')||'<small>No interior placements</small>')+'</div><small>Placement history</small>'+b.history.map(h=>'<div>Rev '+Number(h.number)+' · '+(h.placements.filter(v=>(h.slots[v.key]||v.key)==k).map(v=>'p. '+v.page).join(', ')||'—')+'</div>').join('')+'</section>').join('');
+ let tools='<h3>Illustrations</h3>';
+ if(slot){
+ const info=slots[slot],q=design.edits?.pictures?.[slot]||info.picture,asset=design.edits?.links?.[slot]?.asset||slot;
+ tools+='<label>Manuscript slot<select id="slot">'+opts(Object.keys(slots),slot)+'</select></label><label>Project artwork<select id="art">'+opts(keys,asset)+'</select></label>';
+ if(info.editable)tools+='<div class="pair">'+field('Focus X · 0–1','fx',q.focus?.[0]??.5)+field('Focus Y · 0–1','fy',q.focus?.[1]??.5)+'</div>'+field('Zoom · 1–2','zoom',q.zoom||1)+(['half','plate','auto','spread'].includes(info.role)?'<label>Placement<select id="placement">'+opts(['source','half','plate','spread','auto'],q.placement||'source')+'</select></label>':'<p>Fixed '+esc(info.role)+' placement</p>');
+ tools+='<button id="swap" '+(live?'':'disabled')+'>Preview placement</button><button id="clearArt" '+(live?'':'disabled')+'>Use original</button>'
+ }else tools+='<p>No illustration slots in this manuscript.</p>';
+ $('work').innerHTML='<div class="grid"><div>'+cards+'<div class="panel"><h3>Typefaces</h3>'+Object.entries(fonts).map(([role,v])=>'<div>'+esc(role)+' · '+esc(v.name)+'<code>'+v.sha256+'</code></div>').join('')+'</div></div>'+panel(tools+'<p>Relinking records the replacement file’s hash. The original project files stay in place. Imprint marks are controlled in Brand Studio.</p>')+'</div>';
+ if(slot){
+ $('slot').onchange=()=>{slot=$('slot').value;assets()};
+ $('swap').onclick=()=>{page=placements.find(u=>u.key===slot)?.page||1;change(ed=>{
+ const k=$('art').value;if(k===slot)delete ed.links[slot];else ed.links[slot]={asset:k,sha256:images[k].sha256};
+ if(slots[slot].editable)ed.pictures[slot]={...slots[slot].picture,focus:[+$('fx').value,+$('fy').value],zoom:+$('zoom').value,placement:$('placement')?.value||'source'}
+ })};
+ $('clearArt').onclick=()=>change(ed=>{delete ed.links[slot];delete ed.pictures[slot]})
+ }
+}
+function review(){
+ const {delta,notes,flags,moved,previous,base:version,low}=b.review,hit=delta.find(x=>x.page===page);
+ let pic=(label,path,exists)=>'<div style="width:49%"><p>'+esc(label)+'</p>'+(exists?'<a href="'+path+'" target="_blank"><img style="width:100%" src="'+path+'" alt="'+esc(label)+'"></a>':'<p>Page absent</p>')+'</div>';
+ const now=dir+'page-'+page+'.webp';
+ const content='<div class="board">'+nav(Math.max(previous,b.spread.count),true)+'<div class="stage">'+(previous?pic('Prior proof · '+version,hit?dir+'prior-'+page+'.webp':now,previous>=page):'')+pic('Saved proof · revision '+Number(b.current),now,b.spread.count>=page)+'</div></div>';
+ const changes=delta.map(v=>opt(v.page,'Page '+v.page+' · '+(v.change||v.pct+'% of pixels'),page)).join('');
+ let summary='<h3>Saved revision</h3><p>'+flags+' flagged lines · '+Object.keys(moved).length+' moved targets · '+low.length+' low resolution</p><p>'+(b.review.reflow||0)+' blocks changed page coverage.</p>';
+ const flow=b.review.editorial,art=b.review.art_check,intake=b.review.intake;
+ if(flow)summary+='<h3>Editorial checks</h3><p>'+flow.clear_pages+' of '+flow.checked_pages+' pages clear · '+flow.clear_percent+'%</p><p>'+Object.entries(flow.counts).map(([k,v])=>esc(k.replaceAll('_',' '))+' '+v).join(' · ')+'</p>';
+ if(intake)summary+='<p>Intake · '+esc(intake.status)+(intake.files?' · '+intake.files+' original files':'')+'</p>';
+ const approvals=b.approvals;
+ if(approvals)summary+='<details><summary>Art and manuscript decisions · '+approvals.open+' open</summary><p>'+esc(approvals.scope)+'</p>'+approvals.items.map(f=>'<div class="note">'+(f.pages.length?'<button onclick="jump('+Number(f.pages[0])+')">Page '+Number(f.pages[0])+'</button>':'')+' <b>'+esc(f.code.replaceAll('_',' '))+' · '+esc(f.status)+'</b><p>'+esc(f.summary)+'</p><p>'+esc(f.source)+(f.ppi?' · '+Number(f.ppi)+' ppi':'')+'</p>'+(f.reason?'<p>'+esc(f.reviewer)+' · '+esc(f.reason)+'</p>':'')+'<small style="overflow-wrap:anywhere">'+esc(f.item)+'</small></div>').join('')+'</details>';
+ const renderCheck=b.review.rendered;
+ if(renderCheck)summary+='<details><summary>Rendered pages · '+renderCheck.findings.length+' suggestions</summary><p>'+esc(renderCheck.scope)+'</p>'+renderCheck.findings.map(f=>'<div class="note"><button onclick="jump('+Number(f.page)+')">Page '+Number(f.page)+'</button> '+esc(f.detail)+'</div>').join('')+'</details>';
+ if(live)summary+=link(dir+'references.html','Reference Studio');
+ const ready=b.review.completion;
+ if(ready)summary+='<details><summary>Manuscript checks · '+ready.findings.length+'</summary>'+ready.findings.map(f=>'<div class="note">'+(f.pages.length?'<button onclick="jump('+Number(f.pages[0])+')">Page '+Number(f.pages[0])+'</button>':'')+' <b>'+esc(f.code.replaceAll('_',' '))+'</b><p>'+esc(f.excerpt)+'</p><p>'+esc(f.action)+'</p></div>').join('')+'</details>';
+ if(art?.placements)summary+='<details><summary>Before layout · '+art.warnings+' resolution risks across '+art.placements+' placements</summary><p>These estimates precede final frame fitting.</p>'+art.items.map(v=>'<p><b>'+esc(v.slot)+'</b> · '+esc(v.pixels.join(' × '))+' px · '+(v.estimated_ppi==null?'Check placement':v.estimated_ppi+' ppi')+'<br>'+esc(v.action)+'</p>').join('')+'</details>';
+ if(previous)summary+='<label>'+delta.length+' pages changed at 72 dpi<select onchange="if(this.value) jump(+this.value)">'+opt('','Find a changed page')+changes+'</select></label><p>'+(hit?hit.change||hit.pixels.toLocaleString()+' pixels differ on this page.':'No pixel changes here.')+'</p>';
+ if(live)summary+='<label><input type="checkbox" id="refocus"> Include alternative crops and 300 ppi frame reductions for review</label><button onclick="repair()">Test automatic repairs</button><div id="proposal"></div>';
+ summary+='<button onclick="place('+page+')">Edit in spread</button><h3>Review suggestions · '+notes.length+'</h3><div class="scroller">'+notes.map(v=>'<div class="note"><button onclick="jump('+v.page+')">Page '+v.page+' · '+esc(v.code)+'</button><p>'+esc(v.reason)+'</p><p>'+esc(v.action)+'</p></div>').join('')+'</div>';
+ $('work').innerHTML='<div class="grid">'+content+panel(summary)+'</div>'
+}
+function production(){
+ const set=b.production.editions,labels={digital:'Reader PDF',paperback:'Paperback wrap',hardcover:'Hardcover case',collector:'Collector jacket'};
+ const products=Object.entries(set).map(([k,v])=>{
+ let g=v.geometry;
+ return '<section class="panel"><h3>'+labels[k]+'</h3><a target="_blank" href="'+dir+'production/'+v.file+'"><img alt="'+labels[k]+'" src="'+dir+(k=='digital'?'cover':k)+'.webp"></a><p>'+g.width.toFixed(2)+' × '+g.height.toFixed(2)+' mm'+(v.ppi?' · '+v.ppi+' ppi':'')+'</p><div class="row">'+link(dir+'production/'+v.file,'Open PDF')+'</div><p>'+(k=='digital'?v.verification.pages+' pages with cover · '+v.verification.links+' links · '+v.verification.bookmarks+' bookmarks':g.spine.toFixed(2)+' mm spine · '+(g.estimated?'estimated':'entered')+' · '+g.edge+' mm '+(k=='hardcover'?'turn-in':'bleed'))+'</p></section>'
+ }).join('');
+ let fields={spine_mm:'Paperback spine',case_spine_mm:'Case spine',hinge_mm:'Hinge',overhang_mm:'Overhang',turn_in_mm:'Turn-in',flap_mm:'Flap',bleed_mm:'Bleed',caliper_mm:'Leaf caliper'};
+ let config='<h3>Binding settings · mm</h3><p>Blank spine widths use the page count and leaf caliper. Spines with estimated widths have no lettering.</p><div class="pair">'+Object.entries(fields).map(([key,name])=>field(name,key,settings[key],'.01')).join('')+'</div>'+
+ artControls()+'<label>Cover art<select id="artwork">'+opt('','None')+opts(Object.keys(b.assets.images).filter(k=>k!="logo"),settings.artwork)+'</select></label><label>Motif<select id="motif">'+opts(DATA.motifs,settings.motif)+'</select></label><label>Back cover copy<textarea id="blurb" rows="4" maxlength="600">'+esc(settings.blurb)+'</textarea></label>';
+ if(live)config+='<button onclick="previewCover()">Preview cover</button><hr><h3>Paperback profiles</h3>'+Object.entries(profileNames).map(([k,name])=>'<label><input type="checkbox" class="vendor" value="'+k+'" '+(settings.profiles?.includes(k)?'checked':'')+'> '+name+'</label>').join('');
+ if(live)config+='<label><input type="checkbox" id="native" onchange="document.getElementById(&quot;preserve&quot;).disabled=!this.checked"> Include a local InDesign check</label><label><input type="checkbox" disabled id="preserve"> Keep text on its proof page in InDesign</label><button class="primary" onclick="save()">Build all four proofs</button>';
+ $('work').innerHTML='<div class="grid"><div><div class="panel" style="margin-bottom:16px"><h3>Saved edition proofs</h3><p>All three print formats share the same interior. Confirm trim, binding, stock, barcode, page minimum and color profile with your printer before release.</p><div class="row">'+link(dir+'interior.pdf','Print interior')+(b.native?link(dir+'adobe.pdf','InDesign proof'):'')+(b.idml?link(dir+'InDesign.zip','IDML package'):'')+link(dir+'production/production.json','Specifications')+'</div></div><div id="coverPreview"></div><div class="prod">'+products+'</div>'+printerPanel()+'</div>'+panel(config)+'</div>';
+ $('uppercase').disabled=!live;
+ $('uppercase').onchange=e=>{settings.uppercase=e.target.checked;dirty=true};
+ document.querySelectorAll('.vendor').forEach(x=>x.onchange=()=>{settings.profiles=Array.from(document.querySelectorAll('.vendor:checked'),v=>v.value);dirty=true});
+ for(let k of [...Object.keys(fields),'motif','artwork','blurb','treatment','kicker','title_scale','petals','focus_x','focus_y']){
+ $(k).disabled=!live;$(k).oninput=()=>{settings[k]=fields[k]||['title_scale','petals','focus_x','focus_y'].includes(k)?($(k).value===''?null:+$(k).value):(k=='artwork'?$(k).value||null:$(k).value);dirty=true}
+ }
+}
+function historyPanel(){
+ $('work').innerHTML='<div class="panel"><h2>Revision history</h2><p>Restoring a design and its binding settings builds a new revision. Every earlier proof remains available.</p>'+[...b.history].reverse().map(h=>{
+ const path='books/'+b.id+'/'+h.number+'/';
+ return '<div class="note"><div class="row"><h3>Revision '+Number(h.number)+'</h3>'+h.count+' pages '+link(path+'interior.pdf','Interior')+link(path+'design.json','Design')+link(path+'checksums.json','Checksums')+(b.current===h.number?'<span class="chip">Current</span>':live?'<button onclick="restore(\''+h.number+'\')">Restore</button>':'')+'</div><code>'+h.checksum+'</code>'+inspectionHistory(h)+'</div>'
+ }).join('')+'</div>'
+}
+let showStories=false;
+function positionStory(n,f) {
+ const x=(n%2?f.x:spread.width-f.x-f.w)+(f.shift||0), W=spread.width+2*spread.bleed,H=spread.height+2*spread.bleed;
+ return 'left:'+100*(x+spread.bleed)/W+'%;top:'+100*(f.y+spread.bleed)/H+'%;width:'+100*f.w/W+'%;height:'+100*f.h/H+'%'
+}
+function storyFrame(n,f){
+ if(!live||!showStories||!f)return '';
+ return '<div class="story" style="'+positionStory(n,f)+'" data-n="'+n+'"><button aria-label="Move story on page '+n+'" class="grip">↕</button><button aria-label="Resize story on page '+n+'" class="grip size">⤡</button></div>'
+}
+function setStory(n,f){
+ const {section,...rect}=f;
+ page=n;
+ change(ed=>{(ed.stories??={})[section]={...ed.stories[section],...rect}})
+}
+function dragStory(el){
+ const box=el.parentElement,n=+box.dataset.n,original=spread.pages[n].story;
+ const resize=el.classList.contains('size');
+ el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();page=n;editor();$('story-w')?.focus()}};
+ el.onpointerdown=ev=>{
+  ev.preventDefault();el.setPointerCapture(ev.pointerId);
+  const area=box.parentElement.getBoundingClientRect(),sx=(spread.width+2*spread.bleed)/area.width,sy=(spread.height+2*spread.bleed)/area.height;
+  let candidate=null;
+  function reset(){box.style.cssText=positionStory(n,original);el.onpointermove=el.onpointerup=el.onpointercancel=null}
+  el.onpointercancel=reset;
+  el.onpointermove=m=>{
+   const dx=Math.round((m.clientX-ev.clientX)*sx),dy=Math.round((m.clientY-ev.clientY)*sy);
+   const f={...original};
+   if(resize){f.w+=dx;f.h+=dy;if(n%2===0)f.x-=dx}
+   else{f.x+=n%2?dx:-dx;f.y+=dy}
+   box.style.cssText=positionStory(n,f);
+   candidate=(dx||dy)?f:null
+  };
+  el.onpointerup=()=>{reset();if(candidate)setStory(n,candidate);else{page=n;editor()}}
+ }
+}
+function storyTools(f){
+ let tools='<hr><label><input type="checkbox" id="stories" '+(showStories?'checked':'')+'> Flowing text frames</label>';
+ if(!showStories)return tools;
+ if(!f)return tools+'<p>Select a chapter or continuation page to edit the story.</p>';
+ return tools+'<h3>'+esc(spread.headings[f.section]||f.section)+'</h3><p>Applies to this section. Inside margins mirror across the binding. Drag the top handle to move, the bottom handle to resize.</p><div class="pair">'+['x','y','w','h','leading','shift'].map((k,i)=>field(['Inside','Top','Width','Height','Leading','Optical shift'][i],'story-'+k,f[k]==null?'':+f[k].toFixed(3))).join('')+'</div><p>Points · blank leading inherits the template. Optical shift moves both pages in the same direction.</p><div class="row"><button id="story-apply">Reflow</button><button id="story-clear">Inherit frame</button></div>'
+}
+async function repair(){
+ const proposal=await api('repair',{refocus:$('refocus').checked});
+ if(!proposal)return;
+ if(!proposal.applied){say(proposal.before?'No safe automatic improvement. Inspect the remaining suggestions.':'This draft has no visual suggestions.');return}
+ const action=proposal.changes.map(v=>'<p>Page '+v.page+' · '+esc(v.action)+'</p>').join('');
+ $('proposal').innerHTML='<h3>'+proposal.before+' → '+proposal.after+' suggestions</h3>'+action+'<button id="acceptRepair">Preview on spread</button>';
+ $('acceptRepair').onclick=()=>update(proposal.design,proposal.resolved[0].page)
+}
+const profileNames={bookvault:'BookVault',kdp:'KDP',ingram:'IngramSpark'};
+function inspectionHistory(h,printer){
+ return (h.inspections||[]).filter(x=>!printer||x.observation.printer===printer).map(x=>{
+ const o=x.observation,r=x.result;
+ return '<details class="note"><summary>'+esc(profileNames[o.printer]+' · '+o.sample+' · '+r.status)+'</summary><p>'+esc(o.reviewer+' · '+o.stock+' · '+x.recorded.slice(0,10))+'</p><p>'+esc([o.width_mm,o.height_mm,o.spine_mm].join(' / ')+' mm · width, height, spine')+'</p><p>Deviation in mm · '+esc(Object.entries(r.delta_mm).map(([key,d])=>key+' '+(d>0?'+':'')+d).join(' · '))+'</p><p>'+esc([...r.failures.map(v=>v+' failed'),...r.unchecked.map(v=>v+' unchecked')].join(' · '))+'</p><p>'+esc(o.notes)+'</p></details>'
+ }).join('')
+}
+function sampleSummary(k,v){
+ if(!v.proof_id)return v.checked_pages?'Rebuild for inspection tickets':'Interior withheld';
+ const seen=new Map();
+ for(const entry of b.history.at(-1).inspections||[]){
+  const obs=entry.observation;
+  if(obs.printer===k&&!seen.has(obs.sample.trim()))seen.set(obs.sample.trim(),entry.result.status)
+ }
+ const states=[...seen.values()];
+ return ['Rework','Incomplete','Sample checks passed'].find(s=>states.includes(s))||'Awaiting bound copy'
+}
+function inspectionPanel(k,v){
+ const coverage=(v.art_bleed||[]).map(a=>'<p>'+esc('Page '+a.page+' · '+a.asset+' · '+a.status+' · '+Object.entries(a.available_mm).map(([side,depth])=>side+' '+depth+' mm').join(' · '))+'</p>').join('');
+ if(!v.proof_id)return coverage;
+ const prior=inspectionHistory(b.history.at(-1),k);
+ const textField=(name,label,max)=>'<label>'+label+'<input required name="'+name+'" maxlength="'+max+'"></label>';
+ const fields={width_mm:'Width',height_mm:'Height',spine_mm:'Spine',trim_tolerance_mm:'Trim tolerance (±)',spine_tolerance_mm:'Spine tolerance (±)'};
+ const controls=Object.entries(fields).map(([name,label])=>'<label>'+label+' in mm<input type="number" step="any" min="0" required name="'+name+'"></label>').join('');
+ const checks={edge:'Bleed and corners',registration:'Registration',color:'Color',binding:'Binding and gutter',sequence:'Sequence and folios'};
+ const inspect=Object.entries(checks).map(([name,label])=>'<label>'+label+'<select name="'+name+'">'+opts(['unchecked','pass','fail'],'unchecked')+'</select></label>').join('');
+ return coverage+'<p>Inspect pages '+esc(v.inspect_pages.join(', '))+'</p><p>Print pair · <code>'+v.proof_id.slice(0,16)+'</code></p>'+prior+(live&&!dirty?'<details><summary>Record physical inspection</summary><p>Measure a bound copy. Enter tolerances from your printer. The result applies only to this sample. Printer warnings remain open.</p><form data-printer="'+k+'" onsubmit="event.preventDefault();inspectSample(this)">'+textField('reviewer','Reviewer',90)+textField('sample','Sample ID',120)+textField('stock','Paper stock',120)+'<p>Target '+v.trim_mm.join(' × ')+' mm · spine '+v.geometry.spine+' mm</p><div class="pair">'+controls+inspect+'</div><label>Notes<textarea maxlength="1200" name="notes"></textarea></label><button type="submit">Save inspection</button></form></details>':'')
+}
+async function inspectSample(form){
+ const printer=form.dataset.printer;
+ const observation={...Object.fromEntries(new FormData(form)),printer,proof_id:b.production.printers[printer].proof_id};
+ for(const key of Object.keys(observation))if(key.endsWith('_mm'))observation[key]=Number(observation[key]);
+ const entry=await api('inspect',{observation});
+ if(entry){b.history.at(-1).inspections.unshift(entry);production();say(entry.result.status)}
+}
+function devicePanel(){
+ const items=Object.entries(DATA.devices||{}).map(([paper,kit])=>{
+ const prior=kit.measurements.map(x=>{
+ const m=x.measurement,r=x.result,delta=r.errors_mm;
+ const detail=delta.horizontal==null?'Scale not measured':'Scale error in mm · horizontal '+delta.horizontal+' · vertical '+delta.vertical+' · tolerance ±'+m.tolerance_mm;
+ return '<details class="note"><summary>'+esc(m.device+' · '+r.status)+'</summary><p>'+esc([x.recorded.slice(0,10),m.reviewer,m.stock].filter(Boolean).join(' · '))+'</p><p>'+esc(detail)+'</p><p>'+esc([...r.failures.map(v=>v+' failed'),...r.unchecked.map(v=>v+' unchecked')].join(' · '))+'</p><p>'+esc(m.notes)+'</p></details>'
+ }).join('');
+ const measurements=Object.entries({horizontal_mm:'Horizontal',vertical_mm:'Vertical',tolerance_mm:'Allowed error (±)'}).map(([field,label])=>'<label>'+label+' in mm<input type="number" name="'+field+'" min="0" step="any"></label>').join('');
+ const checks=Object.entries({visual:'Overall appearance',corners:'Four corner crosses',fine_type:'Small type',neutrals:'Tone steps',color:'Color and banding'}).map(([field,label])=>'<label>'+label+'<select name="'+field+'">'+opts(['unchecked','pass','fail'],'unchecked')+'</select></label>').join('');
+ const capture=live?'<details><summary>Record device check</summary><form data-kit="'+paper+'" onsubmit="event.preventDefault();measureSheet(this)"><label>Printer<input required name="device" maxlength="100"></label><label>Reviewer<input required name="reviewer" maxlength="90"></label><p>For a visual check alone, select overall appearance and leave measurements blank. For scale, enter stock, both rulers and your tolerance.</p><label>Paper stock<input name="stock" maxlength="100"></label><div class="pair">'+measurements+checks+'</div><label>Notes<textarea name="notes" maxlength="1200"></textarea></label><button class="primary" type="submit">Record check</button></form></details>':'';
+ return '<div class="row">'+link('device/'+paper+'/sheet.pdf',paper==='letter'?'US Letter test':'A4 test')+'<span>'+esc(kit.status)+'</span></div>'+prior+capture
+ }).join('<hr>');
+ return '<section class="panel"><h3>Check the printer</h3><p>Print at actual size and measure both 100 mm rulers. Device records apply across this library. Inspect bound copies separately.</p>'+items+'</section>'
+}
+async function measureSheet(form){
+ const paper=form.dataset.kit;
+ const measurement={...Object.fromEntries(new FormData(form)),sheet_sha256:DATA.devices[paper].sheet_sha256};
+ for(const key of Object.keys(measurement))if(key.endsWith('_mm'))measurement[key]=measurement[key]===''?null:Number(measurement[key]);
+ const kit=await api('measure',{paper,measurement});
+ if(kit){DATA.devices[paper]=kit;production();say(kit.status)}
+}
+function printerPanel(){
+ return devicePanel()+Object.entries(b.production.printers||{}).map(([k,v])=>{
+ const f=dir+'production/printers/'+k+'/';
+ return '<section class="panel" style="margin-top:14px"><h3>'+esc(v.name)+'</h3><p><strong>'+esc(sampleSummary(k,v))+'</strong> · '+esc(v.verification?.status||'Legacy files')+'</p><p>'+v.bleed_mm+' mm bleed · '+(v.gutter_bleed?'all sides':'outside, top and bottom')+' · '+v.checked_pages+'/'+v.pages+' pages checked · '+v.geometry.spine.toFixed(2)+' mm spine</p><p>'+esc(v.review)+'</p>'+v.issues.map(x=>'<p class="note">'+esc(x)+'</p>').join('')+'<div class="row">'+(v.checked_pages?link(f+'interior.pdf','Interior'):'')+link(f+'wrap.pdf','Wrap')+(v.proof_id?link(f+'ticket.pdf','Inspection sheet'):'')+link(esc(v.guide),'Printer guide')+'</div>'+inspectionPanel(k,v)+'</section>'
+ }).join('')
+}
+function artControls(){
+ return '<h3>Cover design</h3><label>Treatment<select id="treatment">'+opts(['classic','arch','atlas','panorama','poster','celestial','rosette'],settings.treatment||'classic')+'</select></label><label>Imprint line<input id="kicker" maxlength="72" value="'+esc(settings.kicker)+'"></label><div class="pair">'+field('Title scale','title_scale',settings.title_scale??1,'.05')+field('Petals','petals',settings.petals??14,'1')+field('Focus X','focus_x',settings.focus_x??.5,'.05')+field('Focus Y','focus_y',settings.focus_y??.5,'.05')+'</div><p>Focus ranges from 0 to 1. Arch, atlas, panorama and poster use the selected artwork.</p><label><input id="uppercase" type="checkbox" '+(settings.uppercase?'checked':'')+'> Uppercase title</label>'
+}
+async function previewCover(){
+ const d=await api('cover');if(!d)return;
+ const el=$('coverPreview');
+ el.innerHTML='<h3>Draft paperback · '+(d.ppi?d.ppi+' ppi':'live type')+'</h3><img alt="Proposed cover" style="width:100%" src="'+d.preview+'">';
+ el.scrollIntoView({behavior:'smooth',block:'center'})
+}
+
+window.onbeforeunload=ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}};
+const index=books.findIndex(v=>v.id===location.hash.slice(1));if(index>=0)openBook(index);else home()
+</script></body></html>

@@ -1,0 +1,23 @@
+{
+  "format": "kernfinch.style/1",
+  "name": "Copperplate",
+  "description": "Literary fiction · copper ornaments, italic titles and oldstyle figures.",
+  "ink": "#231f1b",
+  "headings": "#75412C",
+  "accent": "#842F29",
+  "rule": "#AF7755",
+  "paper": "#FDF1E2",
+  "layout": "ember",
+  "body_font": "project",
+  "display_font": "match",
+  "caption": "small_caps",
+  "figures": "oldstyle",
+  "title": 21.0,
+  "scale": 1.0,
+  "leading": 1.0,
+  "measure": 0.0,
+  "banded": false,
+  "outside": false,
+  "initials": true,
+  "tabs": []
+}

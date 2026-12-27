@@ -1,0 +1,198 @@
+{
+  "about": "What each sample picture was asked to show. The first words set the medium, so that a book keeps one look.",
+  "rules": {
+    "cover": "Keep the top 40 percent calm and simple, with no objects, so that a title can stand there. Keep the lowest strip quiet too. Fill the whole frame to every edge. No text, letters, numbers, logos, signature, border or frame.",
+    "inside": "One clear subject, wide view. Fill the whole frame. No text, letters, numbers, logos, signature, border or frame."
+  },
+  "styles": {
+    "lamplight": {
+      "medium": "Moody oil painting, warm lamplight against deep blue snow light, visible brushwork.",
+      "cover": "A solitary old house in deep snow at dusk, one kitchen window glowing amber, bare garden, large quiet evening sky.",
+      "inside": [
+        "A dark house in the snow at night with one lit window."
+      ]
+    },
+    "foxglove": {
+      "medium": "Lush botanical gouache in plum, dusty rose and cream.",
+      "cover": "Tall foxgloves and roses growing over an open garden gate at golden hour, soft pale sky.",
+      "inside": [
+        "A single rose in full bloom beside a pair of worn gardening gloves on a stone wall."
+      ]
+    },
+    "undertow": {
+      "medium": "Cinematic noir illustration, teal shadows, wet reflections, one orange light.",
+      "cover": "A lone figure under a street lamp on an empty quay at night, city skyline across black water, heavy dark sky.",
+      "inside": [
+        "A steel bridge over dark water at night in fog, one orange lamp lit."
+      ]
+    },
+    "ravenwood": {
+      "medium": "Gothic engraving with dark green and bone washes, fine cross-hatching.",
+      "cover": "A ruined manor behind twisted trees in mist, rooks circling low, large pale empty sky.",
+      "inside": [
+        "A black rook on a bare branch, close view, misty wood behind."
+      ]
+    },
+    "goldleaf": {
+      "medium": "Art deco poster painting in emerald, black and gold, geometric light.",
+      "cover": "A luxurious 1920s hotel lobby with a sweeping staircase, a woman in evening dress seen from behind, tall plain dark wall above.",
+      "inside": [
+        "An ornate art deco clock showing just before midnight, golden rays around it."
+      ]
+    },
+    "jellybean": {
+      "medium": "Bold cheerful cut-paper collage for a picture book, red, yellow and sky blue, thick simple shapes.",
+      "cover": "A stubborn round brown bear with bare paws splashing in a puddle beside a pair of yellow rain boots, plain flat sky.",
+      "inside": [
+        "A small red house in slanting rain, puddles in front.",
+        "A nosy blue bird on a fence, looking straight at us."
+      ]
+    },
+    "paper-boat": {
+      "medium": "Soft dreamy watercolor and colored pencil for a bedtime picture book, deep blues and warm cream.",
+      "cover": "A little paper boat with a sleeping child in it, sailing on a calm sea under a huge gentle moon, open night sky.",
+      "inside": [
+        "A small paper boat on moonlit waves.",
+        "A sleeping cottage on a hill at night, one window lit, stars."
+      ]
+    },
+    "wildwood": {
+      "medium": "Folk-art linocut print in rust, ochre and black with carved texture.",
+      "cover": "A fox carrying a glowing ember through a dark pine forest, plain night sky above the trees.",
+      "inside": [
+        "A bright campfire in a dark forest clearing with a ring of watching animals."
+      ]
+    },
+    "stargazer": {
+      "medium": "Clean friendly science illustration with soft grain, blues, orange and white.",
+      "cover": "A child with a red rucksack on a hilltop looking up at Saturn and small planets over the horizon, deep blue open sky.",
+      "inside": [
+        "A ringed planet with its moons, seen from space.",
+        "A rocket's view back at the curved blue Earth."
+      ]
+    },
+    "treehouse": {
+      "medium": "Warm hand-painted camp-poster illustration, leaf green, cream and mustard.",
+      "cover": "A wonderful wooden treehouse with rope ladder and lanterns after rain, three children climbing up, open pale sky.",
+      "inside": [
+        "A big old oak with room for a treehouse, a tape measure and planks below."
+      ]
+    },
+    "emberkeep": {
+      "medium": "Epic fantasy oil painting, deep blue stone and fiery orange light.",
+      "cover": "A lone armored dwarf woman before colossal stone doors in a mountain, forge light spilling out, dark cavern above.",
+      "inside": [
+        "Colossal sealed stone doors with a thin line of fire between them.",
+        "A dying forge fire in a vast dark hall, a hammer on the anvil."
+      ]
+    },
+    "starfall": {
+      "medium": "Retro-futurist science fiction gouache, violet and turquoise, clean shapes.",
+      "cover": "A small space station with one lit window orbiting a ringed planet, wide violet star field above.",
+      "inside": [
+        "A lone astronaut at a round window, watching a single distant star."
+      ]
+    },
+    "gumshoe": {
+      "medium": "1940s detective illustration, sepia ink and wash with a torn-paper feel.",
+      "cover": "A detective's desk at night seen from above at an angle, an old brass key, closed folders and a desk lamp, dark plain wall above.",
+      "inside": [
+        "A watchful eye seen through a keyhole."
+      ]
+    },
+    "saltwind": {
+      "medium": "Antique hand-colored maritime painting, chart blue, ivory and pennant red.",
+      "cover": "A three-masted ship passing jagged black rocks at first light, large pale sky.",
+      "inside": [
+        "An old sea chart with a painted compass rose, without any writing.",
+        "A narrow sea channel between dark rocks at dawn, one lantern on a mast."
+      ]
+    },
+    "dustline": {
+      "medium": "Vintage western gouache, burnt orange, dusty rose and deep brown.",
+      "cover": "A lone rider on a ridge above a wide desert at sunset, distant buttes, huge open sky.",
+      "inside": [
+        "A lone sandstone ridge at sundown with a small ranch below it."
+      ]
+    },
+    "fieldbook": {
+      "medium": "Precise naturalist watercolor with pencil lines on pale paper, moss, reed and slate.",
+      "cover": "A grey heron in reeds beside a quiet river path, soft pale morning sky.",
+      "inside": [
+        "A reed warbler above the reeds.",
+        "A bare alder tree in winter with small cones."
+      ]
+    },
+    "blueprint": {
+      "medium": "Mid-century technical magazine illustration, cobalt blue, white and red accents.",
+      "cover": "Hands building a small homemade radio on a tidy workbench, coils, wire and a soldering iron, plain pale blue wall above.",
+      "inside": [
+        "A wire antenna strung between a house and a pole, seen from the side, plain sky."
+      ]
+    },
+    "saffron": {
+      "medium": "Rich editorial food photograph, natural window light, rust and saffron tones.",
+      "cover": "A pan of golden saffron chicken with charred lemon halves and green olives on a dark rust table, plain dark rust wall above.",
+      "inside": [
+        "Purple saffron crocuses with a small pile of red saffron threads, close view."
+      ]
+    },
+    "greenhouse": {
+      "medium": "Fresh loose botanical watercolor, deep green, mint and berry pink.",
+      "cover": "An old glasshouse filled with ferns, seedlings and a watering can, soft light through pale glass above.",
+      "inside": [
+        "An open garden flower with a bee, close view.",
+        "A cottage at dusk seen from its garden, with boots and a basket at the back door."
+      ]
+    },
+    "chalkboard": {
+      "medium": "Playful colored-chalk drawing on a dark green board, with real chalk texture.",
+      "cover": "A friendly mountain built of cubes, spheres and triangles with a tiny climber near the top, plain dark board above.",
+      "inside": [
+        "An open book with simple geometric solids rising out of it."
+      ]
+    },
+    "broadsheet": {
+      "medium": "Fine black and white wood engraving, newspaper quality.",
+      "cover": "A winter harbor with cranes, tugs and gulls, snow on the quay, large pale sky.",
+      "inside": [
+        "An iron bridge over a frozen canal.",
+        "A customs house clock tower in falling snow, the dial without numbers."
+      ]
+    },
+    "gridline": {
+      "medium": "Minimal Swiss modernist still-life photograph, white, light grey and one strong red.",
+      "cover": "A single red cube balanced on a stack of white blocks in hard side light, large empty pale wall above.",
+      "inside": [
+        "A strict grid of white tiles with one red tile.",
+        "Three overlapping translucent red circles of glass on white."
+      ]
+    },
+    "gallery": {
+      "medium": "Quiet painterly interior in the manner of Nordic realism, grey, cream and soft gold.",
+      "cover": "An empty sunlit room with one chair and an open door, a tall bare pale wall above.",
+      "inside": [
+        "An open white doorway leading to a second empty room.",
+        "A garden seen through a tall window with thin curtains."
+      ]
+    },
+    "riot": {
+      "medium": "Loud screen-printed gig-poster art, hot pink, acid yellow and black, rough halftone dots.",
+      "cover": "A singer with a wild mohawk screaming into a microphone, sweat and light, flat pink space above.",
+      "inside": [
+        "A cracked brass bell ringing hard, lines of sound around it."
+      ]
+    },
+    "stillwater": {
+      "medium": "Sparse ink-wash painting, grey-green on pale paper, much empty space.",
+      "cover": "A small sailing boat on perfectly still water, faint far shore, wide empty pale sky.",
+      "inside": [
+        "A full moon and its reflection above still water."
+      ]
+    }
+  },
+  "one-text": {
+    "medium": "Classic storybook painting, sea blue, ivory and warm gold.",
+    "cover": "A white lighthouse on a black rock at dusk, its beam sweeping over the sea, a keeper's small figure on the gallery, wide plain evening sky."
+  }
+}

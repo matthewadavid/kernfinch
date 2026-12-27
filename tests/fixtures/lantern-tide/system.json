@@ -1,0 +1,26 @@
+{
+  "version": "1.1",
+  "name": "Lantern Tide",
+  "gilt": "#2F5560",
+  "rule": "#8FA6AA",
+  "pale": "#F1EEE6",
+  "accent": "#A2482B",
+  "band_rows": true,
+  "outer_folios": true,
+  "opening_caps": 4,
+  "dm_label": "For the Referee",
+  "tab_colors": [
+    "#2F5560",
+    "#A2482B",
+    "#3E4A5C"
+  ],
+  "composer": "quality",
+  "optical": true,
+  "paper_white": {
+    "bellmark": "#F5ECDB",
+    "rope": "#FAF3E8",
+    "seal": "#F8F3E9",
+    "whelk": "#F4F0E5",
+    "lamp": "#F8F0E0"
+  }
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+if ! command -v uv >/dev/null 2>&1 && [ -x "$HOME/.local/bin/uv" ]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+project=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+: "${UV_PROJECT_ENVIRONMENT:=$HOME/.cache/kernfinch/venv-1.1}"
+export UV_PROJECT_ENVIRONMENT
+exec uv run --project "$project" --locked --no-dev kernfinch "$@"

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><title>Kernfinch · Edition comparison</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#163836;--muted:#546560;--line:#d0d5ce;--brass:#dbb970;--rust:#91402a}
+*{box-sizing:border-box}body{background:#eeefea;margin:0;color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,nav,.group,footer,.stats,figcaption{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,nav,footer{justify-content:space-between;padding:13px 3vw}
+header{background:#173635;color:#fff}header .group{gap:20px}h1,.brand{font:normal 25px/1.3 Georgia,serif;margin:0;letter-spacing:-.5px}
+.brand{font-weight:bold;border-right:1px solid #ffffff45;padding-right:20px}.brand i{color:var(--brass)}
+#average{color:#c8d9d2;font-size:12px}#average b{font-weight:500;font-size:17px;color:#efdbb2;padding-left:10px}
+nav,footer{background:#fcfbf7;border-block:1px solid var(--line);gap:13px}
+a{color:var(--ink);text-underline-offset:3px}
+button,select,input,.btn{font:inherit;cursor:pointer;padding:6px 10px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:5px;min-height:33px}
+.btn{background:var(--ink);color:white;text-decoration:none}input{width:63px;text-align:center}
+button:disabled{opacity:.4}button:hover,.btn:hover{background:#e2f0e9;color:var(--ink)}
+main{padding:16px 3vw 0}#grid{display:flex;gap:1.6vw;justify-content:center;flex-wrap:wrap}
+figure{margin:0;width:min(30.2vw, max(285px,calc((100vh - 300px)*.705)))}
+figcaption{justify-content:space-between;font-weight:600;padding-bottom:9px}
+figcaption span{font-size:12px;color:var(--muted);font-weight:400}
+figure:last-child figcaption{color:var(--rust)}
+img{box-shadow:1px 3px 13px #172a2724,0 0 1px #0005;width:100%;display:block;cursor:zoom-in}
+#grid.large figure{width:min(760px,92vw)}.large img{cursor:zoom-out}
+#info{text-align:center;margin:16px auto 18px;max-width:940px}
+#note{font:17px/1.4 Georgia,serif;margin:7px auto}
+#result{font-weight:600}footer{gap:16px;font-size:13px}#result small{font-weight:400}
+#method{max-width:710px;color:var(--muted);font-size:12px}select{max-width:min(225px,88vw)}
+@media(max-width:945px){figure{width:29.8vw}figcaption{display:block}figcaption span{display:block}header{gap:12px}#average b{font-size:14px}}
+@media(max-width:720px){#grid{display:block}figure{width:min(93vw,460px);margin:10px auto 24px}figcaption{display:flex}header .group{gap:10px}h1,.brand{font-size:20px}.brand{padding-right:10px}.group{gap:5px}body{font-size:13px}nav{gap:7px}nav .group{gap:6px}#note{font-size:16px}}
+</style></head><body>
+<header><div class="group"><div class="brand"><!--KERNFINCH--></div><h1 id="book"></h1></div><div id="average">Book average · changed pixels <b id="means"></b></div></header>
+<nav>
+<div class="group"><button id="back" aria-label="Previous page">←</button><label>Page <input type="number" min="1" id="num"></label><span id="count"></span><button id="forward" aria-label="Next page">→</button>
+<select id="jump" aria-label="Page highlights"><option value="">Highlights</option></select></div>
+<div class="group"><select id="set" aria-label="Review group"></select><button id="skip">Next in group →</button></div>
+<div class="group"><button id="size">Enlarge</button><a id="directions" hidden>Design studies ↗</a><a class="btn" id="editor">Edit page ↗</a></div>
+</nav>
+<main><div id="grid">
+<figure><figcaption>Original <span>Production edition</span></figcaption><img alt="Production edition" id="a"></figure>
+<figure><figcaption><b id="old"></b><span id="before"></span></figcaption><img alt="Previous edition" id="b"></figure>
+<figure><figcaption><b id="new"></b><span id="after"></span></figcaption><img alt="Current edition" id="c"></figure>
+</div>
+<div id="info" aria-live="polite"><div id="result"></div><p id="note"></p></div></main>
+<footer><div class="group"><a hidden id="visual">Word proof ↗</a> <a hidden id="desk">Spread editor ↗</a> <a id="legacy" hidden>Page tools ↗</a><a id="orig">Wipe against original</a> · <a id="prev">Wipe against previous</a> · <a href="page-comparison.csv">Page data</a></div>
+<div id="method">Each percentage measures the share of preview pixels that differ from the original by more than 12 levels in any RGB channel. A lower reading means a closer visual match. It does not measure editorial quality or verify content.</div></footer>
+<script>
+const m=/*DATA*/;
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,pct=value=>value.toFixed(2)+'%',N=m.rows.length;
+let n=+location.hash.slice(1)||m.start;
+set('book',m.book);document.title=m.book+' · Editions';set('old',m.previous);set('new',m.candidate);set('count','/ '+N);$('num').max=N;
+set('means',m.means.map(v=>v.toFixed(4)+'%').join(' → '));$('editor').hidden=!m.editor;
+for(const [i,label] of Object.entries(m.jumps))$('jump').add(new Option(i+' · '+label,i));
+const groups=[['Edited pages',r=>!r.unchanged],['Closer to original',r=>r.difference<0],['Further from original',r=>r.difference>0],['Unchanged pages',r=>r.unchanged],...Object.entries(m.sets||{}).map(([name,ns])=>[name,r=>ns.includes(r.page)])].map(([name,f],i)=>{const rows=m.rows.filter(f);const opt=new Option(name+' ('+rows.length+')',i);opt.disabled=!rows.length;$('set').add(opt);return rows});
+$('set').value=groups.findIndex(a=>a.length);
+function draw(){
+ n=Math.max(1,Math.min(N,Math.round(n)||1));const r=m.rows[n-1];
+ if(m.studio){$('directions').textContent='Style Studio ↗';$('directions').hidden=false;$('directions').href='studio/index.html'}else $('directions').hidden=!m.directions;if(!m.studio)$('directions').href='directions/index.html#'+n;
+ $('num').value=n;$('back').disabled=n===1;$('forward').disabled=n===N;$('jump').value=m.jumps[n]?String(n):'';
+ $('a').src='review/pages/original-'+n+'.webp';$('b').src='previous/pages/original-'+n+'.webp';$('c').src='review/'+(r.reference_match?'pages/original-':'pages/candidate-')+n+'.webp';
+ set('before',pct(r.previous_delta)+' different');set('after',pct(r.current_delta)+' different');
+ const change=Math.abs(r.difference);
+ set('result','Page '+n+' · '+(r.unchanged?'Both editions render identically.':change<.005?'The original comparison changed by less than 0.005 percentage points.':change.toFixed(2)+' percentage points '+(r.difference<0?'closer to':'further from')+' the original.'));
+ set('note',m.details[n]||'');
+ $('visual').hidden=!m.words;$('visual').href='word-original/visual.html#'+n;
+  const hasPair=m.desk.includes(String(n))||m.desk.includes(String(n-1));
+ if(m.designer){$('editor').hidden=false;$('editor').textContent='Designer ↗';$('legacy').hidden=!m.editor;$('legacy').href='editor/index.html#'+n}
+ $('desk').hidden=!m.desk.length;$('desk').textContent=hasPair?'Edit pair ↗':'Spread editor ↗';$('desk').href='spreads/index.html'+(hasPair?'#'+n:'');
+ for(const [id,path] of [['orig','review'],['prev','previous'],['editor',m.designer?'designer':'editor']])$(id).href=path+'/index.html#'+n;
+}
+$('back').onclick=()=>{n--;draw()};$('forward').onclick=()=>{n++;draw()};$('jump').onchange=e=>{if(e.target.value)n=+e.target.value;draw()};$('num').onchange=e=>{n=+e.target.value;draw()};
+$('skip').onclick=()=>{const a=groups[+$('set').value];n=(a.find(v=>v.page>n)||a[0]).page;draw()};
+$('set').onchange=()=>{n=groups[+$('set').value][0].page;draw()};
+$('size').onclick=()=>{const large=$('grid').classList.toggle('large');set('size',large?'Fit pages':'Enlarge')};
+document.querySelectorAll('img').forEach(i=>i.onclick=()=>{$('size').click();i.scrollIntoView({block:'center'})});
+document.addEventListener('keydown',e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowRight','ArrowLeft'].includes(e.key)){n+=e.key==='ArrowRight'?1:-1;draw()}});
+window.onhashchange=()=>{n=+location.hash.slice(1)||m.start;draw()};draw();
+</script></body></html>

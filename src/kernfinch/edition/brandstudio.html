@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand Studio · Kernfinch</title>
+<style>
+:root{--ink:#172f2b;--paper:#fbfaf6;--light:#d9dfd9;--muted:#51645c;--brand:#143c34}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header,.row,nav,.controls,.group{display:flex;align-items:center;gap:9px}header,nav,.row{justify-content:space-between}header{padding:14px 23px;background:#123c35;color:white;min-height:68px}
+header b{border-left:1px solid #70908a;padding-left:18px;margin-left:8px;font-weight:500;font-size:15px}
+a{color:inherit}button,select,input,textarea,.btn{border-radius:5px;border:1px solid #cdd5cf;padding:8px 10px;color:inherit;background:white;font:inherit;max-width:100%}
+button,.btn,select{cursor:pointer}button:hover,.btn:hover,select:hover{border-color:var(--muted);background:#f1f5f3;color:var(--brand)}
+button:disabled{opacity:.45;cursor:default}.primary{color:white;background:#194d40;border-color:#194d40}
+header button{background:transparent;border-color:#68877b}header button.primary{color:#123c35;background:#f5f2e5}
+main{display:grid;grid-template-columns:248px minmax(320px,1fr) 294px;min-height:calc(100vh - 68px)}
+aside{padding:22px 18px}article{background:#e3e6df;border-inline:1px solid #ccd2cf;padding:18px 22px;min-width:0}
+h1,h2{font:normal 27px/1.12 Georgia,serif;letter-spacing:-.7px;margin:8px 0 10px}h2{font-size:22px}p{margin:6px 0 12px}
+section{border-top:1px solid var(--light);padding:16px 0 12px}small,.hint,output{color:var(--muted);font-size:12px}
+.eyebrow,summary{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:var(--muted)}summary{cursor:pointer}
+.card{width:100%;text-align:left;margin:5px 0;padding:13px 11px}.card.active{outline:1px solid var(--brand);background:#f3f6f0;border-color:var(--brand)}.card b{display:block;font:normal 18px/1.1 Georgia,serif;letter-spacing:-.25px}
+.swatches{display:flex;overflow:hidden;border-radius:3px;margin:11px 0 6px;height:12px}.swatches i{flex:1}
+nav{margin:0 auto 18px;flex-wrap:wrap}#proofs{display:flex;align-items:start;justify-content:center;gap:15px}
+figure{margin:0;min-width:0;max-width:min(100%,580px)}figure img{display:block;width:100%;height:auto;max-height:calc(100vh - 252px);object-fit:contain;filter:drop-shadow(0 3px 6px #18292422);cursor:zoom-in}
+figcaption{text-align:center;margin-top:9px;font-size:12px}#proofs.compare figure{width:48%}#details{margin:20px auto 12px;display:grid;grid-template-columns:repeat(3,1fr);max-width:590px;border-block:1px solid #bfc9c1;padding:14px 0}
+#details div{text-align:center;color:var(--muted);font-size:12px}#details div+div{border-left:1px solid #bcc5bd}#details b{display:block;font:normal 22px Georgia;color:var(--ink)}
+#reason,#status{text-align:center;max-width:620px;margin:10px auto;font-size:13px}#status{color:#743b1b}label{display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin:7px 0}label input, label select{width:56%;padding:6px;color:var(--ink)}textarea,input[type=text]{width:100%;resize:vertical}
+#palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:7px 0}
+#palette label{display:block;text-align:center;font-size:11px;margin:0}input[type=color]{padding:1px;width:100%;height:35px;background:none}
+details{border-top:1px solid var(--light);padding:13px 0}#mark{max-width:128px;max-height:48px;margin:0 auto 10px;display:block}#mark[hidden],[hidden]{display:none!important}
+#recommend button{display:block;width:100%;margin:6px 0;text-align:left}.wide{width:100%;margin:4px 0}footer{margin-top:12px}.sheet{display:grid;gap:8px}
+@media(max-width:1000px){main{grid-template-columns:210px minmax(280px,1fr)}aside:last-child{grid-column:1/-1;display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}}@media(max-width:680px){main{display:flex;flex-direction:column}header{padding:9px;flex-wrap:wrap}aside{padding:14px}aside:last-child{display:block}article{padding:14px 10px}#library{display:flex;overflow-x:auto;gap:8px;padding:2px}.card{flex:0 0 168px}header button{font-size:12px}.controls{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="group"><!--KERNFINCH--><b>Brand Studio</b></div><div class="controls"><button id="import">Import</button><input type="file" id="load" accept=".json" hidden><button id="save">Save profile ↓</button><button class="primary" id="guide">Brand guide ↓</button></div></header>
+<main>
+<aside><div class="eyebrow">Manuscript</div><h1 id="title"></h1><p class="hint" id="summary"></p>
+<section><div class="row"><span class="eyebrow">Imprints</span><small id="count"></small></div><div id="library"></div></section>
+<details id="director"><summary>Create from a brief</summary><p class="hint">Describe the reader, subject and mood. Name colors and typefaces with what they are for, such as “headings #7A1020” or “text in Georgia”. The local advisor uses the current logo if present and offers three directions.</p>
+<input id="product" type="text" placeholder="Imprint or product" maxlength="64"><textarea id="brief" rows="4" placeholder="An illustrated winter folktale with elegant typography"></textarea>
+<button id="suggest" class="primary wide">Suggest directions</button><div id="recommend"></div></details>
+<footer class="hint" id="modeHint"></footer>
+</aside>
+<article><nav><div class="group"><button id="prior" aria-label="Previous sample">←</button><select id="pages" aria-label="Sample page"></select><button id="next" aria-label="Next sample">→</button></div><button id="compare" aria-pressed="false">Compare original</button></nav>
+<div id="proofs"><figure id="original" hidden><img id="before" alt="Original page"><figcaption>Original composition</figcaption></figure>
+<figure><img id="after" alt="Brand proof"><figcaption id="legend"></figcaption></figure></div>
+<div id="details"></div><div id="reason"></div><div id="status" role="status" aria-live="polite"></div>
+</article>
+<aside><div class="row"><span class="eyebrow" id="badge">Draft</span><button id="fork">New version</button></div>
+<div id="editor">
+<img id="mark" alt="Primary mark" hidden><h2 id="styleName"></h2><input type="text" id="name" aria-label="Imprint name" maxlength="64">
+<p id="description" class="hint"></p>
+<section><div class="eyebrow">Color system</div><div id="palette"></div><small id="contrast"></small></section>
+<details open><summary>Typography &amp; layout</summary>
+<div id="type"></div><div class="hint" id="face"></div><div class="hint" id="fontNotes"></div></details>
+<details><summary>Illustration &amp; details</summary><div class="sheet" id="direction"></div></details>
+<details><summary>Logo &amp; usage</summary><p class="hint">Primary PNG, up to 950 KB</p><input type="file" id="logo" accept="image/png"><div id="variants"><p class="hint" id="variantNote"></p><input type="file" id="reverse" accept="image/png"></div><div id="markRules"></div><button id="removeMark" class="wide">Remove logo</button></details>
+<details><summary>Inheritance &amp; locks</summary><div id="locks"></div><p class="hint">Keep these properties consistent across series, books and chapter overrides.</p></details>
+</div>
+<select id="mode" class="wide" aria-label="Application mode"><option value="full">Full identity</option><option value="palette">Palette only</option></select>
+<button id="proof" class="primary wide">Recompose proof</button><button id="export" class="wide">Export book PDF ↓</button><button id="design" class="wide">Save design patch ↓</button>
+</aside></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), live=location.protocol==='http:'&&location.hostname==='127.0.0.1', copy=x=>JSON.parse(JSON.stringify(x));
+let idx=0,b,dirty=false,show=false,epoch=0,rendered='';
+function node(tag,txt,cls){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function status(msg){$('status').textContent=msg}
+function download(file,name){const a=node('a');a.href=typeof file==='string'?file:URL.createObjectURL(file);a.download=name;a.click();if(typeof file!=='string')setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+const json=x=>new Blob([JSON.stringify(x,null,2)],{type:'application/json'});
+function selection(){return {brand:b,mode:$('mode').value}}
+function markDirty(){dirty=true;$('styleName').textContent=b.style.name;epoch++;$('legend').textContent='Previous proof · settings changed';$('details').replaceChildren();$('guide').disabled=!live;$('export').disabled=true;status(live?'Recompose to measure this revision.':'Draft changed. Save the profile and use the local live editor to recompose.')}
+function field(root,parent,key,title,choices,step){let label=node('label',title),el=node(choices?'select':'input');label.append(el);
+ if(choices){for(const val of choices)el.add(new Option(val.replaceAll('-',' '),val))}else{el.type=step?'number':'text';if(step)el.step=step}
+ el.value=parent[key];el.onchange=()=>{parent[key]=step?Number(el.value):el.value;markDirty()};root.append(label)}
+function update(){
+ const item=data.items[idx],s=b.style;
+ $('badge').textContent=(b.approved?'Approved':'Draft')+' / v'+b.version;
+ $('mark').hidden=!b.logo;if(b.logo)$('mark').src='data:image/png;base64,'+b.logo.png;
+ $('name').value=b.imprint;$('styleName').textContent=s.name;$('description').textContent=s.description;
+ $('palette').replaceChildren();
+ for(const k of ['ink','headings','accent','rule','paper','ground','frame']){
+  const src=k in s?s:b,label=node('label'),el=node('input');el.type='color';el.value=src[k];el.title=src[k];el.oninput=()=>{src[k]=el.value;el.title=el.value;markDirty();contrast()};label.append(el,node('span',k));$('palette').append(label)
+ }
+ contrast();$('type').replaceChildren();
+ $('variants').hidden=!b.logo;$('variantNote').textContent=b.logo?.reverse?'Replace the reverse PNG':'Optional reverse PNG';
+ field($('type'),s,'name','Style name');
+ for(const args of [['body_font','Body',['project','spectral']],['display_font','Display',['match','body','dm-serif','dm-italic','plex']],['layout','Layout',['heritage','nordic','ember']],['title','Title, pt',null,1],['scale','Body scale',null,.01],['leading','Leading',null,.01],['measure','Margins, pt',null,1],['figures','Figures',['tabular','oldstyle','proportional']]])field($('type'),s,...args);
+ field($('type'),s,'caption','Caption',['classic','small_caps','rubric']);field($('type'),b,'ornament','Ornament');
+ for(const [key,title] of [['banded','Band table rows'],['outside','Outside folios'],['initials','Drop capitals']]){
+  const label=node('label',title),el=node('input');el.type='checkbox';el.checked=s[key];el.onchange=()=>{s[key]=el.checked;markDirty()};label.append(el);$('type').append(label)
+ }
+ $('direction').replaceChildren();for(const key of ['grid','imagery','decoration']){const el=node('textarea');el.rows=3;el.value=b[key];el.oninput=()=>{b[key]=el.value;markDirty()};$('direction').append(node('small',key),el)}
+ $('locks').replaceChildren();for(const key of ['ink','headings','accent','rule','paper','body_font','display_font','layout','scale','leading','banded']){const label=node('label',key.replace('_',' ')),el=node('input');el.type='checkbox';el.checked=b.locks.includes(key);el.onchange=()=>{b.locks=b.locks.filter(k=>k!==key);if(el.checked)b.locks.push(key);markDirty()};label.append(el);$('locks').append(label)}
+ field($('type'),b,'preferred_body','Preferred body');field($('type'),b,'preferred_display','Preferred title');
+ $('markRules').replaceChildren();if(b.logo){field($('markRules'),b.logo,'minimum_pt','Min. width',null,1);field($('markRules'),b.logo,'clear_pt','Clear space',null,1)}
+ $('face').textContent='Preferred · '+b.preferred_body+' / '+b.preferred_display;$('fontNotes').replaceChildren();
+ $('mode').disabled=!live;$('editor').querySelectorAll('input,textarea,select,button').forEach(x=>x.disabled=!!b.approved);
+ $('reason').textContent=(item.reason||[]).join(' · ');
+}
+function contrast(){function lum(s){return s.slice(1).match(/../g).map(h=>parseInt(h,16)/255).map((x,i)=>(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)*[.2126,.7152,.0722][i]).reduce((a,c)=>a+c)+.05}
+const ratio=Math.min(...[b.ground,b.style.paper,'#ffffff'].map(bg=>Math.max(lum(bg),lum(b.style.ink))/Math.min(lum(bg),lum(b.style.ink))));$('contrast').textContent='Body contrast '+ratio.toFixed(2)+' ∶ 1  ·  '+(ratio>=4.5?'Pass':'Increase contrast')}
+function impact(x){$('details').replaceChildren();for(const [n,t] of [[x.before+' → '+x.pages,'Page count'],[Object.keys(x.moved).length,'Moved targets'],[x.flags,'Line warnings']]){const d=node('div');d.append(node('b',n),node('span',t));$('details').append(d)}
+const f=x.faces;$('face').textContent='Proof · '+f.r.name+' / '+(f.display||f.r).name+'   •   Preferred · '+b.preferred_body+' / '+b.preferred_display;
+$('fontNotes').replaceChildren(...(x.audit.fonts||[]).map(n=>node('p',n)));
+status([...x.issues.map(i=>i.code),...x.audit.drift,...x.low_resolution.map(i=>'Low resolution on page '+i.page)].join(' · '))}
+function pick(i){if(rendered)URL.revokeObjectURL(rendered);idx=i;epoch++;b=copy(data.items[i].brand);dirty=false;rendered='';$('mode').value='full';$('guide').disabled=!!data.items[i].error;$('export').disabled=!live||!!data.items[i].error||!!data.items[i].impact?.issues.length;status('');update();page();[...$('library').children].forEach((v,j)=>v.classList.toggle('active',i===j))}
+function page(){const p=$('pages').value,item=data.items[idx];$('before').src='source-base-'+p+'.webp';$('after').hidden=!!item.error;
+ if(item.error){if(dirty&&live)return refresh();status(item.error);$('details').replaceChildren();$('legend').textContent='Review required';return}
+ $('after').src='source-'+idx+'-'+p+'.webp';$('legend').textContent=item.brand.style.name+' · Page '+item.samples[p]+' of '+item.impact.pages;if(!dirty)impact(item.impact);else if(live)refresh();else markDirty()}
+async function request(path,body){const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!res.ok)throw Error((await res.json()).message||'Unable to render');return res}
+async function refresh(){const n=++epoch;status('Checking the whole book…');const p=Number($('pages').value),sel=selection();
+ try{const x=await (await request('brand',{action:'impact',selection:sel,revision:data.revision})).json();if(epoch!==n)return;const at=Math.min(x.pages,p);
+ const blob=await (await request('preview',{page:at,design:{...sel,base_revision:data.revision}})).blob();if(epoch!==n)return;
+ if(rendered)URL.revokeObjectURL(rendered);rendered=URL.createObjectURL(blob);$('after').src=rendered;$('after').hidden=false;$('legend').textContent=b.imprint+' · Physical page '+at;impact(x);$('export').disabled=!!x.issues.length}
+ catch(e){if(n===epoch)status(e.message)}}
+function draft(x){b=x;update();$('reason').textContent='';markDirty();if(live)refresh()}
+$('title').textContent=data.title;$('summary').textContent=data.count+' pages · '+data.pages.length+' samples';$('count').textContent=data.items.length;
+for(const p of data.pages)$('pages').add(new Option('Page '+p,p));
+data.items.forEach((it,i)=>{const c=node('button',null,'card'),sw=node('div',null,'swatches');for(const k of ['ink','headings','accent','rule','paper']){let bar=node('i');bar.style.background=it.brand.style[k];sw.append(bar)}
+c.append(node('b',it.brand.imprint),sw,node('small',it.error?'Review needed':it.brand.style.name+' · '+it.impact.pages+' pp'));c.onclick=()=>pick(i);$('library').append(c)});
+$('pages').onchange=page;for(const [id,j] of [['prior',-1],['next',1]])$(id).onclick=()=>{$('pages').selectedIndex=($('pages').selectedIndex+j+data.pages.length)%data.pages.length;page()};
+$('compare').onclick=()=>{show=!show;$('original').hidden=!show;$('proofs').classList.toggle('compare',show);$('compare').textContent=show?'Single page':'Compare original';$('compare').setAttribute('aria-pressed',show)};
+for(const id of ['after','before'])$(id).onclick=()=>window.open($(id).src,'_blank','noopener');
+$('modeHint').textContent=live?'Local live editor. No network service is needed.':'Offline samples. Use the live editor to create from a brief, recompose edits or export the book.';
+$('fork').onclick=()=>draft({...b,approved:null,version:b.version+1});
+$('name').oninput=()=>{b.imprint=$('name').value;markDirty()};$('mode').onchange=()=>{markDirty();if(live)refresh()};
+$('mode').disabled=!live;$('proof').disabled=!live;$('proof').onclick=refresh;$('director').hidden=!live;
+$('save').onclick=()=>download(json(b),'brand-v'+b.version+'.json');$('design').onclick=()=>download(json(selection()),'design.json');
+$('guide').onclick=async()=>{try{download(dirty?await(await request('brand',{action:'guide',revision:data.revision,selection:selection()})).blob():'guide-'+idx+'.pdf','guidelines.pdf')}catch(e){status(e.message)}};
+$('export').onclick=async()=>{try{status('Composing PDF…');download(await(await request('export',{page:1,design:{...selection(),base_revision:data.revision}})).blob(),'interior.pdf');status('PDF ready')}catch(e){status(e.message)}};
+$('import').onclick=()=>$('load').click();$('load').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(x.format!=='kernfinch.brand/1'||!x.style||!x.locks||!x.imprint)throw Error();draft(x)}catch{pick(idx);status('Choose a complete Kernfinch brand profile.')}};
+for(const kind of ['logo','reverse'])$(kind).onchange=e=>{const n=epoch,file=e.target.files[0];e.target.value='';if(!file||file.size>975000||file.type!=='image/png')return status('Use a PNG smaller than 950 KB.');const r=new FileReader();r.onload=()=>{if(n!==epoch)return;const png=r.result.split(',')[1];draft({...b,logo:kind==='logo'?{png,minimum_pt:12,clear_pt:5}:{...b.logo,reverse:png}})};r.readAsDataURL(file)};
+$('removeMark').onclick=()=>draft({...b,logo:null});
+$('suggest').onclick=async()=>{try{const r=await(await request('brand',{action:'suggest',revision:data.revision,brief:$('brief').value,name:$('product').value,logo:b.logo})).json();$('recommend').replaceChildren();for(const v of r.directions){if(v.avoid)v.reason.push('Not for: '+v.avoid);const el=node('button',v.brand.style.name+' · '+v.reason[0]);el.title=v.reason.join('\n');el.onclick=()=>{draft(v.brand);$('reason').textContent=v.reason.join(' · ')};$('recommend').append(el)}for(const n of r.notes||[])$('recommend').append(Object.assign(node('div',n),{className:'hint'}))}catch(e){status(e.message)}};
+pick(0);
+</script></body></html>

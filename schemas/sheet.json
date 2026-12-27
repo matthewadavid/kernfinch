@@ -1,0 +1,177 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "credit": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Credit",
+      "type": "string"
+    },
+    "body": {
+      "default": "",
+      "maxLength": 3600,
+      "title": "Body",
+      "type": "string"
+    },
+    "callout": {
+      "default": "",
+      "maxLength": 160,
+      "title": "Callout",
+      "type": "string"
+    },
+    "width_mm": {
+      "default": 152.4,
+      "maximum": 216,
+      "minimum": 127,
+      "title": "Width Mm",
+      "type": "number"
+    },
+    "height_mm": {
+      "default": 228.6,
+      "maximum": 305,
+      "minimum": 177.8,
+      "title": "Height Mm",
+      "type": "number"
+    },
+    "bleed_mm": {
+      "default": 3,
+      "maximum": 8,
+      "minimum": 0,
+      "title": "Bleed Mm",
+      "type": "number"
+    },
+    "spine_mm": {
+      "anyOf": [
+        {
+          "maximum": 60,
+          "minimum": 1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spine Mm"
+    },
+    "flap_mm": {
+      "anyOf": [
+        {
+          "maximum": 105,
+          "minimum": 45,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Flap Mm"
+    },
+    "flap_copy": {
+      "default": "",
+      "maxLength": 1500,
+      "title": "Flap Copy",
+      "type": "string"
+    },
+    "art": {
+      "anyOf": [
+        {
+          "maxLength": 250,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Art"
+    },
+    "alt": {
+      "anyOf": [
+        {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Alt"
+    },
+    "drawing": {
+      "default": "auto",
+      "description": "The drawing on a sheet without artwork. auto takes it from the words of the title",
+      "enum": [
+        "auto",
+        "lantern",
+        "ship",
+        "bridge",
+        "tide",
+        "snow",
+        "forest",
+        "mountain",
+        "city",
+        "tower",
+        "orbit",
+        "moon",
+        "compass",
+        "maze",
+        "door",
+        "flame",
+        "bird",
+        "key",
+        "crown",
+        "sword",
+        "eye",
+        "clock",
+        "house",
+        "tree",
+        "flower",
+        "skull",
+        "mask",
+        "bottle",
+        "bell",
+        "book",
+        "rosette",
+        "fan",
+        "tiles"
+      ],
+      "title": "Drawing",
+      "type": "string"
+    },
+    "arrangement": {
+      "default": "auto",
+      "description": "How a front cover places its title and picture. auto gives all books of an imprint the same one. A poster fills the cover with your artwork",
+      "enum": [
+        "auto",
+        "framed",
+        "full",
+        "band",
+        "arch",
+        "medallion",
+        "label",
+        "poster-dark",
+        "poster-light",
+        "poster-split"
+      ],
+      "title": "Arrangement",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "credit"
+  ],
+  "title": "Sheet",
+  "type": "object"
+}

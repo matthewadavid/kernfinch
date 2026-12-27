@@ -1,0 +1,13 @@
+{
+  "books": [
+    {
+      "id": "estuary",
+      "project": "edition",
+      "scope": "Sample",
+      "brand": "lamplight",
+      "template": "hearth",
+      "brief": "A classic literary book with a centered arch opener",
+      "binding": {"motif": "type", "caliper_mm": 0.1}
+    }
+  ]
+}

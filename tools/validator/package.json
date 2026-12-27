@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "pdfnative-cli": "1.6.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "art": "lantern",
+  "front": {
+    "series": "Kernfinch Samples · Volume Two",
+    "title": "The Lantern Tide",
+    "subtitle": "A novella, a gazetteer and an adventure",
+    "author": "The Kernfinch Press"
+  },
+  "spine": {"title": "The Lantern Tide", "author": "Kernfinch"},
+  "back": {
+    "series": "Kernfinch Samples · Volume Two",
+    "hook": "Twice a day the sea gives the village back.\nTonight the bell rang at the wrong time.",
+    "blurb": [
+      "Wren Aske keeps the lamp at the end of the causeway on Hollin Reach. She has never gone out after the bell. Tonight there is a light in the drowned church, and somebody is writing in her book.",
+      "A three-chapter novella, a gazetteer of the Reach with tide tables and charts, and a complete adventure with handouts, a cast of twelve and a tide clock."
+    ],
+    "inside_label": "Inside",
+    "inside": ["A novella in three chapters", "Gazetteer, maps and tide tables", "An adventure for four to six players"],
+    "content_note": "A sample edition made to test every layout of the Kernfinch book engine.",
+    "credits": "Illustrations generated with Runway",
+    "tagline": "Light it at the turn. Put it out at the full.",
+    "imprint": "The Kernfinch Press",
+    "url": "example.com"
+  },
+  "editions": {
+    "paperback": {"spine_mm": 8, "barcode": "paperback", "isbn": "9780000000026"},
+    "hardcover": {"spine_mm": 12, "turn_in_mm": 20, "hinge_mm": 5, "barcode": "hardcover", "isbn": "9780000000033"}
+  }
+}

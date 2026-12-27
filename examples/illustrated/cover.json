@@ -1,0 +1,39 @@
+{
+  "art": "harbour",
+  "front": {
+    "series": "Estuary · Field notes",
+    "title": "The Quiet Estuary",
+    "subtitle": "A morning at the quay",
+    "author": "A. West"
+  },
+  "spine": {"title": "The Quiet Estuary", "author": "A. West"},
+  "back": {
+    "series": "Estuary · Field notes",
+    "hook": "The water has gone out.\nWhat did it leave behind?",
+    "blurb": [
+      "At dawn there are two boats at the landing. By noon the boats are resting on the sand and the town has a new street.",
+      "A pocket diary of the hours between tides."
+    ],
+    "inside_label": "Inside",
+    "inside": ["Field notes from the quay", "A log of the harbour wall"],
+    "content_note": "A sample cover for layout testing.",
+    "credits": "Written by A. West",
+    "tagline": "On the edge of the sea.",
+    "imprint": "The Tide Line",
+    "url": "example.com"
+  },
+  "editions": {
+    "paperback": {
+      "spine_mm": 12,
+      "barcode": "paperback",
+      "isbn": "9780000000002"
+    },
+    "hardcover": {
+      "spine_mm": 18,
+      "turn_in_mm": 20,
+      "hinge_mm": 5,
+      "barcode": "hardcover",
+      "isbn": "9780000000019"
+    }
+  }
+}

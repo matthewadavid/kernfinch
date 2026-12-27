@@ -1,0 +1,8 @@
+{
+  "name": "kernfinch",
+  "version": "3.7.0",
+  "description": "Turn a manuscript into a finished, designed book: pick a style, make the PDF and the cover, then refine it in conversation.",
+  "author": { "name": "Matthew David" },
+  "homepage": "https://github.com/matthewadavid/kernfinch",
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+{
+  "component": "interior",
+  "name": "Test stock",
+  "trim_mm": [
+    148,
+    210
+  ],
+  "bleed_mm": 3,
+  "pages": 32,
+  "expected_icc": "da2b9b593e27cba2563cbc8596071c5c8f2395d3dbb4434538bac2bc9d58ce77",
+  "target_ppi": 300,
+  "preferred_formats": [
+    "PDF/X-4"
+  ],
+  "notes": "Illustrative job settings only. Replace the test ICC digest and dimensions with your job specifications."
+}

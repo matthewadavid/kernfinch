@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Template Library · Kernfinch</title>
+<style>
+:root{color-scheme:light;--ink:#163d35;--bg:#f8f7f2;--muted:#4d625d;--line:#d7ddd5;--tint:#e6ece5;--rust:#944729}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#162f29;font:14px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;max-width:100%}input,button,select,textarea{background:#fff;border:1px solid #c7d1c9;padding:9px 11px;border-radius:6px}button,select{cursor:pointer}button:hover,input:hover,select:hover{border-color:var(--ink)}button:disabled{cursor:auto;opacity:.5}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#133b33;padding:15px 23px;color:white;min-height:68px}header b{border-left:1px solid #95afa4;padding-left:18px;margin-left:8px;font-weight:500;font-size:16px}header input{background:#244c45;border-color:#69867d;color:#fff;min-width:min(305px,82vw)}header input::placeholder{color:#d7e2de}
+main{display:grid;grid-template-columns:215px minmax(0,1fr) 302px;min-height:calc(100vh - 68px)}
+aside{min-width:0;padding:23px 19px;background:#fdfcf8}aside:first-child{border-right:1px solid var(--line);padding-inline:16px}aside:last-child{border-left:1px solid var(--line)}section{min-width:0;padding:23px 26px}
+small,.hint{color:var(--muted);font-size:12px;line-height:1.55}p{margin:8px 0 14px}h1,h2,h3{font:normal 34px/1.13 Georgia,serif;letter-spacing:-.8px;margin:0 0 7px}h2{font-size:25px}h3{font-size:19px}.tag,summary{letter-spacing:1.45px;text-transform:uppercase;color:var(--muted);font-size:10px;line-height:1.6;font-weight:700}.tag{margin-bottom:8px}.focus{color:var(--rust)}summary{cursor:pointer}
+#groups button{background:none;border:1px solid transparent;display:flex;width:100%;justify-content:space-between;text-align:left;gap:8px;padding:10px 8px;font-size:13px;margin:2px 0;border-radius:5px}#groups button.current{background:var(--tint);color:var(--ink);font-weight:600}#groups button:hover{border-color:#aec0b4}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));gap:17px;margin-top:20px}#grid button{padding:0;text-align:left;position:relative;display:block;overflow:hidden;border-color:var(--line);border-radius:7px}
+#grid button.selected{outline:2px solid var(--ink);outline-offset:2px}#grid button:hover{border-color:var(--ink)}#grid button:hover img{transform:translateY(-3px)}
+.tile{height:211px;background:#e7e9e2;padding:15px 12px;display:flex;align-items:center;justify-content:center}img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #18383122)}.tile img{transition:transform .15s ease}.info{padding:11px 12px}.info strong{display:block;font-weight:560;font-size:14px}.info small{font-size:11px}
+hr,details{border:0;border-top:1px solid var(--line);margin:17px 0 11px}details{padding-top:12px}label{font-size:12px;display:block;color:var(--muted);margin:8px 0}label>*{margin-top:4px;color:var(--ink);width:100%;font-size:14px}aside .primary,.primary{background:var(--ink);color:white;border-color:var(--ink)}.wide{width:100%;margin:4px 0}#zoom{background:#e9eae4;width:100%;height:174px;margin:8px 0 6px;cursor:zoom-in}#state{font-size:12px;margin-top:9px;color:var(--rust)}.chip{height:12px;flex:1}#pal{display:flex;overflow:hidden;border-radius:3px;margin:9px 0}
+aside>div.stick{position:sticky;top:12px;max-height:calc(100vh - 25px);overflow-y:auto;padding:2px 2px 18px}#sub{max-width:48ch}details span{display:block;font-weight:600;margin-top:9px}#actions button{flex:1;font-size:13px}dialog{background:var(--bg);border:none;border-radius:8px;width:min(96vw,920px);padding:14px;color:var(--ink)}dialog::backdrop{background:#0a231fbb}#big{display:block;max-height:77vh;margin:auto}#viewer{background:#e1e5df;padding:15px;margin-top:11px}#status{font-size:13px;margin:10px 0 0}#close{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:1160px){main{grid-template-columns:180px minmax(0,1fr) 259px}#grid{gap:11px;grid-template-columns:repeat(auto-fill,minmax(min(155px,100%),1fr))}section{padding:22px 15px}.tile{height:190px}}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr) 250px}aside:first-child{grid-column:1/-1;padding:10px 15px}aside:first-child .tag,aside:first-child hr,aside:first-child p{display:none}aside:first-child>div.stick{padding:0}#groups{display:flex;overflow:auto}#groups button{min-width:max-content}aside:last-child{padding:16px 12px}h1{font-size:26px}header input{min-width:0}}
+@media(max-width:620px){main{display:flex;flex-direction:column}header{padding:13px 15px}header input{width:100%}aside>div.stick{max-height:none;overflow:visible}#grid{display:flex;overflow:auto;padding:6px}#grid button{flex:0 0 164px}.tile{height:162px}#zoom{height:235px}section{padding-bottom:12px}}
+</style></head><body>
+<header><div class="row"><!--KERNFINCH--><b>Template Library</b></div><input type="search" id="search" placeholder="Search layouts or subjects" aria-label="Search templates"></header>
+<main><aside><div class="stick"><div class="tag">Collections</div><div id="groups"></div>
+<hr><div class="tag">Working with</div><p id="project"></p><p id="note" class="hint"></p></div></aside>
+<section><div class="row"><div><div class="tag focus" id="label"></div><h1 id="heading">All templates</h1></div><select id="format" aria-label="Filter by format"><option value="">All formats</option><option value="book">Book interiors</option><option value="two">Two columns</option><option value="print">Print sheets</option><option value="campaign">Digital artwork</option></select></div>
+<div id="grid"></div><div id="empty" hidden><p>No templates match these filters.</p><button id="reset">Clear filters</button></div></section>
+<aside><div class="stick" id="tools"><div class="tag focus" id="category"></div><h2 id="title"></h2><button id="zoom" aria-label="Enlarge preview"><img alt="Template preview" id="selected"></button>
+<small id="caption"></small><p id="desc"></p>
+<label>Imprint<select id="brand"></select></label><div id="pal"></div>
+<div class="row" id="actions"><button id="import">Load brand</button><input type="file" accept=".json" hidden id="file"><button id="save">Save design</button></div>
+<div id="live"><hr><div class="row"><input type="number" min="1" max="1024" value="1" aria-label="Physical page" id="page" style="width:72px"><button class="primary" id="apply">Proof on book</button></div><button id="export" class="wide" disabled>Export PDF ↓</button></div>
+<div role="status" id="state"></div>
+<details open><summary>Production details</summary><div class="hint" id="spec"></div></details>
+<details id="custom"><summary id="customName">Page components</summary><div id="options"></div><div id="sections"></div><button class="wide" id="fields">Save sheet data</button></details>
+</div></aside></main>
+<dialog id="dialog"><div class="row"><b id="previewTitle"></b><button id="close">Close</button></div><div id="viewer"><img alt="Full layout proof" id="big"></div><div id="status"></div></dialog>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s, node=(tag,str,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(str!=null)el.textContent=str;return el}, clone=x=>JSON.parse(JSON.stringify(x));
+const live=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&!!data.project.revision;
+let group='',active=null,settings,fields,sections={},epoch=0,reviewed=null,proofed=false;
+const groups={'':'All templates',...data.collections};
+const image=item=>'data:image/webp;base64,'+item.preview;
+function download(blob,name){const a=node('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const save=(v,name)=>download(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}),name);
+function addBrand(b){$('brand').add(new Option(b.imprint+' · v'+b.version,$('brand').length))}
+data.brands.forEach(addBrand);
+function palette(){const b=data.brands[$('brand').selectedIndex];$('pal').replaceChildren();for(const role of ['ink','headings','accent','rule','paper']){const i=node('div',null,'chip');i.style.background=b.style[role];i.title=role+' '+b.style[role];$('pal').append(i)}}
+function change(){epoch++;reviewed=null;proofed=false;$('export').disabled=true;$('selected').src=image(active);text('caption','Library sample · enlarge ↗');text('state',live?'Recompose to see these settings.':'Save this design for Kernfinch. The sample image stays unchanged.')}
+function design(){return {template:settings,sections,brand:data.brands[$('brand').selectedIndex],mode:'full'}}
+function renderOptions(){
+ const interior=!!settings.parts;$('options').replaceChildren();text('customName',interior?'Page components':'Sheet contents');$('fields').hidden=interior;
+ $('sections').replaceChildren();
+ if(interior&&data.project.sections?.length){
+ const anchor=node('select'),tpl=node('select'),add=node('button','Assign to section','wide'),list=node('div',null,'hint');
+ data.project.sections.forEach(k=>anchor.add(new Option(k,k)));
+ data.items.filter(it=>it.template.parts).forEach(({template:t})=>tpl.add(new Option(t.name,t.key)));
+ const refresh=()=>{list.replaceChildren();for(const [k,v] of Object.entries(sections)){
+  const btn=node('button',k+' · '+v.name+' ×','wide');btn.onclick=()=>{delete sections[k];refresh();change()};list.append(btn)}};
+ add.onclick=()=>{sections[anchor.value]=clone(data.items.find(it=>it.template.key===tpl.value).template);refresh();change()};
+ $('sections').append(node('hr'),node('div','Section layouts','tag'),anchor,tpl,add,list)
+ }
+ const source=interior?settings.parts:fields;
+ for(const k of Object.keys(source)){
+  const choices=(interior?data.components:data.choices)[k]?.enum;
+  const label=node('label',k.replaceAll('_',' '));
+  const input=node(choices?'select':k==='body'||k==='flap_copy'?'textarea':'input');
+  if(choices){for(const v of choices)input.add(new Option(v,v))}else if(typeof source[k]==='number'){input.type='number';input.step='any'}
+  input.value=source[k];input.oninput=()=>{source[k]=typeof source[k]==='number'?Number(input.value):input.value;change()};
+  label.append(input);$('options').append(label)
+ }
+}
+function pick(it){
+ active=it;sections=Object.create(null);settings=clone(it.template);fields=clone(it.sample);change();text('state','');
+ text('category',groups[settings.collection]+'   /   v'+settings.version);
+ text('title',settings.name);text('desc',settings.description);$('spec').replaceChildren();
+ for(const [key,value] of [['Dimensions',settings.dimensions],['Required',settings.requires.join(', ')],['Brand roles',settings.brand_roles.join(', ')],['Overflow',settings.overflow]])$('spec').append(node('span',key),document.createTextNode(value));
+ $('page').hidden=!settings.parts;$('page').value=1;text('apply',settings.parts?'Proof on book':'Proof sheet');renderOptions();
+ for(const el of $('grid').children)el.classList.toggle('selected',el.dataset.key===settings.key);
+}
+function display(){
+ const q=$('search').value.trim().toLowerCase().split(/\s+/),fmt=$('format').value;
+ const list=data.items.filter(({template:t})=>(!group||t.collection===group)&&(!fmt||(fmt==='book'?t.parts:fmt==='two'?t.parts?.columns===2:fmt==='print'?!t.parts&&t.collection!=='campaign':t.collection==='campaign'))&&q.every(x=>[t.name,t.description,t.key,groups[t.collection]].join(' ').toLowerCase().includes(x)));
+ text('heading',groups[group]);text('label',list.length+' layouts   /   Kernfinch KERNFINCH_VERSION');
+ $('grid').replaceChildren();$('empty').hidden=!!list.length;$('tools').hidden=!list.length;
+ for(const b of $('groups').children)b.classList.toggle('current',b.dataset.value===group);
+ for(const it of list){
+ const t=it.template,b=node('button'),box=node('div',null,'tile'),img=node('img'),label=node('div',null,'info');
+ img.src=image(it);img.loading='lazy';img.alt='';box.append(img);b.dataset.key=t.key;
+ label.append(node('strong',t.name),node('small',t.parts?(t.parts.columns===2?'Two columns':'Single column')+' · '+t.parts.alignment:t.dimensions.split(' plus')[0]));
+ b.append(box,label);b.onclick=()=>pick(it);$('grid').append(b)
+ }
+ if(list.length)pick(list.includes(active)?active:list[0]);
+}
+for(const [key,label] of Object.entries(groups)){
+ const button=node('button',label);button.dataset.value=key;
+ button.append(node('small',data.items.filter(i=>!key||i.template.collection===key).length));button.onclick=()=>{group=key;display()};$('groups').append(button)
+}
+$('search').oninput=display;$('format').onchange=display;$('reset').onclick=()=>{group='';$('search').value=$('format').value='';display()};
+$('brand').onchange=()=>{palette();change()};$('page').oninput=change;
+$('save').onclick=()=>save(reviewed||design(),'design.json');$('fields').onclick=()=>save(fields,'sheet.json');
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const f=e.target.files[0];if(f.size>3900000)throw Error();const b=JSON.parse(await f.text());if(b.format!=='kernfinch.brand/1'||!b.imprint||!b.style)throw Error();data.brands.push(b);addBrand(b);$('brand').selectedIndex=data.brands.length-1;palette();change()}catch{text('state','Choose a complete brand.json profile.')}};
+function zoom(){text('previewTitle',settings.name+' · '+$('caption').textContent);$('big').src=$('selected').src;text('status',proofed?$('state').textContent:'Public sample. Save the design or use live proofing to apply your imprint.');$('dialog').showModal()}
+$('zoom').onclick=zoom;$('close').onclick=()=>$('dialog').close();
+async function request(action){
+ const n=++epoch;
+ $('apply').disabled=true;$('export').disabled=true;text('state','Composing the proof…');
+ try{
+ const res=await fetch('template',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:data.project.revision,action,design:reviewed||design(),sheet:fields,page:Number($('page').value)})});
+ if(!res.ok)throw Error((await res.json()).message||'Review your inputs.');
+ if(n!==epoch)return;
+ if(action==='export'){download(await res.blob(),settings.key+'.pdf');text('state','PDF ready.');$('export').disabled=false;return}
+ const v=await res.json();if(n!==epoch)return;
+ const r=v.report;reviewed=v.design;proofed=true;$('page').value=v.page;
+ $('selected').src='data:image/png;base64,'+v.image;text('caption','Proof   ·   Page '+v.page+' of '+r.pages);
+ text('state',settings.parts?[r.before+' → '+r.pages+' pages',Object.keys(r.moved).length+' moved targets',r.flags+' flagged lines',r.low_resolution.length+' low-resolution images',r.issues.length+' issues'].join('   ·   '):r.warnings.length+' warnings');
+ $('export').disabled=!r.ok;zoom();
+ }catch(e){if(n===epoch)text('state',e.message)}finally{$('apply').disabled=false}
+}
+$('apply').onclick=()=>request('proof');$('export').onclick=()=>request('export');$('live').hidden=!live;
+text('project',data.project.title||'Public samples');text('note',live?'Local proofing is on. Use the controls to apply this template to your book.':'These are rendered samples. Use the live library to recompose a book and export proofs.');
+palette();const initial=data.items.find(x=>x.template.key===location.hash.slice(1));if(initial){group=initial.template.collection;active=initial}display();
+</script></body></html>

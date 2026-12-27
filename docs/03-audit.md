@@ -1,0 +1,51 @@
+# Design review of the first plan
+16 December 2026 · Self-audit before implementation · [Draft](02-initial-plan.md) · [Decision record and revised gates](04-plan.md)
+
+**Verdict.** Proceed with a narrow proof engine. Reject the initial definition of production readiness. The draft lets a structurally correct file lose text, lets two agents destroy one another's work and leaves a route to mislabel a proof as a press file. Its staffing and release checks cannot establish parity.
+
+This is a design review. Each row is a counterexample and a required change. P0 blocks the named release, P1 affects release quality, P2 affects cost or discoverability. A later gate explicitly defers the capability and its claim. Only the separate build report records executed tests.
+
+| ID | Risk | Counterexample in the draft | Correction and test required | Gate |
+|---|---|---|---|---|
+| 01 | P0 | A valid story overflows and a chapter's ending disappears. Reproduced in the [probe](01-research.md). | Track each word through every frame. Require full coverage and a matching extracted page transcript. Force 100 extra words. Block export. | A |
+| 02 | P0 | A designer reorders pages and silently reverses linked text. | Give threads explicit order independent of stacking. Reject ties, gaps and unresolved story references. Reverse two pages. | A |
+| 03 | P0 | A fixed word is wider than a column. A naïve loop creates pages forever. | Bound attempts and identify the unplaceable token or overset range. Test narrow slots, exact fits and an empty final frame. | A |
+| 04 | P0 | Shrinking 11 pt type to 6 pt produces a technically clean, unreadable page. | Forbid implicit copy edits or shrinking. Search only within supplied constraints. Return ranked proposals, including failure, before committing. | A |
+| 05 | P0 | Unicode fallback draws boxes or an incorrect visual order. | Pin fonts, check glyphs, scope the pilot to supported horizontal Latin, reject unsupported input. Add script and native-reader suites before expanding. | A/B |
+| 06 | P0 | Two services have stale in-memory copies. A retry reapplies an edit. | Make operations pure over a submitted revision. Create separate candidates. Reject a stale base, make retries deterministic. Defer shared writes. | A |
+| 07 | P0 | Edit 2 of 3 fails after edit 1 reached disk. A blocked export leaves an old PDF at the expected path. | Validate whole candidates, publish atomically to fresh paths and identify proofs by hash. Test invalid batch and existing destination. | A |
+| 08 | P0 | A model prompt embedded in copy directs a tool to read a private path or run code. | Data only, no eval or URL fetch. Confine linked art, reject symlinks escaping root, bound byte and pixel counts. Keep MCP in memory. Treat extracted copy as untrusted. | A |
+| 09 | P0 | A network font changes, or a PNG is swapped between check and export. | Ship known font files with licenses. Snapshot image bytes, hash resolved inputs, include renderer identity. Change art with identical JSON and retest. | A |
+| 10 | P0 | Boxes measure advances, yet italic ink or accents cross a boundary and collide. | Compare ink extrema and baseline geometry. Test accents and ascenders. Label heuristic warnings. Add path/opacity occlusion analysis later. | A/B |
+| 11 | P1 | Overlap is deliberate on a cover but damaging between body columns. | Separate intentional backgrounds from collision tests. Expose frame and page IDs. Verify an overprint design and overlapping live text. | A |
+| 12 | P0 | A full-bleed cover has the right media size but wrong trim offset. | Use explicit PDF boxes with nonzero trim origin. Read them back independently. Gate edge extension and printer tolerance separately. | A/D |
+| 13 | P0 | A PDF with CMYK operands and marks is labelled press-ready. | Separate RGB proof from qualified output. Require ICC intent, separations, overprint, ink, transparency, font rights, external profile validation and physical sign-off. | A/D |
+| 14 | P1 | The preview path uses a different line breaker. The agent approves the wrong layout. | Rasterize the actual output bytes. Verify page count, geometry and content with a second implementation. Record digest and page index. | A |
+| 15 | P1 | A single successful example hides broken kerning and badly spaced paragraphs. | Measure with the same font instance as output. Include tight pairs, punctuation, final lines, numerical and visual regressions. Blind-review a diverse corpus. | A/B |
+| 16 | P0 | Inserting a footnote changes the TOC and page references, forcing additional breaks forever. | Stable semantic anchors, dependency graph, bounded fixed-point passes, cycle report and last-good recovery. Test an oscillating note. | C |
+| 17 | P1 | A table row exceeds every available page and its header repeats alone. | Define row splits, continuation labels, row/column span policy and mandatory progress. Refuse an impossible keep constraint. | C |
+| 18 | P0 | Plain text loses emphasis, discretionary breaks, legal spaces, variable sources or change anchors. | Preserve author input separately from composition. Document supported separators. Introduce attributed ranges, normalization maps and anchor migration before import. | A/B |
+| 19 | P1 | A style graph cycles, local overrides silently detach, or a parent edit hits 80 locked pages. | Validate dependency DAGs. Inspect computed provenance and affected IDs. Test override reset, detached items and locks. | B |
+| 20 | P0 | A multilingual edition passes glyph coverage but reverses punctuation or uses invalid Japanese breaks. | Test bidi embeddings, combining sequences, language-aware breaks, vertical punctuation, ruby, kinsoku and dictionaries with native typographers. Release by locale. | B/C |
+| 21 | P0 | A 400-page book recomposes after every small edit, exhausting the context window. | Page-scoped inspection and compact summaries first. Later cache by input dependencies, compare incremental and full renders including a changed parent. | A/C |
+| 22 | P1 | The ranking engine picks the most densely filled page. Every chapter looks the same. | Enforce hard constraints before scoring. Show alternatives, explain tradeoffs and allow editorial veto. Score pacing and optical hierarchy with reviewers. | A/C |
+| 23 | P0 | IDML loads but loses a plug-in object or reflows when reopened. | Preserve originals and opaque parts. Define fidelity by object and renderer. Require clean-room round trips and report page/line changes. Reject edits with unbounded loss. | C/D |
+| 24 | P0 | A flattened PDF is claimed to be a faithful editable manuscript. | Classify recovered structure with confidence, preserve original render and require review of ambiguous reading order. | E |
+| 25 | P0 | A perfectly drawn spread becomes incoherent to a screen reader. | Preserve semantic story order and image descriptions. Add explicit structure tree, artifacts, keyboard order, language and real assistive technology tests. | A/E |
+| 26 | P1 | Audio, transition and form features disappear when exported to incompatible readers. | Maintain per-target capability profiles, fail or ask for declared fallbacks, test playback and interactions on named platforms. | E |
+| 27 | P0 | A malformed import or plug-in exhausts memory. A cloud integration sends a manuscript off-device. | Limit trusted local pilot. Sandbox parsers/workers before multi-tenant use. Require explicit egress and asset use controls, timeouts, quotas, provenance and audit. | A/F |
+| 28 | P0 | A package includes restricted fonts, linked private paths or an unlicensed engine. | Record asset rights and dependencies, do not infer redistribution from embedding. Exercise denied font, redacted path and offline open. Obtain licensing review. | D/F |
+| 29 | P1 | An editor approves revision X, the file changes, then old approval ships Y. | Bind approval to content, dependencies, renderer, profile and PDF digest. Invalidate approval on any change. Require a distinct publish action. | D/F |
+| 30 | P1 | Hand gestures, UI panels and bug reports get counted as implemented publishing features. | Inventory every help link with disposition. Track task-based parity separately. Cross-check recent releases and DOM. Do not turn topic counts into percentages. | A/F |
+| 31 | P1 | InCopy, Adobe Fonts and stock services are promised without supported APIs. | Separate native outcomes, optional authorized adapters, compatibility research and deliberate exclusions. Test without credentials. | F |
+| 32 | P1 | A single developer and a designer cannot qualify complex scripts, RIPs and collaborative editing concurrently. | Stage by risk and evidence. Staff typography, prepress, QA, integration and accessibility expertise. Reestimate with benchmarks after each gate. | All |
+| 33 | P0 | A green build hides an attractive but incorrect proof. | Include adversarial tests, external extraction/rasterization, visual review at normal size, deterministic repeat, and a record of residual risks. | All |
+| 34 | P1 | A new feature silently changes older JSON or invalidates old proofs. | Require schema versions, reject unknown fields and future versions. Keep migration fixtures and pinned engines. Never auto-migrate the only copy. | A/B |
+| 35 | P0 | A partial user request such as “make this fit” changes unrelated copy. | Separate content, geometry and style changes. Give fitting a small operation set with immutable copy. Diff candidates and retest untouched pages. | A/B |
+
+### Alternatives challenged
+
+- A wrapper over InDesign Server might maximize Adobe fidelity for customers with the right environment. It fails the independent local runtime criterion. Retain it as a reference path.
+- A home-built font shaper and PDF serializer would greatly expand the correctness burden. Reuse both, then measure. Reconsider the compositor itself if it cannot beat a simpler backend on the target corpus.
+- An HTML-only source is appealing for manuscripts. Test that route in parallel with Typst on books, particularly before developing footnotes. Retain the same structured authoring contract across experiments.
+- Local, deterministic operation does not imply identical output across dependency upgrades or CPU architectures. State the tested scope in every build report.

@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kernfinch · Spread editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#21362f;background:#eeefeb;font:14px/1.5 system-ui}header,nav,footer,.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 3vw;flex-wrap:wrap}header{color:white;background:#193b35}h1{font:25px Georgia;margin:0}header b{color:#f9ddae}small{font:12px system-ui;color:#566960}nav{background:#fff;border-bottom:1px solid #d7d9d2}button,select{font:inherit;padding:8px 13px;border:1px solid #c7d0c8;border-radius:5px;color:inherit;background:white;cursor:pointer}header button{color:#15372f}button:hover{background:#eef5ee}button[aria-pressed=true],.primary{color:white;background:#24624d}button:disabled{opacity:.55}#pages{display:flex;justify-content:center;padding:2vh 12px 0}#pages img{max-width:49.8%;height:auto;max-height:64vh;box-shadow:0 3px 9px #0002;object-fit:contain}#pages img+img{border-left:1px solid #c8cac4}main{overflow:auto}#pages.zoom{width:max-content;margin:auto}#pages.zoom img{max-height:none;max-width:none;cursor:zoom-out}#pages img{cursor:zoom-in}.strip{justify-content:center;padding:7px 3vw}#choices{text-align:center;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}#choices button{display:flex;align-items:center;gap:12px;padding:6px 12px;text-align:left}#choices small{color:inherit;display:block;margin-top:3px}.pair{display:flex}.pair img{height:65px;box-shadow:0 1px 4px #0002}footer{justify-content:center}#msg{margin:auto;max-width:72ch;text-align:center;padding:8px}label{cursor:pointer}input{accent-color:#0a5445}#opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+@media(max-width:780px){.pair img{height:44px}#choices button{min-width:82vw}header span{display:none}nav{justify-content:center}}
+</style>
+<header><h1><!--KERNFINCH--> &nbsp; / &nbsp; Spread editor</h1><span id="title"></span><div id="opts"><button id="save">Save revision ↓</button><button id="build" hidden>Build proof ↓</button></div></header>
+<nav><select id="jump" aria-label="Spread"></select><label><input type="checkbox" id="lock"> Lock this spread</label><button id="clear">Reset selection</button><small id="count"></small></nav>
+<main><div id="pages"></div></main><div class="strip" id="info"></div><div id="choices"></div>
+<footer><small>Compare native page breaks. Select a treatment to apply it. Lock the pair to prevent later reflow.</small></footer><p id="msg" role="status"></p>
+<script>
+const m=/*DATA*/, $=id=>document.getElementById(id),nums=Object.keys(m.spreads),selected={},locked={...m.locks}
+$('title').textContent=m.title
+for(const n of nums)$('jump').add(new Option((n%2?'Page turn ':'Spread ')+n+' – '+(+n+1),n))
+const page=+location.hash.slice(1)
+if(nums.includes(String(page)))$('jump').value=String(page)
+else if(nums.includes(String(page-1)))$('jump').value=String(page-1)
+function patch(){
+ const breaks={...m.breaks}
+ for(const [n,i] of Object.entries(selected))for(const [key,val] of Object.entries(m.spreads[n].options[i].design.breaks||{}))if(m.breaks[key]!==val)breaks[key]=val
+ return {base_revision:m.revision,breaks,locks:locked}
+}
+function show(){
+ const n=$('jump').value,items=m.spreads[n].options,i=selected[n]||0,choice=items[i]
+ function pair(node,data){node.replaceChildren();for(const [j,url]of data.images.entries()){let im=new Image();im.src=url;im.alt='Page '+(+n+j);node.append(im)}}
+ pair($('pages'),choice)
+ $('lock').checked=!!locked[n];$('clear').disabled=!!locked[n]
+ $('info').textContent=choice.label+'   ·   '+choice.lines.join(' / ')+' body lines   ·   '+choice.splits+' split paragraphs · penalty '+choice.evaluation.penalty+'   '+choice.evaluation.notes.join(' ')
+ $('choices').replaceChildren()
+ for(const [j,option] of items.entries()){
+  const b=document.createElement('button'),span=document.createElement('span'),t=document.createElement('div'),s=document.createElement('small')
+  span.className='pair';pair(span,option);t.textContent=(option.preferred?'★ ':'')+option.label;s.textContent=option.lines.join(' / ')+' lines · penalty '+option.evaluation.penalty;t.append(s);b.append(span,t)
+  b.setAttribute('aria-pressed',String(i===j));b.disabled=!!locked[n]&&i!==j;b.onclick=()=>{selected[n]=j;show()};$('choices').append(b)
+ }
+ $('count').textContent=Object.values(selected).filter(Boolean).length+' changed · '+Object.keys(locked).length+' locked'
+ $('msg').textContent=locked[n]?'Locked. A changed spread will stop export.':items.length===1?'No other safe break was found. You can lock the current pair.':'Save a JSON revision for the edition command, or use the live editor to export a PDF.'
+}
+$('lock').onchange=e=>{const n=$('jump').value;if(e.target.checked)locked[n]=m.spreads[n].options[selected[n]||0].fingerprint;else delete locked[n];show()}
+$('jump').onchange=show
+$('clear').onclick=()=>{delete selected[$('jump').value];show()}
+$('pages').onclick=()=>$('pages').classList.toggle('zoom')
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('save').onclick=()=>save(new Blob([JSON.stringify(patch(),null,2)],{type:'application/json'}),'spread-revision.json')
+$('build').hidden=location.hostname!=='127.0.0.1'
+$('build').onclick=async()=>{
+ const current=JSON.stringify(patch());$('build').disabled=true;$('msg').textContent='Recomposing and checking locks…'
+ try{
+ const r=await fetch('export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:+$('jump').value,design:patch()})})
+ if(!r.ok)throw Error((await r.json().catch(()=>({}))).message||'Request failed')
+ if(JSON.stringify(patch())!==current)throw Error('Selection changed. Build a new proof.')
+ save(await r.blob(),'revised-interior.pdf');$('msg').textContent='Proof exported.'
+ }catch(e){$('msg').textContent=e.message}finally{$('build').disabled=false}
+}
+show()
+</script></html>

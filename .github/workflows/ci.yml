@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: PDF tools used by the tests and the proof check
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils qpdf
+      - name: Check launchers from the checkout
+        run: |
+          test -x dev && test -x kernfinch && test -x ilayout
+          ./kernfinch --version
+          ./ilayout --version
+      - name: Lint
+        run: uv run --locked ruff check && uv run --locked ruff format --check src tests tools
+      - name: Tests
+        run: uv run --locked pytest -q
+      - name: Proof fixture is unchanged
+        run: uv run --locked python tools/check_proof.py

@@ -1,0 +1,12 @@
+{
+  "grids": {
+    "02_marks:5": {
+      "widths": [1, 2, 2],
+      "align": ["left", "left", "left"],
+      "padding": 3,
+      "balance": true,
+      "header": "plain",
+      "banded": false
+    }
+  }
+}

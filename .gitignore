@@ -1,0 +1,16 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+tmp/
+dist/
+
+.local/
+output/books/
+node_modules/
+examples/edition/builds/
+.kernfinch/
+output/agent-eval/

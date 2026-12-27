@@ -1,0 +1,10 @@
+{
+  "title": "La Route du sel",
+  "subtitle": "Une courte histoire",
+  "author": "The Kernfinch Press",
+  "series": "Exemples Kernfinch",
+  "chapters": {
+    "00_front": {"running": "La Route du sel"},
+    "01_peage": {"running": "Le péage des passeurs"}
+  }
+}

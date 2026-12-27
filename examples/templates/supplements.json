@@ -1,0 +1,18 @@
+{
+  "quay-clue": {
+    "template": "player",
+    "sheet": {
+      "title": "The Last Ferry",
+      "body": "The brass plate at the landing reads “Departures at high tide.” Someone has crossed out the last word. A bell rings from below the planks.",
+      "credit": "Mariner Press"
+    }
+  },
+  "launch": {
+    "template": "kickstarter",
+    "sheet": {
+      "title": "The Quiet Estuary",
+      "credit": "Mariner Press",
+      "callout": "A mystery on the quay"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+[project]
+name = "kernfinch"
+version = "3.7.0"
+description = "Turn a manuscript into a finished book, from the command line or with an AI agent"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/kernfinch/fonts/*-OFL.txt"]
+authors = [{ name = "Matthew David" }]
+keywords = ["book", "typesetting", "layout", "pdf", "idml", "mcp"]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+ "pydantic>=2.12,<3",
+ "pillow>=11,<14",
+ "pyphen>=0.17,<1",
+ "reportlab>=4.4,<6",
+ "uharfbuzz>=0.50,<1",
+ "pypdf>=6,<8",
+ "pypdfium2>=4.30,<7",
+ "mcp>=1.12,<2",
+ "fonttools>=4.50,<5",
+ "pyspellchecker>=0.8,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/matthewadavid/kernfinch"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[project.scripts]
+kernfinch = "kernfinch.cli:main"
+ilayout = "kernfinch.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+extend-exclude = [".local", "output", "tmp"]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

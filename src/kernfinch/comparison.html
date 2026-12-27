@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernfinch · Interior comparison</title>
+<style>
+:root{--ink:#20241f;--red:#8a3b2e;--paper:#f9f8f4;--rule:#c9c4b9;--muted:#605f58;--gold:#866a2d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eae8e2;color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,.controls,.cluster,footer,.caption,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.controls,footer{padding:14px 3.3vw;background:var(--paper);justify-content:space-between;border-bottom:1px solid var(--rule)}
+.brand,h1{font:normal 27px/1.15 Georgia,serif;margin:0;letter-spacing:-.6px}
+.brand{font-weight:bold;border-right:1px solid var(--rule);padding-right:16px;margin-right:6px}
+.brand i{color:var(--red)}
+header p{margin:0;color:var(--muted);font-size:13px}
+strong{font-weight:600}
+.status{gap:20px}
+.status div{font-size:12px;color:var(--muted)}
+.status b{color:var(--ink);display:block;font-size:16px;font-weight:550;font-variant-numeric:tabular-nums}
+.controls{padding-block:10px}
+button,input,select{color:inherit;font:inherit;border:1px solid var(--rule);border-radius:4px;background:white;padding:7px 11px;min-height:34px}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+input[type=number]{width:69px;text-align:center}
+input[type=range]{width:200px;accent-color:var(--red);padding:0}
+.cluster{gap:7px}
+.modes{gap:4px}
+main{text-align:center;padding:14px 2vw}
+.viewer{margin:auto;display:flex;align-items:flex-start;justify-content:center;gap:20px}
+figure{margin:0;width:min(45vw,calc((100vh - 250px)*.707 + 32px));min-width:min(340px,44vw)}
+figcaption{font-size:12px;color:#514f49;min-height:27px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.what{color:var(--red)}
+.page{position:relative;background:white;box-shadow:0 2px 8px #1e180d1c,0 0 0 1px #38322714}
+img{width:100%;display:block}
+#layer,#mask{position:absolute;inset:0}
+#mask{filter:invert(1);mix-blend-mode:multiply}
+#split{position:absolute;inset:0 auto 0 50%;border-left:2px solid #8a3b2e}
+#slider{justify-content:center;padding:6px 0 0}
+.viewer.one figure{width:min(76vw,calc((100vh - 255px)*.707 + 20px))}
+.viewer.zoom{flex-wrap:wrap;align-items:center}
+.viewer.zoom figure{width:min(92vw,980px)}
+#notes{margin:14px auto 3px;color:var(--muted);max-width:870px}
+#checks{font-weight:550;color:var(--ink)}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
+a{color:var(--red);text-underline-offset:2px}
+#jumper{max-width:170px}
+#editions{background:var(--paper);padding:0 3.3vw;border-bottom:1px solid var(--rule);display:flex;gap:22px}
+#editions a{font-weight:500;color:var(--muted);text-decoration:none;padding:8px 0 6px;border-bottom:2px solid transparent}
+#editions a[aria-current],#editions a:hover{color:var(--red);border-color:currentColor}
+@media(max-width:600px){#editions{gap:16px;font-size:13px}}
+@media(max-width:930px){.status{width:100%;justify-content:space-between}h1{font-size:22px}.viewer{gap:12px}figure{width:46vw}.viewer.one figure{width:min(86vw,620px)}}
+@media(max-width:600px){.viewer{flex-wrap:wrap}figure,.viewer.one figure{width:93vw}.brand{font-size:21px}h1{font-size:19px;max-width:66vw}header,.controls{padding:12px;gap:10px}.status{gap:7px;display:grid;grid-template-columns:repeat(3,1fr)}.status b{font-size:14px}.status div{font-size:11px}button,select{font-size:13px;padding:7px}.cluster{gap:5px}#jumper{max-width:135px}main{padding-block:14px}footer{justify-content:center}}
+#inspection{padding:9px 3.3vw;background:#f6f3e9;border-bottom:1px solid var(--rule)}
+#inspectHead{justify-content:space-between}
+#inspectSummary{color:var(--muted)}
+#findings{max-width:1080px;margin:12px auto}
+#findings li{list-style:none;padding:8px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+#findings b{color:var(--red);font-weight:550}
+#findings p{font:17px/1.35 Georgia,serif;margin:3px 0}
+#findings small{color:var(--muted)}
+#queue{max-width:min(320px,90vw)}
+</style>
+<header>
+<div class="cluster"><span class="brand"><!--KERNFINCH--></span><h1 id="title"></h1></div>
+<div class="status"><div><b id="total"></b>Page count</div><div id="locations" hidden><b id="anchors"></b>Same-page anchors</div><div><b id="text"></b>Raw text matches</div><div><b id="boxes"></b>Box matches</div><div><b id="pixels"></b>Identical renders</div></div>
+</header>
+<nav id="editions" aria-label="Book components" hidden></nav>
+<div class="controls">
+<div class="cluster"><button id="prev" aria-label="Previous page">←</button>
+<label>Page <input type="number" id="number" min="1" value="1"></label><button id="next" aria-label="Next page">→</button>
+<select id="jumper" aria-label="Jump to a page"><option value="">Jump to…</option></select></div>
+<div class="cluster modes" id="versions"><button id="main" aria-pressed="true">Full rebuild</button><button id="native" aria-pressed="false">Native sample</button></div>
+<div class="cluster modes"><button id="side" aria-pressed="true">Side by side</button><button id="wipe" aria-pressed="false">Wipe</button><button id="diff" aria-pressed="false">Differences</button><button id="zoom" aria-pressed="false">Enlarge</button></div>
+</div>
+<section id="inspection" hidden aria-label="Composition review">
+<div id="inspectHead" class="cluster">
+<div class="cluster"><button id="inspect" aria-expanded="false" aria-controls="findings">Inspect page</button><span id="inspectSummary"></span></div>
+<div class="cluster"><select id="queue" aria-label="Pages needing review"></select><button id="flagNext">Next flagged page →</button></div>
+</div><ul id="findings" hidden></ul></section>
+<main>
+<div id="viewer" class="viewer">
+<figure id="old"><figcaption id="before">Original</figcaption><div class="page"><img alt="Original edition" id="a"></div></figure>
+<figure><figcaption class="what" id="label">Kernfinch</figcaption><div class="page"><img alt="Kernfinch edition" id="b"><img alt="Original overlay" id="layer" hidden><img id="mask" alt="Changed pixels" hidden><div id="split" hidden></div></div></figure></div>
+<div class="cluster" id="slider" hidden><span id="wipeLabel">Original</span><input type="range" id="position" value="50" aria-label="Wipe position"><!--KERNFINCH--></div>
+<div id="notes" aria-live="polite"><span id="checks"></span> <span id="explanation"></span></div>
+</main>
+<footer><span id="method"></span><a href="comparison.json">Measurements</a></footer>
+<script>
+const {summary:s,pages}=/*DATA*/;
+const $=id=>document.getElementById(id),count=s.page_count,has=s.files.length>2;
+let n=Number(location.hash.slice(1))||s.guide?.start||s.sample_first||1,mode='side',native=false,zoom=false;
+const press=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const stamp=(id,str)=>$(id).textContent=str;
+const before=s.guide?.before||'Original';
+stamp('before',before);stamp('wipeLabel',before);$('a').alt=before;$('layer').alt=before+' overlay';
+const flagged=pages.filter(p=>p.inspection&&(p.inspection.lines.length||p.inspection.art.length));
+$('queue').add(new Option('Review queue · '+flagged.length+' pages',''));
+for(const {n,inspection:i} of flagged){
+ const names=[...new Set(i.lines.flatMap(line=>line.flags).map(k=>k.replaceAll('_',' ')))];
+ if(i.art.length)names.push('art below 300 ppi');
+ $('queue').add(new Option(n+' · '+names.join(', '),n));
+}
+$('queue').onchange=e=>{if(e.target.value){n=+e.target.value;native=false;draw()}};
+$('flagNext').disabled=!flagged.length;
+$('flagNext').onclick=()=>{n=(flagged.find(p=>p.n>n)||flagged[0]).n;draw()};
+$('inspect').onclick=()=>{
+ const open=$('findings').hidden;
+ $('findings').hidden=!open;$('inspect').setAttribute('aria-expanded',String(open));
+};
+function inspection(i){
+ $('inspection').hidden=!i||native;
+ if(!i)return;
+ $('queue').value=flagged.some(p=>p.n===n)?String(n):'';
+ const count=i.lines.length+i.art.length;
+ stamp('inspectSummary','Page '+n+' · '+(count?count+' review '+(count===1?'item':'items'):'No spacing or resolution flags')+(i.initials.length?' · Optical initial':''));
+ $('findings').replaceChildren();
+ const add=(title,body,source)=>{
+   const li=document.createElement('li');
+   for(const [tag,text] of [['b',title],['p',body],['small',source]]){
+     if(text){const el=document.createElement(tag);el.textContent=text;li.append(el)}
+   }
+   $('findings').append(li);
+ };
+ for(const it of i.initials)add('Optical initial',it.depth+' lines · '+it.size+' pt · '+it.ink_gap+' pt clearance');
+ for(const line of i.lines)add(line.flags.map(k=>k.replaceAll('_',' ')).join(' · ')+' · '+line.space_ratio+'× normal space',line.text,line.source+' · paragraph line '+line.line);
+ for(const art of i.art)add('Illustration below 300 ppi',art.key+' · '+art.ppi+' ppi at placed size');
+ if(!count&&!i.initials.length)add('No review items','Checks cover body paragraphs and placed image resolution.');
+}
+const label=s.files[0].title.split(':')[0];
+stamp('title',label);document.title=label+' · Kernfinch';
+stamp('total',s.files[0].pages===s.files[1].pages?count:s.files[0].pages+' → '+s.files[1].pages);
+for(const [id,key] of [['text','exact_text'],['boxes','exact_geometry'],['pixels','exact_pixels']])stamp(id,s[key]+' / '+count);
+$('versions').hidden=!has;
+if(s.anchors){$('locations').hidden=false;stamp('anchors',s.anchors.same+' / '+s.anchors.original)}
+if(has)stamp('native','Native pp. '+s.sample_first+'–'+(s.sample_first+s.files[2].pages-1));
+stamp('method',s.text_reader+' · PDFium previews · Arrow keys turn pages');
+for(const [key,url] of Object.entries(s.guide?.editions||{})){
+ const anchor=document.createElement('a');anchor.href=url;anchor.textContent=key;
+ if(new URL(url,location.href).pathname===location.pathname)anchor.setAttribute('aria-current','page');
+ $('editions').hidden=false;$('editions').append(anchor);
+}
+const list=new Map([[1,'First page'],[count,'Last page']]);
+if(has)list.set(s.sample_first,'Native sample');
+for(const [num,name] of Object.entries(s.guide?.jumps||{}))list.set(Number(num),name);
+if(!s.guide)for(const p of pages.filter(p=>p.text===false).slice(0,12))list.set(p.n,'Text change');
+for(const [num,name] of [...list].sort((a,b)=>a[0]-b[0]))$('jumper').add(new Option(num+' · '+name,num));
+function wipe(){const percent=$('position').value;$('layer').style.clipPath='inset(0 '+(100-percent)+'% 0 0)';$('split').style.left=percent+'%'}
+function draw(){
+ const lo=native?s.sample_first:1,hi=native?lo+s.files[2].pages-1:count;
+ n=Math.max(lo,Math.min(hi,Math.trunc(n)||lo));
+ const row=pages[n-1];inspection(row.inspection);
+ $('number').min=lo;$('number').max=hi;$('number').value=n;$('next').disabled=n===hi;$('prev').disabled=n===lo;
+ $('jumper').value=list.has(n)?String(n):'';
+ const image=native?row.sample:row.candidate;
+ if(!image||!row.original)mode='side';
+ if(native&&mode==='diff')mode='side';
+ $('diff').disabled=native||row.delta===null;
+ if(mode==='diff'&&row.delta===null)mode='side';
+ $('wipe').disabled=!image||!row.original;
+ for(const key of ['side','wipe','diff'])press(key,key===mode);
+ press('native',native);press('main',!native);press('zoom',zoom);
+ $('viewer').className='viewer'+(mode!=='side'?' one':'')+(zoom?' zoom':'');
+ $('old').hidden=mode!=='side';
+ for(const [id,url] of [['a',row.original],['b',image],['layer',row.original],['mask',row.mask]]){
+   if(url)$(id).src=url;else $(id).removeAttribute('src');
+ }
+ $('layer').hidden=$('slider').hidden=$('split').hidden=mode!=='wipe';
+ $('mask').hidden=mode!=='diff'||!row.mask;
+ $('b').style.opacity=mode==='diff'?'.1':'1';wipe();
+ stamp('label',mode==='wipe'?before+' / Kernfinch':mode==='diff'?'Changed pixels':native?'Kernfinch · Native compositor':s.guide?.caption||'Kernfinch · Candidate');
+ if(native){
+ stamp('checks','Independent typesetting · '+n);
+ stamp('explanation','The counts above describe the full rebuild. Compare the native pages by eye.');
+ }else{
+ const absent=!row.original||!image;
+ stamp('checks',absent?'Page missing from one edition.':(row.text?'Same extracted text':'Raw text differs')+' · '+(row.geometry?'Same geometry':'Geometry differs')+(row.delta===null?'':' · '+row.delta.toFixed(2)+'% changed pixels.'));
+ stamp('explanation',mode==='diff'?'Dark marks show pixels changing by more than 12 levels in any RGB channel.':s.guide?.details?.[n]||s.guide?.note||'Pages are paired by physical page number.');
+ }
+}
+$('number').onchange=e=>{n=Math.round(+e.target.value);draw()};
+$('jumper').onchange=e=>{if(e.target.value){n=+e.target.value;native=false;draw()}};
+$('position').oninput=wipe;
+$('next').onclick=()=>{n++;draw()};$('prev').onclick=()=>{n--;draw()};
+$('native').onclick=()=>{native=true;if(!pages[n-1].sample)n=s.sample_first;draw()};
+$('main').onclick=()=>{native=false;draw()};
+$('zoom').onclick=()=>{zoom=!zoom;draw()};
+for(const key of ['side','wipe','diff'])$(key).onclick=()=>{mode=key;draw()};
+document.addEventListener('keydown',e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){n+=e.key==='ArrowRight'?1:-1;draw()}});
+window.addEventListener('hashchange',()=>{native=false;n=Number(location.hash.slice(1))||1;draw()});
+draw();
+</script>
+</html>

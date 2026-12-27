@@ -1,0 +1,78 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "component": {
+      "default": "interior",
+      "enum": [
+        "interior",
+        "paperback",
+        "hardcover"
+      ],
+      "title": "Component",
+      "type": "string"
+    },
+    "trim_mm": {
+      "items": {
+        "exclusiveMinimum": 0,
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Trim Mm",
+      "type": "array"
+    },
+    "bleed_mm": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Bleed Mm",
+      "type": "number"
+    },
+    "pages": {
+      "maximum": 1024,
+      "minimum": 1,
+      "title": "Pages",
+      "type": "integer"
+    },
+    "target_ppi": {
+      "default": 300,
+      "maximum": 1200,
+      "minimum": 72,
+      "title": "Target Ppi",
+      "type": "integer"
+    },
+    "expected_icc": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Expected Icc",
+      "type": "string"
+    },
+    "preferred_formats": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Preferred Formats",
+      "type": "array"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "trim_mm",
+    "bleed_mm",
+    "pages",
+    "expected_icc"
+  ],
+  "title": "PrintProfile",
+  "type": "object"
+}

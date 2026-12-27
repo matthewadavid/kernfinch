@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style Studio · Kernfinch</title>
+<style>
+:root{--deep:#20483f;--fog:#e8ede8;--text:#202b27;--soft:#616963;--hair:#dadbd4;--milk:#faf9f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:var(--milk)}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--hair);border-radius:6px;background:#fff;min-width:0;padding:7px 10px}
+button,select,input[type=color],input[type=checkbox],input[type=range],summary{cursor:pointer;accent-color:var(--deep)}
+button:hover,button:focus-visible{border-color:var(--deep);background:var(--fog)}
+button:disabled{opacity:.52;cursor:default}
+button.action{background:var(--deep);color:white;border-color:var(--deep);font-weight:550}
+button.action:hover{background:#366656}
+header,.line,.actions,nav,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:67px;padding:0 24px;background:white;border-bottom:1px solid var(--hair)}
+strong{font:normal 26px Georgia,serif;letter-spacing:-1px}
+header b{color:var(--soft);font-size:14px;font-weight:500;margin-left:14px;border-left:1px solid var(--hair);padding:3px 0 3px 15px}
+main{display:grid;grid-template-columns:258px minmax(0,1fr) 304px;height:calc(100dvh - 67px)}
+aside{padding:20px 18px;overflow:auto;scrollbar-width:thin}
+h2,.label,small{font-size:11px;letter-spacing:.115em;font-weight:650;color:var(--soft);text-transform:uppercase}
+h2{margin:0 0 16px}#count{float:right}#cards{display:grid;gap:9px}
+.card{padding:8px;display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:8px;background:white}
+.card[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 1px var(--deep);background:#eef3ee}
+.card img{width:48px;height:68px;object-fit:contain;background:white;box-shadow:0 1px 4px #10231725}
+.card span{min-width:0;display:block;font:17px Georgia,serif;overflow-wrap:anywhere}
+.card em{font:12px system-ui;display:block;margin-top:3px;color:var(--soft)}
+.strip{display:flex;gap:3px;margin-top:7px}
+.strip i{display:block;width:18px;height:9px;border-radius:2px;box-shadow:inset 0 0 0 1px #0001}
+#bookName{font:22px Georgia,serif;letter-spacing:-.4px;margin-bottom:8px;overflow-wrap:anywhere}
+#bookName+div{margin-bottom:22px}
+#stage{background:#e5e6e2;display:flex;flex-direction:column;min-width:0;border-inline:1px solid var(--hair);position:relative}
+nav{padding:13px 18px;flex-wrap:wrap;font-size:13px;min-height:60px}
+nav button,nav select{background:#f7f8f6;border-color:#d3d5ce}
+nav .tools{gap:5px}#index{font-size:12px;font-variant-numeric:tabular-nums;color:#4c5852}
+figure{margin:0 auto;width:100%;padding:6px 18px 14px;flex:1;min-height:0;text-align:center;overflow:auto;position:relative}
+#sheet{position:absolute;inset:7px 0 14px;margin:auto;height:calc(100% - 21px);width:auto;max-width:93%;object-fit:contain;filter:drop-shadow(0 4px 6px #243d3629);cursor:zoom-in}
+figure.large #sheet{position:static;width:max(100%,790px);height:auto;max-width:none;cursor:zoom-out}
+footer{justify-content:center;padding:0 20px 12px;flex-direction:column;gap:6px;text-align:center}
+#legend,#status,small.note,.hint{font:12px/1.45 system-ui;color:#535e56;letter-spacing:normal;text-transform:none}
+#status{max-width:62ch;min-height:18px}#status.error,#contrast.error{color:#973921;font-weight:600}
+#props{background:#fff;padding:18px 20px}
+#props input[type=text]{width:100%}
+#name{font:22px Georgia;border:none;border-bottom:1px solid var(--hair);border-radius:0;padding:2px 0 7px}
+#desc{font:13px/1.4 system-ui;color:var(--soft);margin:8px 0 16px;overflow-wrap:anywhere}
+#palette{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#palette label{font-size:11px;text-align:center;color:var(--soft)}
+input[type=color]{display:block;width:100%;height:36px;padding:0;border:0;background:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0 0 4px}
+input[type=color]::-webkit-color-swatch{border:1px solid #14141420;border-radius:4px}
+#contrast{font-size:12px;margin:8px 0;color:var(--deep)}
+section{border-top:1px solid var(--hair);padding:15px 0}
+section h2{margin-bottom:10px}
+.line{font-size:13px;margin:6px 0}
+.line select{font-size:13px;width:59%;padding:6px}
+.line input[type=range]{width:47%;padding:0}
+output{font-variant-numeric:tabular-nums;min-width:43px;text-align:right}
+.checks{display:grid;grid-template-columns:1fr 1fr;font-size:12px}
+.checks label{display:flex;align-items:center;gap:3px}
+summary{margin-bottom:9px;font-size:13px}
+#save,#new{width:100%;margin-top:12px}#face{color:var(--deep);overflow-wrap:anywhere}
+#swatch{padding:12px;margin:10px 0;font-family:Georgia,serif;overflow-wrap:anywhere}
+#swatch b{font:inherit;display:block;border-bottom:1px solid;margin-bottom:5px}
+#shelf{display:grid;gap:6px;margin-top:9px}#shelf button{text-align:left;overflow-wrap:anywhere}
+#props>.line button{padding:3px 6px;font-size:12px}
+#desc[contenteditable=true]{cursor:text}
+@media(max-height:780px){aside{padding-block:12px}.card img{height:54px;width:38px}.card{padding:6px}#cards{gap:7px}section{padding:9px 0}}
+@media(max-width:1090px){main{grid-template-columns:205px minmax(0,1fr) 265px}aside,#props{padding:13px}.card{gap:7px}.card span{font-size:15px}nav{padding-inline:8px;gap:5px}}
+@media(max-width:840px){main{display:flex;flex-direction:column;height:auto}#stage{height:81vh;border:none}aside{overflow:visible}#cards{display:flex;overflow:auto;padding:3px}.card{flex:0 0 176px}#bookName{font-size:21px}#bookName+div{margin-bottom:9px}h2{margin-bottom:6px}header{height:auto;padding:12px;flex-wrap:wrap}#new{width:auto;margin:5px 0 0}#props{padding:18px}nav{justify-content:center}#shelf{display:flex;flex-wrap:wrap}#shelf:empty{display:none}.actions{gap:6px;font-size:12px}header b{margin-left:6px;padding-left:8px}.line select{width:54%}}
+</style></head><body>
+<header><div><strong><!--KERNFINCH--></strong><b>Style Studio</b></div><div class="actions"><button id="load">Import style</button><input type="file" accept=".json" hidden id="file"><button id="download">Save style ↓</button><button id="pdf" class="action">Export book ↓</button></div></header>
+<main>
+<aside>
+<div id="bookName"></div><div class="hint" id="bookMeta"></div>
+<h2>Style library <span id="count"></span></h2><div id="cards"></div>
+<button id="new">＋ Create from selection</button><div id="shelf"></div>
+</aside>
+<div id="stage">
+<nav><div class="tools"><button id="prev" title="Previous sample" aria-label="Previous sample">←</button><select id="pages" aria-label="Base page"></select><button id="next" title="Next sample" aria-label="Next sample">→</button></div><div class="tools"><span id="index"></span><button id="zoom">Enlarge</button></div></nav>
+<figure><img id="sheet" alt="Native book proof"></figure>
+<footer><div id="legend"></div><div class="tools"><input type="number" min="1" id="physical" style="width:72px" aria-label="Physical page"><button class="action" id="proof">Proof page</button></div><div role="status" id="status"></div></footer>
+</div>
+<aside id="props">
+<div class="line"><h2>Style settings</h2><button id="reset">Reset</button></div>
+<input type="text" id="name" maxlength="64" aria-label="Style name"><div id="desc" contenteditable="true" role="textbox" aria-label="Description"></div>
+<section><h2>Palette</h2><div id="palette"></div><div id="contrast"></div><details><summary>Section tabs</summary><div id="tabs"></div></details></section>
+<section><h2>Type &amp; composition</h2><div id="choices"></div><div id="face" class="hint"></div><div id="swatch"><b>Chapter one</b><span>The first page of a new story.</span></div><div id="sliders"></div></section>
+<section><h2>Page details</h2><div id="more"></div><div class="checks" id="checks"></div></section>
+<button id="save" class="action">Keep in my library</button>
+<p class="hint">Saved styles stay in this browser when available. Use Save style for a portable JSON file. Import it into another edition to reuse these settings.</p>
+</aside></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), live=location.protocol==='http:', items=data.items, keys=Object.keys(items), roles={ink:'Text',headings:'Titles',accent:'Accent',rule:'Rule',paper:'Paper'}
+let key=keys[0],s,base,slot=0,shelf=[],busy=false,generation=0,objectUrl,dirty=false
+const status=(t,bad=false)=>{$('status').textContent=t;$('status').classList.toggle('error',bad)}
+const make=(tag,text,parent,attrs={})=>{const el=document.createElement(tag);el.textContent=text;Object.assign(el,attrs);parent.append(el);return el}
+const download=(blob,name)=>{let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('bookName').textContent=data.title;$('bookMeta').textContent=data.count+' pages  ·  Native edition';$('count').textContent=keys.length
+const initial=data.pages.indexOf(+location.hash.slice(1));if(initial>=0)slot=initial
+for(const p of data.pages)$('pages').add(new Option('Page '+p,p))
+for(let k of keys){
+ const item=items[k],st=item.style,btn=make('button','',$('cards'),{className:'card',id:'pick-'+k})
+ if(!item.error)make('img','',btn,{alt:'',src:'source-'+k+'-'+data.pages[0]+'.webp'})
+ const label=make('span',st.name,btn)
+ make('em',item.error?'Needs review':item.count+' pages',label)
+ const strip=make('div','',label,{className:'strip'})
+ for(let r in roles)make('i','',strip).style.background=st[r]
+ btn.onclick=()=>pick(k,st)
+}
+const inputs={},options={layout:['Layout',{heritage:'Heritage',nordic:'Nordic',ember:'Ember'}],body_font:['Body',{project:'Project fonts',spectral:'Spectral'}],display_font:['Display',{match:'Auto pair',body:'Match body','dm-serif':'DM Serif','dm-italic':'DM Serif Italic',plex:'Plex Mono'}],caption:['Captions',{classic:'Classic',small_caps:'Small capitals',rubric:'Rubric'}],figures:['Figures',{tabular:'Tabular',oldstyle:'Old style',proportional:'Proportional'}]}
+for(let k in roles){let label=make('label','',$('palette'));inputs[k]=make('input','',label,{id:k,type:'color'});label.append(roles[k])}
+for(let [k,[label,opts]] of Object.entries(options)){
+ inputs[k]=make('select','',make('label',label,$(['caption','figures'].includes(k)?'more':'choices'),{className:'line'}),{id:k})
+ for(let val in opts)inputs[k].add(new Option(opts[val],val))
+}
+const ranges={title:['Title',16,30,.5],scale:['Size',.92,1.08,.01],leading:['Leading',.96,1.08,.01],measure:['Margins',-12,15,.5]}
+for(const [k,[label,min,max,step]] of Object.entries(ranges)){
+ const row=make('label',label,$('sliders'),{className:'line'})
+ inputs[k]=make('input','',row,{type:'range',min,max,step,id:k})
+ make('output','',row,{id:k+'Val'})
+}
+for(let [k,v] of Object.entries({outside:'Outer folios',banded:'Row bands',initials:'Drop caps'})){
+ let l=make('label','',$('checks'));inputs[k]=make('input','',l,{type:'checkbox',id:k});l.append(v)
+}
+inputs.name=$('name')
+function tabs(){
+ $('tabs').replaceChildren()
+ if(!s.tabs.length)make('p','Follows title and accent colors.',$('tabs'),{className:'hint'})
+ s.tabs.forEach((c,i)=>{let x=make('input','',$('tabs'),{type:'color',title:'Section '+(i+1),value:c});x.style='width:32px;display:inline-block';x.oninput=()=>{s.tabs[i]=x.value;edit()}})
+ let row=make('div','',$('tabs'),{className:'tools'})
+ make('button','Add tab',row,{disabled:s.tabs.length>=12}).onclick=()=>{s.tabs.push(s.headings);tabs();edit()}
+ make('button','Clear',row).onclick=()=>{s.tabs=[];tabs();edit()}
+}
+function lum(c){return c.slice(1).match(/../g).reduce((a,x,i)=>{let z=parseInt(x,16)/255;return a+[.2126,.7152,.0722][i]*(z<=.04045?z/12.92:((z+.055)/1.055)**2.4)},0)}
+function ratio(x,y){let a=lum(x),b=lum(y);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+function validate(){
+ const contrast=Math.min(...['ink','accent','headings'].flatMap(k=>[ratio(s[k],s.paper),ratio(s[k],'#ffffff')]))
+ $('contrast').textContent='Lowest contrast '+contrast.toFixed(2)+' ∶ 1  ·  '+(contrast<3?'Too low':contrast<4.5?'Review small type':'Pass')
+ $('contrast').classList.toggle('error',contrast<3)
+ for(let k in ranges)$(k+'Val').textContent=['leading','scale'].includes(k)?Math.round(s[k]*100)+'%':s[k]+' pt'
+ const body=s.body_font==='project'?data.project:'Spectral',display=s.display_font==='match'?({heritage:'body',nordic:'plex',ember:'dm-italic'})[s.layout]:s.display_font
+ $('face').textContent=body+'  /  '+({body:'same family',plex:'IBM Plex Mono','dm-italic':'DM Serif Display Italic','dm-serif':'DM Serif Display'})[display]
+ const sw=$('swatch');sw.style.background=s.paper;sw.style.color=s.ink;sw.style.paddingInline=16+s.measure+'px';sw.style.fontSize=14*s.scale+'px';sw.style.lineHeight=1.4*s.leading;sw.title='Quick color and spacing sample in browser fonts'
+ sw.firstChild.style.cssText='font-size:'+s.title*.85+'px;color:'+s.headings+';border-color:'+s.rule+';text-align:'+(s.layout==='nordic'?'left':'center')+';font-style:'+(display==='dm-italic'?'italic':'normal')+';font-family:'+(display==='plex'?'monospace':'Georgia')
+ const ok=contrast>=3&&s.name.trim()&&s.name.length<=64&&s.description.length<=320
+ for(let id of ['save','download','pdf','proof'])$(id).disabled=!ok||busy
+ return ok
+}
+function edit(){
+ dirty=true;generation++;$('legend').textContent='Previous proof  ·  Changes pending'
+ if(!validate())status('Check the style name, description length and text contrast.',true)
+ else status(live?'Proof a page to see the new layout.':'Save the style, then import it in the live studio to recompose.')
+}
+for(let [k,x] of Object.entries(inputs))x.oninput=()=>{s[k]=x.type==='checkbox'?x.checked:x.type==='range'?Number(x.value):x.value;edit()}
+$('desc').oninput=()=>{s.description=$('desc').textContent;edit()}
+function sample(){
+ generation++
+ const item=items[key],n=data.pages[slot],target=item.samples[n]||n
+ $('pages').selectedIndex=slot;$('physical').value=target;$('index').textContent=(slot+1)+' / '+data.pages.length
+ $('sheet').hidden=!!item.error
+ if(item.error){$('legend').textContent='No sample';status(item.error,true);return}
+ $('sheet').src='source-'+key+'-'+n+'.webp'
+ for(let k of keys){const im=$('pick-'+k).querySelector('img');if(im)im.src='source-'+k+'-'+n+'.webp'}
+ $('legend').textContent=item.style.name+'   ·   Page '+target+' of '+item.count+'   ·   '+item.flags+' spacing flags'+(dirty?'   ·   Preset only':'')
+ status(dirty?'This is the base style. Proof a page to see changes.':live?'Native sample  ·  Choose any physical page for a fresh proof.':'For custom proofs and PDF export, open the live studio.')
+}
+function pick(k,st,custom=false){
+ key=k;base=structuredClone(st);s=structuredClone(st);dirty=custom
+ for(let id of keys)$('pick-'+id).setAttribute('aria-pressed',!custom&&id===k)
+ for(const [k,x] of Object.entries(inputs)){if(x.type==='checkbox')x.checked=s[k];else x.value=s[k]}
+ $('desc').textContent=s.description;tabs();validate();sample()
+}
+$('pages').onchange=e=>{slot=e.target.selectedIndex;sample()}
+for(let n of [-1,1])$(n<0?'prev':'next').onclick=()=>{slot=(slot+n+data.pages.length)%data.pages.length;sample()}
+$('zoom').onclick=$('sheet').onclick=()=>{$('zoom').textContent=document.querySelector('figure').classList.toggle('large')?'Fit page':'Enlarge'}
+$('reset').onclick=()=>pick(key,base,JSON.stringify(base)!==JSON.stringify(items[key].style))
+$('new').onclick=()=>{s.name=('My '+s.name).slice(0,64);$('name').value=s.name;$('name').select();edit()}
+$('download').onclick=()=>download(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}),(s.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'style')+'.json')
+function valid(st){
+ if(st?.format==='ilayout.style/1')st.format='kernfinch.style/1' 
+ const def=items.winter.style
+ return st&&st.format===def.format&&Object.keys(st).length===Object.keys(def).length&&Object.keys(def).every(k=>typeof st[k]===typeof def[k])&&Object.keys(options).every(k=>Object.hasOwn(options[k][1],st[k]))&&Object.keys(ranges).every(k=>st[k]>=ranges[k][1]&&st[k]<=ranges[k][2])&&Array.isArray(st.tabs)&&st.tabs.length<=12&&[...st.tabs,...Object.keys(roles).map(k=>st[k])].every(c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c))
+}
+function saved(){
+ $('shelf').replaceChildren()
+ if(data.current&&valid(data.current)&&!keys.some(k=>JSON.stringify(data.current)===JSON.stringify(items[k].style)))make('button','Project style',$('shelf')).onclick=()=>pick(keys[0],data.current,true)
+ for(let [k,v] of shelf)if(keys.includes(k)&&valid(v))make('button',v.name,$('shelf')).onclick=()=>pick(k,v,true)
+}
+const store='kernfinch.styles.1'
+try{const old=localStorage.getItem('ilayout.styles.1');if(old&&!localStorage.getItem(store))localStorage.setItem(store,old)}catch{}
+try{shelf=JSON.parse(localStorage.getItem(store)||'[]');saved()}catch{shelf=[]}
+$('save').onclick=()=>{
+ shelf=[[key,structuredClone(s)],...shelf.filter(([,v])=>v.name!==s.name)].slice(0,32);saved()
+ try{localStorage.setItem(store,JSON.stringify(shelf));status('Kept in this browser. Save a file to use it in a different session.')}catch{status('Kept for this session. Save the style as a file to keep it.')}
+}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{const file=e.target.files[0];if(file.size>50000)throw Error()
+ let st=JSON.parse(await file.text());if(!valid(st))throw Error()
+ pick(key,st,true);edit()
+ }catch{status('Choose a complete Kernfinch style JSON file.',true)}
+ e.target.value=''
+}
+async function apply(action){
+ if(!live){status('Run Open Style Studio.command, then import your saved style.',true);return}
+ const page=Number($('physical').value),rev=++generation
+ if(!Number.isInteger(page)||page<1){status('Enter a physical page number.',true);return}
+ busy=true;validate();status('Composing the full book…')
+ try{
+ const response=await fetch(action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page,design:{style:s,base_revision:data.revision}})})
+ if(!response.ok)throw Error((await response.json().catch(()=>({}))).message||'Check the style and composition settings.')
+ const blob=await response.blob();if(rev!==generation)return
+ if(action==='export'){download(blob,'kernfinch-interior.pdf');status('Reading PDF exported. The project is unchanged.')}
+ else{if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(blob);$('sheet').hidden=false;$('sheet').src=objectUrl;$('legend').textContent=s.name+'  ·  Physical page '+page;status('Fresh native proof')}
+ }catch(err){if(rev===generation)status(err.message,true)}
+ finally{busy=false;validate()}
+}
+$('proof').onclick=()=>apply('preview');$('pdf').onclick=()=>apply('export')
+const selected=keys.find(k=>JSON.stringify(items[k].style)===JSON.stringify(data.current))||keys[0]
+pick(selected,items[selected].style)
+</script></body></html>

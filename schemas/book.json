@@ -1,0 +1,310 @@
+{
+  "$defs": {
+    "Chapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 56,
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "kicker": {
+          "anyOf": [
+            {
+              "maxLength": 90,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kicker"
+        },
+        "running": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Running"
+        },
+        "opener": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Opener"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tailpiece": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tailpiece"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "start": {
+          "default": "recto",
+          "enum": [
+            "next",
+            "recto",
+            "verso"
+          ],
+          "title": "Start",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 300000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "text"
+      ],
+      "title": "Chapter",
+      "type": "object"
+    },
+    "Opener": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "maxLength": 250,
+          "minLength": 1,
+          "title": "Src",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 1500,
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "focus_x": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Focus X",
+          "type": "number"
+        },
+        "focus_y": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Focus Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ],
+      "title": "Opener",
+      "type": "object"
+    },
+    "Tailpiece": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "maxLength": 250,
+          "minLength": 1,
+          "title": "Src",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 1500,
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "width": {
+          "default": 98,
+          "maximum": 175,
+          "minimum": 24,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "default": 66,
+          "maximum": 180,
+          "minimum": 18,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ],
+      "title": "Tailpiece",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.2",
+      "title": "Version",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "author": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Author",
+      "type": "string"
+    },
+    "running": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Running"
+    },
+    "width": {
+      "default": 432,
+      "maximum": 900,
+      "minimum": 300,
+      "title": "Width",
+      "type": "number"
+    },
+    "height": {
+      "default": 648,
+      "maximum": 1200,
+      "minimum": 430,
+      "title": "Height",
+      "type": "number"
+    },
+    "bleed": {
+      "default": 9,
+      "maximum": 36,
+      "minimum": 0,
+      "title": "Bleed",
+      "type": "number"
+    },
+    "inside": {
+      "default": 66,
+      "maximum": 200,
+      "minimum": 36,
+      "title": "Inside",
+      "type": "number"
+    },
+    "outside": {
+      "default": 54,
+      "maximum": 200,
+      "minimum": 30,
+      "title": "Outside",
+      "type": "number"
+    },
+    "binding_safe": {
+      "default": 36,
+      "maximum": 180,
+      "minimum": 0,
+      "title": "Binding Safe",
+      "type": "number"
+    },
+    "edge_safe": {
+      "default": 24,
+      "maximum": 40,
+      "minimum": 0,
+      "title": "Edge Safe",
+      "type": "number"
+    },
+    "size": {
+      "default": 11.5,
+      "maximum": 16,
+      "minimum": 9,
+      "title": "Size",
+      "type": "number"
+    },
+    "leading": {
+      "default": 16,
+      "maximum": 26,
+      "minimum": 11,
+      "title": "Leading",
+      "type": "number"
+    },
+    "accent": {
+      "default": "#8A3B2E",
+      "pattern": "^#[a-fA-F0-9]{6}$",
+      "title": "Accent",
+      "type": "string"
+    },
+    "first": {
+      "default": 1,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "First",
+      "type": "integer"
+    },
+    "title_page": {
+      "default": true,
+      "title": "Title Page",
+      "type": "boolean"
+    },
+    "contents": {
+      "default": true,
+      "title": "Contents",
+      "type": "boolean"
+    },
+    "pad_even": {
+      "default": true,
+      "title": "Pad Even",
+      "type": "boolean"
+    },
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/Chapter"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Chapters",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "author",
+    "chapters"
+  ],
+  "title": "Book",
+  "type": "object"
+}

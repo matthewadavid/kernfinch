@@ -1,0 +1,12 @@
+{
+  "title": "The Salt Road",
+  "subtitle": "A Short History, with Notes",
+  "author": "The Kernfinch Press",
+  "series": "Kernfinch Samples",
+  "chapters": {
+    "00_front": {"running": "The Salt Road"},
+    "01_toll": {"running": "The Ferrymen’s Toll"},
+    "02_carried": {"running": "What the Road Carried"},
+    "03_last": {"running": "The Last Toll"}
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "composer": "quality",
+  "optical": true,
+  "hyphen_limit": 1,
+  "letter_space": 0.014,
+  "space_min": 0.84,
+  "space_max": 2.35
+}

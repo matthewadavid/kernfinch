@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+if ! command -v uv >/dev/null 2>&1 && [ -x "$HOME/.local/bin/uv" ]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+cd "$(dirname "$0")"
+export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$HOME/.cache/kernfinch/dev-1.1}"
+exec uv run --locked "$@"

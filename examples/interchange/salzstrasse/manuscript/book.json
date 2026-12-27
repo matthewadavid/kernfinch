@@ -1,0 +1,11 @@
+{
+  "title": "Die Salzstraße",
+  "subtitle": "Eine kurze Geschichte und ein Abenteuer",
+  "author": "The Kernfinch Press",
+  "series": "Kernfinch-Muster",
+  "chapters": {
+    "00_front": {"running": "Die Salzstraße"},
+    "01_zoll": {"running": "Der Fährzoll"},
+    "02_tor": {"running": "Das Tor am Kreuzweg"}
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernfinch · Word review</title>
+<style>
+body{background:#f8f7f3;color:#252c28;font:15px/1.5 system-ui;margin:3vw auto;max-width:1080px;padding:0 4vw}
+h1{font:42px Georgia;margin:16px 0}small,a{color:#496653}b{font-size:12px;letter-spacing:.12em}section{background:#f8f7f3;position:sticky;top:0;padding:15px 0;border-bottom:1px solid #c8ccc4;display:flex;flex-wrap:wrap;gap:9px;align-items:center}button,input,select{border:1px solid #c8ccc4;padding:9px;border-radius:5px;font:inherit;background:white;max-width:160px}
+article{display:grid;grid-template-columns:78px 1fr 1fr;gap:16px;border-bottom:1px solid #ddd;padding:15px 0}
+article div{font:18px/1.4 Georgia;overflow-wrap:anywhere}small{font:12px/1.6 system-ui;display:block}mark{background:#ffe4a9}#page{width:62px}button{cursor:pointer}#range{font-size:13px}p{max-width:82ch}
+@media(max-width:680px){article{grid-template-columns:1fr 1fr}article>b{grid-column:span 2}section{position:static}article div{font-size:15px}}
+</style>
+<b><!--KERNFINCH--> &nbsp; / &nbsp; TEXT PROOF</b><h1>Word review</h1>
+<p id="stats"></p><p>Earlier text on the left, new text on the right. Select a word to see its coordinates in points from the top left of the page. Page numbers are physical PDF pages. Moved means the word crossed a page boundary. Changes, additions and removals need review. Headers, tracked letters, hyphens and reading order can produce false differences.</p>
+<a id="visual" hidden href="visual.html">Open visual proof ↗</a> &nbsp; <a href="words.csv">All words and boxes ↓</a> &nbsp; <a href="source.json">Source checks</a> &nbsp; <a href="summary.json">Summary</a>
+<section><select id="kind" aria-label="Change type"></select><input type="number" min="1" placeholder="Page" aria-label="Page" id="page"><input id="search" type="search" placeholder="Find a word" aria-label="Word"><button id="prev">←</button><button id="next">→</button><span id="range"></span></section><main></main>
+<script>
+const m=/*DATA*/,q=s=>document.querySelector(s), counts=m.summary.counts;
+q('#visual').hidden=!('shifts_over_two_points' in m.summary);q('#stats').textContent=m.summary.words.join(' → ')+' extracted tokens. '+(counts.same||0)+' aligned on the same page. '+Object.entries(m.summary.trace).map(([k,v])=>v+' source passages '+k).concat(Object.entries(m.summary.table_cells).map(([k,v])=>v+' table cells '+k)).join(' · ');
+for(let k of ['all','moved','changed','removed','added'])q('#kind').add(new Option(k+'  ·  '+(k==='all'?m.rows.length:counts[k]||0),k))
+let offset=0
+function show(step=0){
+const kind=q('#kind').value,page=Number(q('#page').value),search=q('#search').value.toLowerCase()
+const list=m.rows.filter(([k,...w])=>(k===kind||kind==='all')&&w.some(i=>i&&(!page||i[0]===page)&&i[2].toLowerCase().includes(search)))
+offset=step?Math.max(0,offset+step*50):0
+q('#prev').disabled=offset===0;q('#next').disabled=offset+50>=list.length;q('#range').textContent=list.length?(offset+1)+'–'+Math.min(offset+50,list.length)+' of '+list.length:'No matches'
+q('main').replaceChildren()
+for(const [k,...w] of list.slice(offset,offset+50)){
+const row=document.createElement('article');const label=document.createElement('b');label.textContent=k;row.append(label)
+for(const item of w){
+const col=document.createElement('div');row.append(col)
+if(!item){col.textContent='—';continue}
+const [n,l,t,r,box,src]=item,title=document.createElement('small'),word=document.createElement('mark')
+title.textContent='p. '+n+'  '+src;word.textContent=t;word.title=box.join(', ');word.tabIndex=0;word.style.cursor='pointer';word.onclick=word.onfocus=()=>title.textContent='p. '+n+'   '+box.join(' · ')+' pt '+src;col.append(title,l+' ',word,' '+r)
+}
+q('main').append(row)
+}}
+for(let el of document.querySelectorAll('input,select'))el.oninput=()=>show()
+q('#prev').onclick=()=>show(-1);q('#next').onclick=()=>show(1);show()
+</script></html>

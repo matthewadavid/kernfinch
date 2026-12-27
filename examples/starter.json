@@ -1,0 +1,93 @@
+{
+  "version": "0.1",
+  "title": "First edition",
+  "width": 432,
+  "height": 648,
+  "bleed": 9,
+  "colors": {
+    "ink": "#102E38",
+    "accent": "#B64222"
+  },
+  "styles": {
+    "title": {
+      "font": "display",
+      "size": 42,
+      "leading": 54,
+      "color": "ink"
+    },
+    "body": {
+      "font": "roman",
+      "size": 12,
+      "leading": 17,
+      "color": "ink",
+      "after": 8
+    },
+    "folio": {
+      "font": "mono",
+      "size": 9,
+      "leading": 14,
+      "color": "accent",
+      "align": "right"
+    }
+  },
+  "parents": {
+    "chapter": [
+      {
+        "kind": "label",
+        "id": "folio",
+        "style": "folio",
+        "text": "{page} / {pages}",
+        "x": 320,
+        "y": 600,
+        "w": 70,
+        "h": 16
+      }
+    ]
+  },
+  "stories": {
+    "main": {
+      "paragraphs": [
+        {
+          "style": "body",
+          "text": "Replace this paragraph with your manuscript."
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "opening",
+      "parent": "chapter",
+      "items": [
+        {
+          "kind": "label",
+          "id": "title",
+          "style": "title",
+          "text": "First edition",
+          "x": 42,
+          "y": 58,
+          "w": 348,
+          "h": 62
+        },
+        {
+          "kind": "rect",
+          "id": "rule",
+          "fill": "accent",
+          "x": 42,
+          "y": 138,
+          "w": 348,
+          "h": 2
+        },
+        {
+          "kind": "frame",
+          "id": "body",
+          "story": "main",
+          "x": 42,
+          "y": 170,
+          "w": 348,
+          "h": 395
+        }
+      ]
+    }
+  ]
+}

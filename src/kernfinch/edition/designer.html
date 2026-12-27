@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernfinch · Designer</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#213a37;--line:#dddcd3;--accent:#136556;--dark:#163934;--gold:#f1d9a4;--muted:#697570;--base:#fcfbf7}
+body{margin:0;background:var(--base)}
+button,select,input{font:inherit;color:inherit;min-width:0;accent-color:var(--accent)}
+button,select,input:not([type=checkbox]){background:#fff;border:1px solid #d5d9d2;border-radius:6px;padding:7px 10px}
+button,select,input[type=color]{cursor:pointer}button:hover:not(:disabled),button.on{border-color:#478c79;background:#eaf3eb;color:var(--dark)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #de9a45}
+header,nav,.row,.strip,.bar,footer{display:flex;align-items:center;gap:8px}
+header{background:var(--dark);color:white;min-height:64px;padding:10px 22px;gap:10px}
+header strong{font:26px Georgia,serif;letter-spacing:-1.3px}
+header span{margin-left:8px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:10px}
+header button{background:none;border-color:#ffffff40;font-size:13px}
+#title{margin-left:18px;padding-left:22px;border-left:1px solid #ffffff40;flex:1;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#save{background:var(--gold);color:var(--dark);font-weight:600}
+main{display:grid;grid-template-columns:130px minmax(0,1fr) 354px;height:calc(100dvh - 64px)}
+#rail,aside,#desk{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.strip{padding:15px 10px;justify-content:center;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.6px}
+#pages{overflow:auto;padding:4px 14px;scrollbar-width:thin}
+#pages button{padding:5px 6px;margin:0 auto 7px;display:block;background:transparent;border:1px solid transparent;color:var(--muted);font:12px/1.6 system-ui}
+#pages img{width:78px;display:block;box-shadow:0 2px 4px #14262229;margin-bottom:3px}
+#pages button.on{background:#dbebe2;color:var(--dark);border-color:#6b998d}
+#desk{background:#e7e5dd;border-inline:1px solid var(--line)}
+.bar,footer{background:#f4f3ed;padding:10px 15px;justify-content:space-between;color:#4f625c;min-height:55px;font-size:13px}
+.bar{flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#num{width:60px;text-align:center}
+#canvas{display:grid;place-items:center;overflow:auto;flex:1;container-type:size}
+#stage{position:relative;width:min(92cqw,calc(92cqh * var(--ratio)));box-shadow:1px 5px 22px #20281d2b;background:white;line-height:0;touch-action:manipulation}
+#stage.large{width:145cqw;margin:25px}
+#sheet{width:100%;height:auto}
+#marks{position:absolute;inset:0;pointer-events:none}
+#marks div{position:absolute;border:2px solid #b65819;background:#fa9c2930;box-shadow:0 0 0 1px #fff9;color:white}
+#marks b{position:absolute;left:-2px;top:-2px;background:#b65819;font:12px/20px system-ui;padding-inline:6px}
+footer{min-height:46px;border-top:1px solid var(--line);font-size:12px}
+nav{border-bottom:1px solid var(--line);gap:0;justify-content:space-around;padding:0 10px}
+nav button{flex:1;padding:17px 4px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:13px;font-weight:550}
+nav button.on,nav button:hover:not(:disabled){color:var(--accent);background:none;border-color:var(--accent)}
+#form{padding:20px 22px;overflow:auto;flex:1;scrollbar-width:thin}
+h1{font:25px/1.18 Georgia,serif;letter-spacing:-.5px;margin:7px 0}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin:21px 0 10px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted)}
+h2:first-child{margin-top:0;border:none;padding:0}
+p{margin:6px 0 12px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+label{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;margin:8px 0}
+label select{max-width:61%}input[type=color]{width:70px;height:30px;padding:2px!important}input[type=number]{width:92px}
+select{max-width:100%}
+#form>select,#form>button{margin:4px 0;width:100%}
+#form img{max-width:100%;display:block;max-height:185px;margin:12px auto;box-shadow:0 2px 8px #0001}
+#form .row>*{flex:1}
+#form .row label{display:block;color:var(--muted);font-size:12px}
+#form .row input{display:block;width:100%;padding:6px 3px}
+#form .row img{width:44%;object-fit:contain;margin:5px 0;max-height:210px}
+#form button{text-align:left;font-size:13px}
+#form .row button{text-align:center}
+#actions{padding:14px 18px;border-top:1px solid var(--line);background:#f4f3ed}
+#actions button{flex:1;font-size:13px}#preview{color:white;background:var(--accent);border-color:var(--accent)}
+#msg{font-size:12px;margin:0 0 10px;max-height:90px;overflow:auto}
+#status{color:#805322;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:1030px){main{grid-template-columns:minmax(0,1fr) 324px}#rail,header span{display:none}}
+@media(max-width:750px){main{display:block;height:auto}header{padding:10px;gap:5px;flex-wrap:wrap}header strong{font-size:21px}header button{font-size:12px;padding:6px}#title{order:2;flex-basis:100%;margin:0;border:none;padding:0;font-size:12px}#desk{height:65dvh}#canvas{min-height:200px}#form{padding:16px}#actions{position:sticky;bottom:0}aside{overflow:visible}#form{overflow:visible}.bar{padding:7px;font-size:12px}.bar button{padding:5px}.bar .row{gap:4px}#base{display:none}}
+</style>
+<header><strong><!--KERNFINCH--></strong><span>Designer</span><div id="title"></div>
+<button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button>
+<button id="open">Open</button><input type="file" id="load" accept=".json" hidden><button id="save">Save draft</button></header>
+<main>
+<div id="rail"><div class="strip">Pages</div><div id="pages"></div></div>
+<section id="desk">
+<div class="bar"><div class="row"><button id="back" aria-label="Previous page">←</button><input id="num" aria-label="Page" type="number" min="1"><span id="total"></span><button id="next" aria-label="Next page">→</button></div>
+<div class="row"><button id="base">Base proof</button><button id="zoom">Enlarge</button></div></div>
+<div id="canvas"><div id="stage"><img id="sheet" alt="Page proof"><div id="marks"></div></div></div>
+<footer><span id="info"></span><span id="status"></span></footer>
+</section>
+<aside><nav id="tabs"></nav><div id="form"></div>
+<div id="actions"><p id="msg" aria-live="polite"></p><div class="row"><button id="preview">Recompose</button><button id="export">Export PDF</button></div></div></aside>
+</main>
+<script>
+'use strict'
+const m=/*BOOK*/,d=m.design,$=id=>document.getElementById(id),F=$('form'),N=m.pages.length,
+live=location.hostname==='127.0.0.1',unit=v=>+v.toFixed(6),clamp=(n,min,max)=>Math.min(max,Math.max(min,n)),
+fresh=()=>({base_revision:m.revision}),undo=[],redo=[],width=m.width+2*m.bleed,height=m.height+2*m.bleed,
+intro=live?'Preview a page or export the complete draft.':'Save a draft here. Use Kernfinch live for native previews and PDF export.'
+let draft=fresh(),n=m.start,tab=Object.values(m.writing).some(v=>v.page===m.start)?'Style':m.panels.length?'Panels':'Style',idx=0,item=0,filter='all',word=null,asset=null,variant='',url=null,busy=false
+function el(parent,tag,text,cls){let a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;parent.append(a);return a}
+const button=(p,t,fn,on=false)=>{let b=el(p,'button',t,on?'on':'');b.onclick=fn;return b},
+row=()=>el(F,'div',null,'row'),head=t=>el(F,'h2',t),title=t=>el(F,'h1',t),note=t=>el(F,'p',t),
+msg=t=>$('msg').textContent=t, value=k=>draft[k]??d[k],copy=structuredClone
+function select(p,options,v,fn){let s=el(p,'select');s.setAttribute('aria-label',p===F?(options['']||tab+' options'):(p.textContent||tab));for(const [id,t] of Object.entries(options))s.add(new Option(t,id));s.value=String(v);s.onchange=()=>fn(s.value);return s}
+function field(text,v,fn,options,min,max,step=1,parent=F){
+ let l=el(parent,'label',text)
+ if(Array.isArray(options))return select(l,Object.fromEntries(options.map(o=>[o,o.replaceAll('_',' ')])),v,fn)
+ let a=el(l,'input');a.type=options||'number'
+ if(a.type==='checkbox')a.checked=v
+ else a.value=v
+ if(a.type==='number'){a.min=min;a.max=max;a.step=step}
+ a.onchange=()=>{if(!a.reportValidity()||a.value==='')return;fn(a.type==='checkbox'?a.checked:a.type==='number'?+a.value:a.value)}
+ return a
+}
+function vector(names,values,fn){let r=row();values.forEach((v,i)=>field(names[i],unit(v),num=>fn(values.map((q,j)=>j===i?num:q)),null,0,1,'any',r))}
+function replace(next){undo.push(draft);if(undo.length>100)undo.shift();redo.length=0;draft=next;render()}
+function edit(fn){let t=copy(draft);fn(t);replace(t)}
+function change(group,key,values){edit(t=>{let map=t[group]??=copy(d[group]);map[key]={...map[key],...values}})}
+function show(src,txt){$('sheet').src=src;$('status').textContent=txt;$('marks').replaceChildren();$('sheet').onclick=null;$('sheet').style.cursor='default'}
+function mark(rect,label='',bleed=0){
+ let [x,y,w,h]=rect,b=el($('marks'),'div')
+ Object.assign(b.style,{left:(x+bleed)*100/width+'%',top:(y+bleed)*100/height+'%',width:w*100/width+'%',height:h*100/height+'%'})
+ if(label)el(b,'b',label)
+}
+function go(to){
+ n=clamp(Math.round(+to)||m.start,1,N);idx=item=0;asset=word=null;variant='';location.hash=n
+ render();$('t'+n).scrollIntoView({block:'nearest'})
+}
+function gotoPages(options,caption='Choose a page'){
+ if(!options.length)return note('No matching pages in this proof.')
+ select(F,{'':caption,...Object.fromEntries(options.map(j=>[j,'Page '+j]))},options.includes(n)?n:'',go)
+}
+function writing(){
+ for(let [key,spec] of Object.entries(m.writing)){
+  if(spec.page!==n)continue
+  const cfg={face:'i',size:spec.size,leading:spec.leading,title:20,title_leading:29,before:12,after:7,offset:0,align:'justify',indent:0,...value('writing')[key]}
+  head('Writing · '+key)
+  note('Measurements in points. A separate handwriting face can be linked in the project.')
+  const faces={r:'Regular',i:'Italic',b:'Bold',bi:'Bold italic'}
+  if(d.hand_font)faces.hand='Handwriting'
+  const save=(k,v)=>change('writing',key,{...cfg,[k]:v})
+  select(el(F,'label','Lettering'),faces,cfg.face,v=>save('face',v))
+  field('Alignment',cfg.align,v=>save('align',v),['left','center','right','justify'])
+  for(let [k,label,min,max] of [['size','Text size',8,28],['leading','Line spacing',9,42],['indent','Paragraph indent',0,40],['after','Paragraph gap',0,28],['title','Heading size',12,34],['title_leading','Heading depth',14,54],['before','Gap below heading',0,54],['offset','Horizontal offset',-20,20]])field(label,cfg[k],v=>save(k,v),null,min,max,'any')
+ }
+}
+function style(){
+ let h=value('hierarchy'),s=h?{...d.style,...h.book}:value('style')||m.project_style
+ function update(values){edit(t=>{if(h)t.hierarchy={...h,book:{...h.book,...values}};else t.style={...s,...values}})}
+ writing()
+ head(h?'Series   /   '+(h.series.name||'Book'):'Document style')
+ title(s.name);note(s.description)
+ if(variant&&Object.keys(m.styles[variant]).some(k=>JSON.stringify(s[k])!==JSON.stringify(m.styles[variant][k])))variant=''
+ const presets=Object.fromEntries(Object.entries(m.styles).map(([k,v])=>[k,v.name]))
+ select(F,{'':'Try a preset…',...presets},variant,k=>{variant=k;if(k)update(m.styles[k]);else render()}).id='preset'
+ const samples=Object.keys(m.variants).map(Number)
+ if(samples.length){
+  gotoPages(samples,'Style proof pages…')
+  if(variant&&m.variants[n]?.[variant]){show(m.variants[n][variant],'Preset study');note('This preset sample was composed separately. Recompose to see your combined edits.')}
+ }
+ const upload=el(F,'input');upload.type='file';upload.accept='.json';upload.hidden=true
+ button(F,'Load style sheet…',()=>upload.click())
+ upload.onchange=async()=>{
+  try{
+   const obj=JSON.parse(await upload.files[0].text())
+   if(!['kernfinch.style/1','ilayout.style/1'].includes(obj.format)||!obj.name||!Object.keys(m.styles.winter).every(k=>Object.hasOwn(obj,k)))throw Error()
+   obj.format='kernfinch.style/1';variant='';update(obj)
+  }catch{msg('Choose a complete style.json exported by Kernfinch.')}
+ }
+ head('Book palette')
+ for(let k of ['ink','headings','accent','rule','paper'])field(k[0].toUpperCase()+k.slice(1)+'   '+s[k],s[k],v=>update({[k]:v}),'color')
+ head('Type & layout')
+ for(let [k,label,options] of [['layout','Layout',['heritage','nordic','ember']],['body_font','Text face',['project','spectral']],['display_font','Headings',['match','body','dm-serif','dm-italic','plex']],['figures','Numerals',['oldstyle','tabular','proportional']],['caption','Captions',['classic','rubric','small_caps']]]) field(label,s[k],v=>update({[k]:v}),options)
+ for(let [k,label,min,max] of [['title','Title · pt',16,30],['scale','Type scale',.92,1.08],['leading','Line spacing',.96,1.08],['measure','Margin adjustment',-12,15]])field(label,s[k],v=>update({[k]:v}),null,min,max,.01)
+ field('Optical spacing',value('optical'),v=>edit(t=>t.optical=v),'checkbox')
+ if(d.version==='1.1'){
+  field('Refine endings',value('refine_endings'),v=>edit(t=>t.refine_endings=v),'checkbox')
+  field('Baseline grid · pt',value('baseline_step'),v=>{if(v>0&&v<4){render();msg('Set zero or 4–26 pt.')}else edit(t=>t.baseline_step=v)},null,0,26,'any')
+  field('Grid tolerance · pt',value('baseline_tolerance'),v=>edit(t=>t.baseline_tolerance=v),null,0,1.25,'any')
+ }
+ if(h)note('Book changes retain chapter exceptions. Approved styles require a new approval after review.')
+ button(F,'Save style sheet',()=>download(new Blob([JSON.stringify(s,null,2)]),'style.json'))
+}
+function artwork(){
+ let arts=m.art.filter(a=>a.page===n),a=arts.find(t=>t.key===asset)||arts[0]
+ head('Illustration');gotoPages([...new Set(m.pictures.map(x=>x.page))],'Directed art pages…')
+ if(!a)return note('Choose a page with artwork.')
+ if(arts.length>1)select(F,Object.fromEntries(arts.map(t=>[t.key,t.key])),a.key,k=>{asset=k;render()})
+ let k=a.key,info=m.pictures.find(o=>o.page===n&&o.key===k)
+ title(k);note(Math.round(a.source_ppi)+' ppi at placement · '+a.fit)
+ mark(a.frame,'',m.bleed)
+ let im=el(F,'img');im.alt=k;im.src='source-'+k+'.webp'
+ let paper=value('paper_white')[k]
+ field('Paper point',paper||'#ffffff',v=>edit(t=>t.paper_white={...value('paper_white'),[k]:v}),'color')
+ if(paper)button(F,'Use original paper',()=>edit(t=>{t.paper_white=copy(value('paper_white'));delete t.paper_white[k]}))
+ if(!info)return note('This fixed frame follows the page layout.')
+ const opts=value('pictures')[k]||{},set=vals=>change('pictures',k,vals)
+ head('Crop & focus');note('Click the source thumbnail to set focus. Coordinates run from 0 to 1.')
+ im.style.cursor='crosshair';im.onclick=e=>set({focus:point(e)})
+ vector(['Focus X','Focus Y'],opts.focus||info.focus,v=>set({focus:v}))
+ field('Magnification',opts.zoom??1,v=>set({zoom:v}),null,1,2,.01)
+ if(['half','portrait','plate'].includes(info.layout)){
+  field('Offset · pt',opts.offset_x??0,v=>set({offset_x:v}),null,-24,24,.25)
+  field('Edge',opts.edge||'auto',v=>set({edge:v}),['auto','hard','soft','bottom'])
+  field('Feather · mm',opts.feather_mm??4.5,v=>set({feather_mm:v}),null,.5,15,.1)
+ }
+ head('Protected subject')
+ vector(['Left','Top','Width','Height'],opts.subject||info.subject?.bounds||[.2,.2,.6,.6],v=>set({subject:v}))
+ button(F,'Use automatic focus and subject',()=>set({focus:null,subject:null}))
+}
+function point(e){const r=e.currentTarget.getBoundingClientRect();return [unit((e.clientX-r.left)/r.width),unit((e.clientY-r.top)/r.height)]}
+function spreads(){
+ let start=m.pairs[n]?n:n-1,opts=m.pairs[start]
+ let pair=opts?.[0].evaluation||m.evaluations.find(p=>p.pages.includes(n))
+ if(pair){
+  head((pair.type==='turn'?'Page turn · ':'Facing pages · ')+pair.pages.join('–'))
+  title('Layout penalty · '+pair.penalty)
+  note('Paper difference '+pair.paper_gap+' pp'+(pair.comparable_text?' · Baseline gap '+pair.baseline_gap_pt+' pt':' · Uneven fill allowed'))
+  for(let reason of pair.notes)note(reason)
+ }
+ if(!Object.keys(m.pairs).length)return
+ head('Break studies');gotoPages(Object.keys(m.pairs).map(Number),'Choose a spread…')
+ if(!opts)return note('Choose a pair to compare native line breaks.')
+ title('Pages '+start+'–'+(start+1));let lock=value('locks')[start]
+ let chosen=opts.findLastIndex(o=>Object.entries(o.design.breaks||{}).every(([k,v])=>value('breaks')[k]===v))
+ note('★ marks the suggested break. Lower penalties are better. Recompose to check your edits.')
+ opts.forEach((o,i)=>{
+  let b=button(F,(o.preferred?'★ ':'')+o.label+' · '+o.lines.join(' / ')+' lines'+(o.evaluation?' · '+o.evaluation.penalty:''),()=>edit(t=>{
+   t.breaks=copy(value('breaks'));for(let a of opts)for(let key in a.design.breaks){delete t.breaks[key];if(key in d.breaks)t.breaks[key]=d.breaks[key]}
+   Object.assign(t.breaks,o.design.breaks)
+  }),chosen===i)
+  b.disabled=!!lock&&i!==chosen
+  let r=el(b,'div',null,'row');for(let img of o.images)el(r,'img').src=img
+ })
+ field('Lock this pair',!!lock,v=>edit(t=>{t.locks=copy(value('locks'));if(v)t.locks[start]=opts[chosen].fingerprint;else delete t.locks[start]}),'checkbox')
+ note('A lock stops export if either page changes.')
+}
+function panels(){
+ const all=m.panels.filter(o=>o.page===n)
+ head('Reading order');gotoPages([...new Set(m.panels.map(o=>o.page))],'Choose panel page…')
+ if(!all.length)return note('Choose a page with panels.')
+ const source=all[0].source,plan=value('panel_plans')[source]||{order:all.map(o=>o.key),frames:{}},order=plan.order,
+ baseFrames=Object.fromEntries(all.map(({area:[x,y,w,h],cell:[u,v,a,b],key})=>[key,[(u-x)/w,(v-y)/h,a/w,b/h].map(unit)])),
+ frames=Object.keys(plan.frames||{}).length?plan.frames:baseFrames,key=order[idx],panel=all.find(o=>o.key===key)
+ if(!panel)return note('Panel order differs from the current source.')
+ const update=patch=>change('panel_plans',source,{...plan,...patch})
+ select(F,order.map((k,i)=>(i+1)+' · '+k),idx,v=>{idx=+v;item=0;render()}).id='panel'
+ let r=row()
+ for(let [step,text] of [[-1,'← Earlier'],[1,'Later →']]){
+  let j=idx+step
+  button(r,text,()=>{
+   let result=[...order]; [result[idx],result[j]]=[result[j],result[idx]]
+   let swapped=copy(frames)
+   ;[swapped[key],swapped[order[j]]]=[frames[order[j]],frames[key]]
+   idx=j;update({order:result,frames:swapped})
+  }).disabled=j<0||j>=order.length
+ }
+ let [x,y,w,h]=panel.area,[a,b,c,f]=frames[key]
+ mark([x+a*w,y+b*h,c*w,f*h],idx+1,m.bleed)
+ head('Frame');note('Fractions of the live page area. Changing order exchanges frame positions.')
+ vector(['Left','Top','Width','Height'],frames[key],v=>update({frames:{...frames,[key]:v}}))
+ button(F,'Fit rows automatically',()=>update({frames:{}}))
+ if(!panel.items.length)return note('No overlay lettering in the base panel.')
+ head('Lettering')
+ select(F,panel.items.map((o,i)=>(i+1)+' · '+o.kind+' / '+o.shape),item,v=>{item=+v;render()})
+ const id=key+'/'+(item+1),bubble=value('balloons')[id]||{},set=values=>change('balloons',id,values),
+ letter=panel.items[item], [ax,ay,aw,ah]=panel.art,[l,t,bw]=letter.frame
+ mark(letter.frame,'',m.bleed)
+ field('Shape',bubble.shape||'auto',v=>set({shape:v}),['auto','rounded','box','cloud','burst']).id='shape'
+ field('Width',bubble.width??unit(bw/aw),v=>set({width:v}),null,.15,.98,'any')
+ note('Position within the original artwork')
+ vector(['Left','Top'],bubble.position||[(l-ax)/aw,(t-ay)/ah],v=>set({position:v}))
+ if(['bal','shout'].includes(letter.kind)){
+  field('Hide tail',bubble.hide_tail,v=>set({hide_tail:v,tail:null}),'checkbox')
+  if(!bubble.hide_tail){
+   let tip=bubble.tail||(letter.tail?[(letter.tail[2]-ax)/aw,(letter.tail[3]-ay)/ah]:[.5,.5])
+   vector(['Tail X','Tail Y'],tip,v=>set({tail:v}))
+   mark([ax+tip[0]*aw-3,ay+tip[1]*ah-3,6,6],'',m.bleed)
+   button(F,'Set tail on proof…',()=>{
+    if(url&&$('sheet').src===url)return msg('Switch to the base proof first.')
+    msg('Click the speaker inside the selected panel on the base proof.')
+    $('sheet').style.cursor='crosshair'
+    $('sheet').onclick=e=>{
+     let [u,v]=point(e),tail=[unit((u*width-m.bleed-ax)/aw),unit((v*height-m.bleed-ay)/ah)]
+     if(tail.every(q=>q>=0&&q<=1))set({tail,hide_tail:false});else msg('Choose a point inside the panel artwork.')
+    }
+   }).id='tail'
+  }
+ }
+ button(F,'Automatic lettering',()=>edit(t=>{t.balloons=copy(value('balloons'));delete t.balloons[id]}))
+}
+function proof(){
+ head('Word proof');let changes=m.changes.filter(o=>filter==='all'||filter===o.status)
+ select(F,{all:'All differences',moved:'Changed page',shifted:'Moved over 2 pt',changed:'Replaced',added:'Added',removed:'Removed'},filter,v=>{word=null;filter=v;render()}).id='filter'
+ note(changes.length+' matches in the base proof. Line breaks can split a single word into two.')
+ if(!changes.length)return
+ let jump=o=>{n=clamp(o.page,1,N);location.hash=n;word=o;render();$('t'+n).scrollIntoView({block:'nearest'})}
+ if(!changes.includes(word))word=changes.find(o=>o.page===n)
+ const pos=changes.indexOf(word),r=row()
+ button(r,'← Previous',()=>jump(changes[pos<=0?changes.length-1:pos-1]))
+ button(r,'Next →',()=>jump(changes[(pos+1)%changes.length])).id='find'
+ if(!word)return note('No matching words here. Use Next to visit the first match.')
+ title(word.word);note([pos+1+' / '+changes.length,word.status,word.source].filter(Boolean).join(' · '))
+ if(word.box.length){let [x,y,u,v]=word.box;mark([x,y,u-x,v-y])}
+ else note('This word has no corresponding box in the new PDF.')
+ if(word.original){
+  head('Previous page '+word.original)
+  if(m.earlier.includes(word.original)){let im=el(F,'img');im.src='source-old-'+word.original+'.webp';im.alt='Previous proof'}
+  if(word.before.length)note('Earlier position   '+word.before.slice(0,2).join(', ')+' pt')
+ }
+ for(let o of changes.filter(o=>o.page===n))button(F,o.word+' · '+o.status,()=>jump(o),o===word)
+}
+const tools={Style:style}
+if(m.pictures.length||m.art.length&&!m.panels.length)tools.Art=artwork
+if(m.panels.length)tools.Panels=panels
+if(Object.keys(m.pairs).length||m.evaluations.length)tools.Spreads=spreads
+if(m.changes.length)tools.Proof=proof
+function render(){
+ const scroll=F.scrollTop;F.replaceChildren()
+ if(url)URL.revokeObjectURL(url);url=null
+ const p=m.pages[n-1]
+ $('num').value=n;$('info').textContent=[p.chapter?.replaceAll('_',' '),p.kind,p.lines+' lines'].filter(Boolean).join('   /   ')
+ $('back').disabled=n===1;$('next').disabled=n===N;$('undo').disabled=!undo.length;$('redo').disabled=!redo.length
+ document.querySelector('#pages .on')?.classList.remove('on');$('t'+n).classList.add('on')
+ for(let b of $('tabs').children)b.classList.toggle('on',b.textContent===tab)
+ const dirty=Object.keys(draft).length>1
+ show('page-'+n+'.webp',dirty?'Base proof · unapplied edits':'Base proof')
+ msg(busy?'Composing…':intro)
+ tools[tab]();F.scrollTop=scroll
+}
+$('title').textContent=m.title;$('total').textContent='/ '+N;$('num').max=N
+$('stage').style.setProperty('--ratio',width/height)
+for(let j=1;j<=N;j++){
+ let b=button($('pages'),null,()=>go(j));b.id='t'+j
+ let thumb=el(b,'img');thumb.alt='';thumb.loading='lazy';thumb.width=78;thumb.height=Math.round(78*height/width);thumb.src='thumb-'+j+'.webp'
+ el(b,'span',j)
+}
+for(let k in tools)button($('tabs'),k,()=>{tab=k;F.scrollTop=0;render()}).id='tab'+k
+$('undo').onclick=()=>{if(undo.length){redo.push(draft);draft=undo.pop();idx=item=0;render()}}
+$('redo').onclick=()=>{if(redo.length){undo.push(draft);draft=redo.pop();idx=item=0;render()}}
+$('reset').onclick=()=>{variant='';replace(fresh())}
+$('base').onclick=()=>{variant='';render()}
+$('num').onchange=e=>go(e.target.value);$('back').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1)
+$('zoom').onclick=e=>e.target.textContent=$('stage').classList.toggle('large')?'Fit page':'Enlarge'
+addEventListener('hashchange',()=>{if(+location.hash.slice(1)!==n)go(location.hash.slice(1))})
+addEventListener('keydown',e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return
+ if(e.key==='ArrowLeft')go(n-1)
+ if(e.key==='ArrowRight')go(n+1)
+ if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
+})
+function download(blob,name){
+ let link=document.createElement('a');link.download=name;link.href=URL.createObjectURL(blob);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+$('save').onclick=()=>download(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),'draft.json')
+$('open').onclick=()=>$('load').click()
+$('load').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+  let data=JSON.parse(await file.text(),(k,v)=>{if(['__proto__','constructor','prototype'].includes(k))throw Error('Unsupported field');return v})
+  if(file.size>1000000||data?.base_revision!==m.revision||'fonts' in data)throw Error('Open a draft from this edition.')
+  let last=draft
+  try{draft=data;render()}finally{draft=last}
+  variant='';replace(data)
+ }catch(err){render();msg(err.message)}
+ e.target.value=''
+}
+for(const action of ['preview','export']){
+ $(action).disabled=!live
+ $(action).onclick=async()=>{
+  const current=draft,page=n
+  busy=$('preview').disabled=$('export').disabled=true;msg('Composing with the native engine…')
+  try{
+   let response=await fetch(action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page,design:current})})
+   if(!response.ok)throw Error((await response.json().catch(()=>({}))).message||'Check the draft.')
+   let blob=await response.blob()
+   if(current!==draft||page!==n)return msg('The draft or page changed. Run again.')
+   if(action==='export'){download(blob,'proof.pdf');msg('PDF exported.')}
+   else{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);show(url,'Native preview');msg('Draft rendered. Navigation returns to the base proof.')}
+  }catch(err){msg(err.message)}finally{busy=$('preview').disabled=$('export').disabled=false}
+ }
+}
+go(location.hash.slice(1)||m.start)
+</script>
+</html>

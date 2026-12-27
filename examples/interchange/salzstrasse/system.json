@@ -1,0 +1,15 @@
+{
+  "version": "1.1",
+  "name": "Salzstraße",
+  "gilt": "#6B3F2A",
+  "rule": "#B59A86",
+  "pale": "#F4EEE6",
+  "accent": "#2F5D62",
+  "band_rows": true,
+  "outer_folios": true,
+  "opening_caps": 4,
+  "dm_label": "Für die Spielleitung",
+  "hyphen_language": "de_DE",
+  "composer": "quality",
+  "optical": true
+}

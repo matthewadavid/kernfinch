@@ -1,0 +1,351 @@
+{
+  "$defs": {
+    "Mark": {
+      "additionalProperties": false,
+      "properties": {
+        "png": {
+          "maxLength": 1300000,
+          "minLength": 8,
+          "title": "Png",
+          "type": "string"
+        },
+        "reverse": {
+          "anyOf": [
+            {
+              "maxLength": 1300000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reverse"
+        },
+        "minimum_pt": {
+          "default": 18,
+          "maximum": 136,
+          "minimum": 4,
+          "title": "Minimum Pt",
+          "type": "number"
+        },
+        "clear_pt": {
+          "default": 5,
+          "maximum": 18,
+          "minimum": 0,
+          "title": "Clear Pt",
+          "type": "number"
+        }
+      },
+      "required": [
+        "png"
+      ],
+      "title": "Mark",
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "kernfinch.style/1",
+          "default": "kernfinch.style/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 320,
+          "title": "Description",
+          "type": "string"
+        },
+        "ink": {
+          "default": "#231f1b",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Ink",
+          "type": "string"
+        },
+        "headings": {
+          "default": "#836727",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Headings",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#8A3B2E",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "rule": {
+          "default": "#B59A5C",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "paper": {
+          "default": "#F9F5EB",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Paper",
+          "type": "string"
+        },
+        "layout": {
+          "default": "heritage",
+          "enum": [
+            "heritage",
+            "nordic",
+            "ember"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "body_font": {
+          "default": "project",
+          "enum": [
+            "project",
+            "spectral"
+          ],
+          "title": "Body Font",
+          "type": "string"
+        },
+        "display_font": {
+          "default": "match",
+          "enum": [
+            "match",
+            "body",
+            "dm-serif",
+            "dm-italic",
+            "plex"
+          ],
+          "title": "Display Font",
+          "type": "string"
+        },
+        "caption": {
+          "default": "small_caps",
+          "enum": [
+            "classic",
+            "small_caps",
+            "rubric"
+          ],
+          "title": "Caption",
+          "type": "string"
+        },
+        "figures": {
+          "default": "tabular",
+          "enum": [
+            "tabular",
+            "oldstyle",
+            "proportional"
+          ],
+          "title": "Figures",
+          "type": "string"
+        },
+        "title": {
+          "default": 21,
+          "maximum": 30,
+          "minimum": 16,
+          "title": "Title",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1,
+          "maximum": 1.08,
+          "minimum": 0.92,
+          "title": "Scale",
+          "type": "number"
+        },
+        "leading": {
+          "default": 1,
+          "maximum": 1.08,
+          "minimum": 0.96,
+          "title": "Leading",
+          "type": "number"
+        },
+        "measure": {
+          "default": 0,
+          "maximum": 15,
+          "minimum": -12,
+          "title": "Measure",
+          "type": "number"
+        },
+        "banded": {
+          "default": false,
+          "title": "Banded",
+          "type": "boolean"
+        },
+        "outside": {
+          "default": false,
+          "title": "Outside",
+          "type": "boolean"
+        },
+        "initials": {
+          "default": true,
+          "title": "Initials",
+          "type": "boolean"
+        },
+        "tabs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Tabs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Style",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "kernfinch.brand/1",
+      "default": "kernfinch.brand/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "imprint": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Imprint",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "style": {
+      "$ref": "#/$defs/Style"
+    },
+    "ground": {
+      "default": "#FFFFFF",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Ground",
+      "type": "string"
+    },
+    "frame": {
+      "default": "#183337",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Frame",
+      "type": "string"
+    },
+    "logo": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Mark"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preferred_body": {
+      "default": "Spectral",
+      "maxLength": 80,
+      "title": "Preferred Body",
+      "type": "string"
+    },
+    "preferred_display": {
+      "default": "DM Serif Display",
+      "maxLength": 80,
+      "title": "Preferred Display",
+      "type": "string"
+    },
+    "imagery": {
+      "default": "",
+      "maxLength": 640,
+      "title": "Imagery",
+      "type": "string"
+    },
+    "decoration": {
+      "default": "",
+      "maxLength": 320,
+      "title": "Decoration",
+      "type": "string"
+    },
+    "grid": {
+      "default": "Single column with mirrored margins",
+      "maxLength": 240,
+      "title": "Grid",
+      "type": "string"
+    },
+    "ornament": {
+      "default": "&",
+      "maxLength": 3,
+      "title": "Ornament",
+      "type": "string"
+    },
+    "locks": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 25,
+      "title": "Locks",
+      "type": "array"
+    },
+    "series": {
+      "additionalProperties": true,
+      "title": "Series",
+      "type": "object"
+    },
+    "book": {
+      "additionalProperties": true,
+      "title": "Book",
+      "type": "object"
+    },
+    "chapters": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Chapters",
+      "type": "object"
+    },
+    "sheets": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Sheets",
+      "type": "object"
+    },
+    "tables": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Tables",
+      "type": "object"
+    },
+    "approved": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approved"
+    }
+  },
+  "required": [
+    "imprint",
+    "style"
+  ],
+  "title": "Brand",
+  "type": "object"
+}

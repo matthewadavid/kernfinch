@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "kernfinch.paper/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "printer": {
+      "enum": [
+        "bookvault",
+        "kdp",
+        "ingram"
+      ],
+      "title": "Printer",
+      "type": "string"
+    },
+    "binding": {
+      "enum": [
+        "paperback",
+        "hardcover",
+        "jacket"
+      ],
+      "title": "Binding",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "pattern": "\\S",
+      "title": "Name",
+      "type": "string"
+    },
+    "reference": {
+      "maxLength": 150,
+      "pattern": "\\S",
+      "title": "Reference",
+      "type": "string"
+    },
+    "min_pages": {
+      "maximum": 1024,
+      "minimum": 1,
+      "title": "Min Pages",
+      "type": "integer"
+    },
+    "max_pages": {
+      "maximum": 1024,
+      "minimum": 1,
+      "title": "Max Pages",
+      "type": "integer"
+    },
+    "multiple": {
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Multiple",
+      "type": "integer"
+    },
+    "caliper_mm": {
+      "maximum": 0.5,
+      "minimum": 0.02,
+      "title": "Caliper Mm",
+      "type": "number"
+    },
+    "allowance_mm": {
+      "maximum": 30,
+      "minimum": 0,
+      "title": "Allowance Mm",
+      "type": "number"
+    },
+    "trim_tolerance_mm": {
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Trim Tolerance Mm",
+      "type": "number"
+    },
+    "spine_tolerance_mm": {
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Spine Tolerance Mm",
+      "type": "number"
+    },
+    "fold_tolerance_mm": {
+      "anyOf": [
+        {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fold Tolerance Mm"
+    }
+  },
+  "required": [
+    "format",
+    "printer",
+    "binding",
+    "name",
+    "reference",
+    "min_pages",
+    "max_pages",
+    "multiple",
+    "caliper_mm",
+    "allowance_mm",
+    "trim_tolerance_mm",
+    "spine_tolerance_mm"
+  ],
+  "title": "Paper",
+  "type": "object"
+}

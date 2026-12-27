@@ -1,0 +1,15 @@
+{
+  "version": "1.1",
+  "name": "Estuary",
+  "gilt": "#375C5E",
+  "rule": "#87A7A6",
+  "pale": "#EDF3F2",
+  "band_rows": true,
+  "outer_folios": true,
+  "tab_colors": [
+    "#375C5E",
+    "#9E492F"
+  ],
+  "composer": "preserve",
+  "optical": true
+}

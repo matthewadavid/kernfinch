@@ -1,0 +1,8 @@
+{
+ "version":"0.2", "title":"Soundings", "author":"The editors", "chapters":[
+   {"id":"island","title":"The crossing","kicker":"Bell Island",
+    "text":"The ferry bell is silent. At low water there is a footpath between the two piers. It begins just beyond the end of the platform and ends beneath the bakery window.\nThe post van follows the white stones. The driver can tell you which of them was rolled out of place in the winter storm.\n## The way home\nAt the far end of the crossing a paper timetable hangs in a glass box. The keeper has penciled an extra journey into the margin.\nSee the notes on page {{page:notes}}."},
+   {"id":"notes","title":"The keeper’s notes","kicker":"From the archive",
+    "text":"~ From the notebook kept at the landing.\n> One passenger in a red coat. One dog, a little uncertain about the water.\nThere was a small sketch of the lighthouse on the last page. The keeper drew it from the beach on the day he arrived."}
+ ]
+}

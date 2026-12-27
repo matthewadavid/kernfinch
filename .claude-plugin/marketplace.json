@@ -1,0 +1,14 @@
+{
+  "name": "kernfinch",
+  "description": "Kernfinch, the book maker",
+  "owner": { "name": "Matthew David" },
+  "plugins": [
+    {
+      "name": "kernfinch",
+      "description": "Turn a manuscript into a finished, designed book: pick a style, make the PDF and the cover, then refine it in conversation.",
+      "source": "./plugin",
+      "license": "MIT",
+      "keywords": ["book", "typesetting", "layout", "pdf", "manuscript"]
+    }
+  ]
+}

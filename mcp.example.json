@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "kernfinch": {
+      "command": "/path/to/kernfinch/kernfinch",
+      "args": [
+        "mcp",
+        "--source",
+        "/path/to/kernfinch/examples/soundings.json",
+        "--edition-root",
+        "/path/to/kernfinch/examples/edition"
+      ]
+    }
+  }
+}

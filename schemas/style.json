@@ -1,0 +1,160 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "kernfinch.style/1",
+      "default": "kernfinch.style/1",
+      "title": "Format",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 320,
+      "title": "Description",
+      "type": "string"
+    },
+    "ink": {
+      "default": "#231f1b",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Ink",
+      "type": "string"
+    },
+    "headings": {
+      "default": "#836727",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Headings",
+      "type": "string"
+    },
+    "accent": {
+      "default": "#8A3B2E",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Accent",
+      "type": "string"
+    },
+    "rule": {
+      "default": "#B59A5C",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Rule",
+      "type": "string"
+    },
+    "paper": {
+      "default": "#F9F5EB",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Paper",
+      "type": "string"
+    },
+    "layout": {
+      "default": "heritage",
+      "enum": [
+        "heritage",
+        "nordic",
+        "ember"
+      ],
+      "title": "Layout",
+      "type": "string"
+    },
+    "body_font": {
+      "default": "project",
+      "enum": [
+        "project",
+        "spectral"
+      ],
+      "title": "Body Font",
+      "type": "string"
+    },
+    "display_font": {
+      "default": "match",
+      "enum": [
+        "match",
+        "body",
+        "dm-serif",
+        "dm-italic",
+        "plex"
+      ],
+      "title": "Display Font",
+      "type": "string"
+    },
+    "caption": {
+      "default": "small_caps",
+      "enum": [
+        "classic",
+        "small_caps",
+        "rubric"
+      ],
+      "title": "Caption",
+      "type": "string"
+    },
+    "figures": {
+      "default": "tabular",
+      "enum": [
+        "tabular",
+        "oldstyle",
+        "proportional"
+      ],
+      "title": "Figures",
+      "type": "string"
+    },
+    "title": {
+      "default": 21,
+      "maximum": 30,
+      "minimum": 16,
+      "title": "Title",
+      "type": "number"
+    },
+    "scale": {
+      "default": 1,
+      "maximum": 1.08,
+      "minimum": 0.92,
+      "title": "Scale",
+      "type": "number"
+    },
+    "leading": {
+      "default": 1,
+      "maximum": 1.08,
+      "minimum": 0.96,
+      "title": "Leading",
+      "type": "number"
+    },
+    "measure": {
+      "default": 0,
+      "maximum": 15,
+      "minimum": -12,
+      "title": "Measure",
+      "type": "number"
+    },
+    "banded": {
+      "default": false,
+      "title": "Banded",
+      "type": "boolean"
+    },
+    "outside": {
+      "default": false,
+      "title": "Outside",
+      "type": "boolean"
+    },
+    "initials": {
+      "default": true,
+      "title": "Initials",
+      "type": "boolean"
+    },
+    "tabs": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Tabs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Style",
+  "type": "object"
+}

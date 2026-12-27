@@ -1,0 +1,11 @@
+{
+  "title": "The Quiet Estuary",
+  "author": "Kernfinch",
+  "parts": [
+    {"title": "Field notes", "starts": "01_ebb"}
+  ],
+  "chapters": {
+    "01_ebb": {"running": "Ebb tide"},
+    "02_flood": {"running": "Flood tide"}
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual proof · Kernfinch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203733;background:#e9ebe7;font:14px/1.45 system-ui}header,nav,footer,.group{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,footer{padding:12px 3vw}header{background:#143934;color:#fff}header strong{font:24px Georgia}a{color:inherit}
+nav{background:white;border-bottom:1px solid #d4dad6}button,input,select{font:inherit;padding:8px;border-radius:5px;background:white;border:1px solid #c2cfc9;color:inherit;max-width:165px}
+button,select,label{cursor:pointer}button:hover{background:#e6f1ec}button:disabled{opacity:.4}main{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1350px;margin:0 auto;padding:14px 3vw}figure{margin:0;min-width:0}figcaption{font-weight:600;margin:0 auto 8px;display:flex;justify-content:space-between;max-width:51vh}
+.sheet{position:relative;width:fit-content;margin:auto;overflow:hidden;background:white;box-shadow:0 2px 10px #233a311a}
+.sheet img{max-width:100%;max-height:68vh;display:block}
+.sheet button{position:absolute;padding:0;border:0;border-radius:1px;background:#da773645;min-width:2px;max-width:none}
+.sheet button.active{background:#f7ce3864;outline:2px solid #bd480c;box-shadow:0 0 0 3px #ffffffe0;z-index:3}
+.sheet button:hover{outline:2px solid #116e5b}
+p{font:17px/1.4 Georgia;max-width:51vh;margin:10px auto 0}mark{color:inherit;background:#f6d16c;padding:1px 3px}
+footer{border-top:1px solid #d4dad6;font-size:13px;color:#475951;background:#fafaf8}
+#page{width:78px}#msg{text-align:center;padding:8px}#count{font-variant-numeric:tabular-nums}
+.focus .sheet{width:100%;height:45vh;overflow:hidden}
+.focus .sheet img{max-width:none;max-height:none;height:170vh}
+.focus .sheet .canvas{position:absolute;height:fit-content;width:fit-content;min-width:max-content}
+.canvas{position:relative}#key{background:#266252;padding:2px 9px;border-radius:4px}
+@media(max-width:780px){main{gap:10px}nav{justify-content:center}footer{justify-content:center}header strong{font-size:19px}p{font-size:14px;overflow-wrap:anywhere}.group{gap:6px}input{max-width:125px}#msg{font-size:13px}}
+</style>
+<header><strong><!--KERNFINCH--> &nbsp; / &nbsp; Visual proof</strong><span id="key"></span><a href="index.html">Word ledger ↗</a></header>
+<nav><div class="group"><select id="type" aria-label="Change type"></select><input type="number" min="1" id="page" placeholder="Page" aria-label="Physical page"><input id="word" type="search" placeholder="Find a word" aria-label="Search"></div>
+<div class="group"><button id="previous">←</button><span id="count"></span><button id="next">→</button></div>
+<div class="group"><label><input type="checkbox" id="all"> All marks</label><button id="zoom">Magnify</button></div></nav>
+<main id="pair"></main><div id="msg"></div><footer><span>Gold marks the selected token. Shifted means a same-page match moved by more than 2 pt on either axis.</span><span>Use ← → to step through results.</span></footer>
+<script>
+const m=/*DATA*/, $=id=>document.getElementById(id),byPage=[{},{}],keys=['all','moved','changed','added','removed','shifted']
+const label={all:'All changes',shifted:'Shifted',moved:'Moved across pages',added:'New only',removed:'Earlier only',changed:'Changed'}
+let results=[],at=0,zoom=false
+for(const row of m.rows)for(let s=0;s<2;s++){let w=row[s+1];if(w)(byPage[s][w[0]]??=[]).push(row)}
+for(const k of keys){let n=k==='all'?m.rows.length:m.rows.filter(r=>r[0]===k).length;if(n||k==='all')$('type').add(new Option(label[k]+' · '+n,k))}
+function el(tag,parent,text='',cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e}
+function show(){
+ const row=results[at];$('pair').replaceChildren();$('previous').disabled=at===0;$('next').disabled=at+1>=results.length
+ $('count').textContent=row?(at+1)+' / '+results.length:'No matches';$('key').textContent=row?label[row[0]]:'No changes'
+ $('msg').textContent=row?(row[2]?.[5]||'Check the nearby words and reading order.'):'Try a different page or change type.'
+ if(!row)return
+ for(let side=0;side<2;side++){
+  const item=row[side+1],fig=el('figure',$('pair')),cap=el('figcaption',fig,side?'New proof':'Earlier proof')
+  if(!item){el('p',fig,'No matching token in the extracted text.');continue}
+  const [n,left,token,right,box]=item,[w,h]=m.sizes[side][n];el('span',cap,'Page '+n)
+  const sheet=el('div',fig,'','sheet'),canvas=el('div',sheet,'','canvas')
+  const im=el('img',canvas);im.alt='Page '+n
+  im.onload=()=>{if(zoom){let x=(box[0]+box[2])/2/w*im.width,y=(box[1]+box[3])/2/h*im.height
+  canvas.style.left=Math.min(0,Math.max(sheet.clientWidth-im.width,sheet.clientWidth/2-x))+'px';canvas.style.top=Math.min(0,Math.max(sheet.clientHeight-im.height,sheet.clientHeight/2-y))+'px'}}
+  im.src='proof-'+(side+1)+'-'+n+'.webp'
+  for(const other of $('all').checked?byPage[side][n]:[row]){
+    const entry=other[side+1],b=entry[4],mark=el('button',canvas,'',other===row?'active':'')
+    mark.title=entry[2];mark.setAttribute('aria-label',entry[2]);mark.style.cssText='left:'+100*b[0]/w+'%;top:'+100*b[1]/h+'%;width:'+100*(b[2]-b[0])/w+'%;height:'+100*(b[3]-b[1])/h+'%'
+    mark.onclick=()=>{if(!results.includes(other)){$('word').value='';$('page').value='';$('type').value='all';results=m.rows}at=results.indexOf(other);show()}
+  }
+  let line=el('p',fig,left+' ');el('mark',line,token);line.append(' '+right)
+ }
+}
+function filter(){
+ const k=$('type').value,n=Number($('page').value),word=$('word').value.toLowerCase()
+ results=m.rows.filter(([t,...pair])=>(k==='all'||k===t)&&pair.some(w=>w&&(!n||w[0]===n)&&w[2].toLowerCase().includes(word)))
+ at=0;show()
+}
+for(let id of ['type','page','word'])$(id).oninput=filter
+$('all').onchange=show;$('previous').onclick=()=>{if(at){at--;show()}};$('next').onclick=()=>{if(at+1<results.length){at++;show()}}
+$('zoom').onclick=()=>{zoom=!zoom;$('pair').classList.toggle('focus',zoom);$('zoom').textContent=zoom?'Full pages':'Magnify';show()}
+document.onkeydown=e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('previous').click()}
+if(+location.hash.slice(1))$('page').value=+location.hash.slice(1)
+filter()
+</script></html>

@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "revision": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Revision",
+      "type": "string"
+    },
+    "item": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Item",
+      "type": "string"
+    },
+    "previous": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Previous"
+    },
+    "reviewer": {
+      "maxLength": 100,
+      "pattern": "\\S",
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "approve",
+        "return",
+        "supply",
+        "approve-replacement",
+        "confirm-intent"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 1400,
+      "pattern": "\\S",
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "revision",
+    "item",
+    "previous",
+    "reviewer",
+    "action",
+    "reason"
+  ],
+  "title": "Decision",
+  "type": "object"
+}

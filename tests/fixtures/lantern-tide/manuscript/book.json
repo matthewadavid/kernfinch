@@ -1,0 +1,28 @@
+{
+  "title": "The Lantern Tide",
+  "subtitle": "A Novella, a Gazetteer and an Adventure",
+  "descriptor": "Kernfinch stress-test edition",
+  "author": "The Kernfinch Press",
+  "series": "Kernfinch Samples",
+  "series_position": "Volume Two",
+  "logo": true,
+  "parts": [
+    {"title": "The Lamp Book", "starts": "01_lamp"},
+    {"title": "A Gazetteer of the Reach", "starts": "04_reach"},
+    {"title": "The Bell Under the Water", "starts": "06_bell"}
+  ],
+  "chapters": {
+    "00_front": {"running": "The Lantern Tide"},
+    "01_lamp": {"running": "The Lamp Book", "tailpiece": "rope"},
+    "02_church": {"running": "The Light in the Church"},
+    "03_flood": {"running": "The Flood", "tailpiece": "seal"},
+    "04_reach": {"running": "Gazetteer"},
+    "05_charts": {"running": "Charts"},
+    "06_bell": {"running": "The Bell Under the Water"},
+    "07_table": {"running": "At the Table"},
+    "08_back": {"running": "Index"}
+  },
+  "maps": {"village": {"slot": "village"}},
+  "clock_motif": {"band": "tideband"},
+  "locators": {"frontis-plate": "00_front:3"}
+}

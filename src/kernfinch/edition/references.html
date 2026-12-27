@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Kernfinch · Reference Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#183b33;font:15px/1.48 system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#113c33;color:#fffefa;padding:18px 3vw}b{font-weight:600}header strong{font:26px Georgia,serif}small,.eyebrow{font:12px/1.6 ui-monospace,monospace;letter-spacing:.04em}
+main{padding:24px 3vw}h1,h2,p{margin:0 0 12px}h1,h2{font:normal 31px/1.18 Georgia,serif}h2{font-size:24px}.row{margin-bottom:16px}
+button,input,select,textarea,.load{font:inherit;color:#153d35;border:1px solid #bfc9bf;background:white;border-radius:5px;padding:9px 12px;min-width:0;max-width:100%}
+button,.load{cursor:pointer}.load{position:relative}.load input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.load:focus-within{outline:3px solid #d3a74c}
+button:hover,.load:hover{background:#f1ead7}button:disabled{opacity:.5;cursor:default}.primary{background:#f1ca73;color:#18342c;border-color:#f1ca73;font-weight:650}.primary:hover{background:#f8ddaa}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(340px,2fr);gap:20px}article,aside{background:#fffefa;border-radius:8px;border:1px solid #d9dfd5;padding:22px;min-width:0}aside input,aside select,textarea,#find{width:100%;margin:4px 0 10px}
+#queue,#results{overflow:auto;max-height:60vh}#results{max-height:235px;border-bottom:1px solid #e3e5df;margin-bottom:15px}
+#queue button,#results button{text-align:left;width:100%;display:block;background:transparent;border:none;border-top:1px solid #d9dfd5;border-radius:0;padding:13px 10px;overflow-wrap:anywhere}
+#queue button[aria-current=true],#queue button:hover,#results button:hover{background:#e7efe8;box-shadow:inset 3px 0 #276456}
+small{display:block;color:#875023;margin-bottom:5px}blockquote{margin:16px 0;background:#f4f1e7;padding:18px;font:20px/1.45 Georgia,serif;overflow-wrap:anywhere}mark{background:#ffde99}
+#choice{font:16px/1.5 Georgia,serif;padding:10px 0;overflow-wrap:anywhere}footer{font-size:13px;padding:18px 0;color:#486258}#notice{font-weight:600;color:#85461d}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#queue{max-height:200px}article,aside{padding:14px}main{padding:16px}header strong{font-size:22px}}
+</style></head>
+<body><header><strong>Kernfinch &nbsp; / &nbsp; Reference Studio</strong><div><label class="load">Resume review<input id="load" type="file" accept=".json"></label> <button class="primary" id="save">Save decisions</button></div></header>
+<main><div class="row"><h1 id="title"></h1><div id="stats"></div></div>
+<div class="grid"><aside><label>Show
+<select id="filter"><option value="pending">Needs review</option><option value="all">All citations</option><option value="linked">Supported</option><option value="held">Kept as printed</option><option value="decided">Mapped by editor</option><option value="outside">Unsupported structures</option></select></label>
+<input id="query" type="search" aria-label="Search citations" placeholder="Find words or a printed page">
+<div id="queue"></div></aside>
+<article><small id="where"></small><h2 id="heading"></h2><div id="detail" hidden>
+<blockquote id="quote"></blockquote><p id="evidence"></p><div id="choice"></div>
+<div id="picker"><label>Choose a destination <span id="end"></span><input type="search" id="find" placeholder="Search headings, paragraphs or source IDs"></label>
+<div id="results"></div>
+<label>Editorial note<textarea id="note" maxlength="500" rows="2" placeholder="Record the reason for this decision"></textarea></label>
+<div class="row"><button id="reset">Reset</button><button id="keep">Keep as printed</button><button class="primary" id="apply">Confirm link</button></div></div></div>
+<p id="notice" role="status"></p></article></div>
+<footer>Save your decisions before leaving. Use reference-bind with the saved map and the same companion file to build a new copy. No original files are edited.</footer></main>
+<script>
+const data=__QUEUE__, $=id=>document.getElementById(id), say=s=>$('notice').textContent=s;
+const names=new Map(data.targets.map(t=>[t.id,t])), byID=new Map(data.records.map(r=>[r.id,r]));
+let decisions={}, notes={}, current, chosen=[], dirty=false, shown=[];
+const label=id=>names.has(id)?id+' · '+names.get(id).text:'';
+const kind=r=>r.outside?'outside':Object.hasOwn(decisions,r.id)?(decisions[r.id]?'decided':'held'):r.supported?'linked':'pending';
+const status={outside:'Manual source edit',held:'Kept as printed',decided:'Editor mapping',linked:'Supported',pending:'Needs review'};
+const node=(tag,text)=>{const v=document.createElement(tag);v.textContent=text;return v};
+function button(parent,caption,body,action){const b=node('button','');b.append(node('small',caption),document.createTextNode(body));b.onclick=action;parent.append(b);return b}
+function list(wanted){
+ const q=$('query').value.toLowerCase(), f=$('filter').value;
+ shown=data.records.filter(r=>(f==='all'||kind(r)===f)&&(r.context+' '+r.source+' '+r.original).toLowerCase().includes(q));
+ current=shown.find(r=>r.id===wanted)||shown[0];
+ const box=$('queue');box.replaceChildren();
+ for(const r of shown){
+  const b=button(box,status[kind(r)]+' · '+r.original,r.context.slice(-112),()=>list(r.id));
+  b.setAttribute('aria-current',String(current===r));
+ }
+ $('stats').textContent=data.records.length+' citations  ·  '+data.records.filter(r=>['pending','outside'].includes(kind(r))).length+' open  ·  '+Object.keys(decisions).length+' decisions';
+ $('detail').hidden=!current;$('heading').textContent=current?status[kind(current)]:'No matches in this view';
+ $('where').textContent=current?current.source+'  /  '+current.original:'Choose another filter to see more citations';
+ if(!current)return;
+ const r=current,txt=r.context,i=txt.lastIndexOf(r.original);
+ $('quote').replaceChildren();if(i<0)$('quote').textContent=txt;else $('quote').append(txt.slice(0,i),node('mark',r.original),txt.slice(i+r.original.length));
+ $('picker').hidden=!!r.outside;$('evidence').textContent=r.outside?'This citation needs a manual source edit.':r.evidence.replaceAll('_',' ')+'. '+(r.supported?'The current destination is supported by the source.':'Check the text. A location on the cited page alone cannot confirm the subject.');
+ $('note').value=notes[r.id]||'';$('find').value='';
+ const prev=decisions[r.id];chosen=Array.isArray(prev)?[...prev]:prev?[prev]:r.supported?[...r.suggested]:[];
+ if(!r.outside)results()
+}
+function results(){
+ const r=current;const q=$('find').value.toLowerCase(),box=$('results');box.replaceChildren();
+ const ids=[...new Set([...r.suggested,...r.nearby])];const pool=q?data.targets:ids.map(i=>names.get(i)).filter(Boolean);
+ let count=0;
+ for(const t of pool){
+  if(t.id===r.source||!(t.id+' '+t.text).toLowerCase().includes(q))continue;
+  button(box,t.id+' · '+t.kind+(t.folios.length?' · original p. '+t.folios.join(', '):''),t.text,()=>{
+   if(chosen.length>=r.arity)chosen=[];chosen.push(t.id);$('find').value='';results();
+  });if(++count>=60)break
+ }
+ if(!count)box.append(node('p',q?'No matching destinations.':'Search the manuscript for a destination.'));
+ $('end').textContent=r.arity===2?(chosen.length===1?'· last page':'· first page'):'';
+ $('choice').replaceChildren(...chosen.map((t,i)=>node('p',(r.arity===2?(i?'End · ':'Start · '):'Selected · ')+label(t))));
+ $('apply').disabled=chosen.length!==r.arity||(r.arity===2&&names.get(chosen[0])?.order>=names.get(chosen[1])?.order)
+}
+function decide(v){
+ const id=current.id,next=shown[shown.indexOf(current)+1]?.id;
+ if(v===null){delete decisions[id];delete notes[id]}else{decisions[id]=v;notes[id]=$('note').value}
+ dirty=true;list(next);say('Decision updated. Save the map to keep it.')
+}
+$('apply').onclick=()=>decide(current.arity===1?chosen[0]:chosen);$('keep').onclick=()=>decide('');$('reset').onclick=()=>decide(null);
+$('query').oninput=$('filter').onchange=()=>list();$('find').oninput=results;
+$('save').onclick=()=>{
+ const contents={format:'kernfinch.reconciliation/1',project:data.project,folio_sha256:data.folio_sha256,citations:decisions,notes};
+ const a=node('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(contents,null,2)],{type:'application/json'}));a.download='reference-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);dirty=false;say('Decisions exported.')
+};
+$('load').onchange=async e=>{
+ try{
+ const x=JSON.parse(await e.target.files[0].text());
+ if(x.format!=='kernfinch.reconciliation/1'||x.project!==data.project||x.folio_sha256!==data.folio_sha256||!x.citations||!x.notes)throw Error();
+ for(const [id,val] of Object.entries(x.citations)){
+  const r=byID.get(id);if(!r||r.outside)throw Error();
+  if(val==='')continue;
+  const arr=Array.isArray(val)?val:[val];
+  if(arr.length!==r.arity||Array.isArray(val)!==(r.arity===2)||arr.some(v=>!names.has(v)||v===r.source)||arr.length===2&&names.get(arr[0]).order>=names.get(arr[1]).order)throw Error()
+ }
+ if(Object.entries(x.notes).some(([id,n])=>!Object.hasOwn(x.citations,id)||typeof n!=='string'||n.length>500))throw Error();
+ if(dirty&&!confirm('Replace unsaved decisions with this file?'))return;
+ decisions=x.citations;notes=x.notes;dirty=false;list();say('Review resumed.')
+ }catch{say('Choose a valid decision map for this manuscript and companion.')}finally{e.target.value=''}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+$('title').textContent=data.title;if(!data.records.some(r=>kind(r)==='pending'))$('filter').value='all';list();
+</script></body></html>

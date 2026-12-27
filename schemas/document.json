@@ -1,0 +1,1121 @@
+{
+  "$defs": {
+    "BookInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "maxLength": 200,
+          "title": "Author",
+          "type": "string"
+        },
+        "first": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "First",
+          "type": "integer"
+        },
+        "outline": {
+          "patternProperties": {
+            "^[a-zA-Z][\\w-]{0,63}$": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "title": "Outline",
+          "type": "object"
+        },
+        "links": {
+          "patternProperties": {
+            "^[a-zA-Z][\\w-]{0,63}$": {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "title": "Links",
+          "type": "object"
+        },
+        "blanks": {
+          "items": {
+            "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Blanks",
+          "type": "array"
+        },
+        "indent": {
+          "maximum": 48,
+          "minimum": 0,
+          "title": "Indent",
+          "type": "number"
+        },
+        "binding": {
+          "maximum": 240,
+          "minimum": 0,
+          "title": "Binding",
+          "type": "number"
+        },
+        "edge": {
+          "maximum": 120,
+          "minimum": 0,
+          "title": "Edge",
+          "type": "number"
+        },
+        "source": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "passes": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Passes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "author",
+        "first",
+        "outline",
+        "links",
+        "blanks",
+        "indent",
+        "binding",
+        "edge",
+        "source",
+        "passes"
+      ],
+      "title": "BookInfo",
+      "type": "object"
+    },
+    "CharStyle": {
+      "additionalProperties": false,
+      "description": "Changes the face or colour of a run of text inside a paragraph. Size and leading stay\nthe paragraph's.",
+      "properties": {
+        "font": {
+          "anyOf": [
+            {
+              "description": "A built-in face (display, displayItalic, roman, italic, semibold, mono) or a key of the document's fonts",
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Font"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "title": "CharStyle",
+      "type": "object"
+    },
+    "FontFace": {
+      "additionalProperties": false,
+      "description": "A face file for this document: a file in the project's fonts/ folder, or one of the\nbundled files listed by layout_fonts.",
+      "properties": {
+        "file": {
+          "pattern": "^[\\w .-]{1,80}\\.(?:ttf|TTF|otf|OTF)$",
+          "title": "File",
+          "type": "string"
+        },
+        "italic": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Face used for inline emphasis in paragraphs set in this face",
+          "title": "Italic"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "FontFace",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "H",
+          "type": "number"
+        },
+        "kind": {
+          "const": "frame",
+          "title": "Kind",
+          "type": "string"
+        },
+        "story": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Story",
+          "type": "string"
+        },
+        "order": {
+          "default": 1,
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Order",
+          "type": "integer"
+        },
+        "columns": {
+          "default": 1,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Columns",
+          "type": "integer"
+        },
+        "gutter": {
+          "default": 12,
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Gutter",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "w",
+        "h",
+        "kind",
+        "story"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "Graphic": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "H",
+          "type": "number"
+        },
+        "kind": {
+          "enum": [
+            "rect",
+            "ellipse",
+            "path"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        },
+        "stroke": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stroke"
+        },
+        "weight": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Weight",
+          "type": "number"
+        },
+        "points": {
+          "items": {
+            "items": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 2048,
+          "title": "Points",
+          "type": "array"
+        },
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "wrap": {
+          "anyOf": [
+            {
+              "maximum": 200,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Push text in frames on this page away from this item's box, by this gap in points. Each line takes the wider side of the item",
+          "title": "Wrap"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "w",
+        "h",
+        "kind"
+      ],
+      "title": "Graphic",
+      "type": "object"
+    },
+    "Label": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "H",
+          "type": "number"
+        },
+        "kind": {
+          "const": "label",
+          "title": "Kind",
+          "type": "string"
+        },
+        "style": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Style",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "turn": {
+          "anyOf": [
+            {
+              "const": "clockwise",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Turn the line a quarter, to read from top to bottom as on a book's spine. The line then runs down the height of its box",
+          "title": "Turn"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "w",
+        "h",
+        "kind",
+        "style",
+        "text"
+      ],
+      "title": "Label",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "items": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "ellipse": "#/$defs/Graphic",
+                "frame": "#/$defs/Frame",
+                "image": "#/$defs/Picture",
+                "label": "#/$defs/Label",
+                "path": "#/$defs/Graphic",
+                "rect": "#/$defs/Graphic",
+                "table": "#/$defs/Table"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Label"
+              },
+              {
+                "$ref": "#/$defs/Graphic"
+              },
+              {
+                "$ref": "#/$defs/Frame"
+              },
+              {
+                "$ref": "#/$defs/Picture"
+              },
+              {
+                "$ref": "#/$defs/Table"
+              }
+            ]
+          },
+          "maxItems": 1024,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "items"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Paragraph": {
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Style",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "emphasis": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 200,
+          "title": "Emphasis",
+          "type": "array"
+        },
+        "spans": {
+          "description": "Character styles over [start, end) character offsets",
+          "items": {
+            "$ref": "#/$defs/Span"
+          },
+          "maxItems": 200,
+          "title": "Spans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "style",
+        "text"
+      ],
+      "title": "Paragraph",
+      "type": "object"
+    },
+    "Picture": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "H",
+          "type": "number"
+        },
+        "kind": {
+          "const": "image",
+          "title": "Kind",
+          "type": "string"
+        },
+        "src": {
+          "maxLength": 250,
+          "minLength": 1,
+          "title": "Src",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 1500,
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "fit": {
+          "default": "cover",
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "title": "Fit",
+          "type": "string"
+        },
+        "focus_x": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Focus X",
+          "type": "number"
+        },
+        "focus_y": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Focus Y",
+          "type": "number"
+        },
+        "wrap": {
+          "anyOf": [
+            {
+              "maximum": 200,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Push text in frames on this page away from this item's box, by this gap in points. Each line takes the wider side of the item",
+          "title": "Wrap"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "w",
+        "h",
+        "kind",
+        "src",
+        "alt"
+      ],
+      "title": "Picture",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "style": {
+          "description": "A key of the document's char_styles",
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Style",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "style"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "Story": {
+      "additionalProperties": false,
+      "properties": {
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/Paragraph"
+          },
+          "maxItems": 1000,
+          "minItems": 1,
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paragraphs"
+      ],
+      "title": "Story",
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "font": {
+          "description": "A built-in face (display, displayItalic, roman, italic, semibold, mono) or a key of the document's fonts",
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Font",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 500,
+          "minimum": 4,
+          "title": "Size",
+          "type": "number"
+        },
+        "leading": {
+          "maximum": 650,
+          "minimum": 4,
+          "title": "Leading",
+          "type": "number"
+        },
+        "color": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "align": {
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "title": "Align",
+          "type": "string"
+        },
+        "tracking": {
+          "default": 0,
+          "description": "Points added between letters; negative tightens",
+          "maximum": 12,
+          "minimum": -2,
+          "title": "Tracking",
+          "type": "number"
+        },
+        "after": {
+          "default": 0,
+          "maximum": 500,
+          "minimum": 0,
+          "title": "After",
+          "type": "number"
+        },
+        "before": {
+          "default": 0,
+          "description": "Space above each paragraph, except at the top of a frame or column",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Before",
+          "type": "number"
+        },
+        "indent": {
+          "default": 0,
+          "description": "First-line indent. Use another style for paragraphs that should not indent",
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Indent",
+          "type": "number"
+        },
+        "left": {
+          "default": 0,
+          "description": "Left indent for every line",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Left",
+          "type": "number"
+        },
+        "right": {
+          "default": 0,
+          "description": "Right indent for every line",
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Right",
+          "type": "number"
+        },
+        "composer": {
+          "default": "line",
+          "description": "For justified text: 'paragraph' chooses all of a paragraph's line breaks together, tightening or widening word spaces evenly; 'line' fits lines one rag at a time",
+          "enum": [
+            "line",
+            "paragraph"
+          ],
+          "title": "Composer",
+          "type": "string"
+        },
+        "hyphenate": {
+          "default": false,
+          "description": "Break long words at dictionary hyphenation points (the document's language)",
+          "title": "Hyphenate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "font",
+        "size",
+        "leading",
+        "color"
+      ],
+      "title": "Style",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "A grid of text. The first row is the header. Rows that do not fit are reported as\noverset. Column widths are fitted to the content unless widths pins their proportions.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 5000,
+          "minimum": -5000,
+          "title": "Y",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 5000,
+          "title": "H",
+          "type": "number"
+        },
+        "kind": {
+          "const": "table",
+          "title": "Kind",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "maxLength": 600,
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 2,
+            "type": "array"
+          },
+          "maxItems": 200,
+          "minItems": 2,
+          "title": "Rows",
+          "type": "array"
+        },
+        "style": {
+          "description": "Paragraph style for body cells",
+          "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+          "title": "Style",
+          "type": "string"
+        },
+        "header_style": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Style for the header row; default style",
+          "title": "Header Style"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Colour of the rules under the header and rows",
+          "title": "Rule"
+        },
+        "band": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Colour behind every other body row",
+          "title": "Band"
+        },
+        "widths": {
+          "anyOf": [
+            {
+              "items": {
+                "exclusiveMinimum": 0,
+                "maximum": 1000,
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Relative column widths, e.g. [2, 1, 1]. Omit to fit to content",
+          "title": "Widths"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "auto",
+                  "left",
+                  "right",
+                  "decimal"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per column. auto: numbers right or on the decimal point, text left",
+          "title": "Align"
+        },
+        "padding": {
+          "default": 3,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Padding",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "w",
+        "h",
+        "kind",
+        "rows",
+        "style"
+      ],
+      "title": "Table",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "enum": [
+        "0.1",
+        "0.2"
+      ],
+      "title": "Version",
+      "type": "string"
+    },
+    "book": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BookInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "title": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "width": {
+      "maximum": 1800,
+      "minimum": 36,
+      "title": "Width",
+      "type": "number"
+    },
+    "height": {
+      "maximum": 1800,
+      "minimum": 36,
+      "title": "Height",
+      "type": "number"
+    },
+    "bleed": {
+      "default": 0,
+      "maximum": 72,
+      "minimum": 0,
+      "title": "Bleed",
+      "type": "number"
+    },
+    "language": {
+      "default": "en_US",
+      "description": "Hyphenation dictionary for styles with hyphenate set",
+      "pattern": "^[a-zA-Z]{2,3}(_[A-Za-z]{2,5})?$",
+      "title": "Language",
+      "type": "string"
+    },
+    "colors": {
+      "maxProperties": 256,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-zA-Z][\\w-]{0,63}$": {
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "type": "string"
+        }
+      },
+      "title": "Colors",
+      "type": "object"
+    },
+    "fonts": {
+      "description": "Faces beyond the built-in ones, by the key styles use as font",
+      "maxProperties": 32,
+      "patternProperties": {
+        "^[a-zA-Z][\\w-]{0,63}$": {
+          "$ref": "#/$defs/FontFace"
+        }
+      },
+      "title": "Fonts",
+      "type": "object"
+    },
+    "styles": {
+      "maxProperties": 256,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-zA-Z][\\w-]{0,63}$": {
+          "$ref": "#/$defs/Style"
+        }
+      },
+      "title": "Styles",
+      "type": "object"
+    },
+    "char_styles": {
+      "description": "Named changes of face or colour, applied to paragraph spans",
+      "maxProperties": 128,
+      "patternProperties": {
+        "^[a-zA-Z][\\w-]{0,63}$": {
+          "$ref": "#/$defs/CharStyle"
+        }
+      },
+      "title": "Char Styles",
+      "type": "object"
+    },
+    "stories": {
+      "maxProperties": 512,
+      "patternProperties": {
+        "^[a-zA-Z][\\w-]{0,63}$": {
+          "$ref": "#/$defs/Story"
+        }
+      },
+      "title": "Stories",
+      "type": "object"
+    },
+    "parents": {
+      "maxProperties": 64,
+      "patternProperties": {
+        "^[a-zA-Z][\\w-]{0,63}$": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "ellipse": "#/$defs/Graphic",
+                "image": "#/$defs/Picture",
+                "label": "#/$defs/Label",
+                "path": "#/$defs/Graphic",
+                "rect": "#/$defs/Graphic"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Label"
+              },
+              {
+                "$ref": "#/$defs/Graphic"
+              },
+              {
+                "$ref": "#/$defs/Picture"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "title": "Parents",
+      "type": "object"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "maxItems": 1024,
+      "minItems": 1,
+      "title": "Pages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "title",
+    "width",
+    "height",
+    "colors",
+    "styles",
+    "pages"
+  ],
+  "title": "Document",
+  "type": "object"
+}

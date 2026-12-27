@@ -1,0 +1,1824 @@
+{
+  "$defs": {
+    "AutoStyle": {
+      "additionalProperties": false,
+      "description": "Style every match of a pattern, or of listed words, without marking each one.",
+      "properties": {
+        "pattern": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pattern"
+        },
+        "words": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 500,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Words"
+        },
+        "case": {
+          "default": true,
+          "title": "Case",
+          "type": "boolean"
+        },
+        "bold": {
+          "default": false,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "italic": {
+          "default": false,
+          "title": "Italic",
+          "type": "boolean"
+        },
+        "nobreak": {
+          "default": false,
+          "title": "Nobreak",
+          "type": "boolean"
+        },
+        "small_caps": {
+          "default": false,
+          "title": "Small Caps",
+          "type": "boolean"
+        },
+        "places": {
+          "items": {
+            "enum": [
+              "text",
+              "tables",
+              "tabs",
+              "boxes",
+              "notes"
+            ],
+            "type": "string"
+          },
+          "title": "Places",
+          "type": "array"
+        }
+      },
+      "title": "AutoStyle",
+      "type": "object"
+    },
+    "Balloon": {
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "rounded",
+            "box",
+            "cloud",
+            "burst"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "maximum": 0.98,
+              "minimum": 0.15,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "tail": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tail"
+        },
+        "hide_tail": {
+          "default": false,
+          "title": "Hide Tail",
+          "type": "boolean"
+        }
+      },
+      "title": "Balloon",
+      "type": "object"
+    },
+    "CellStyle": {
+      "additionalProperties": false,
+      "description": "How a group of table cells looks. Unset fields come from the style it is based on.",
+      "properties": {
+        "based_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Based On"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "pattern": "^(#[0-9a-fA-F]{6}|ink|gilt|rule|pale|accent|none)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "pattern": "^(#[0-9a-fA-F]{6}|ink|gilt|rule|pale|accent|none)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "enum": [
+                "regular",
+                "bold"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight"
+        },
+        "italic": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Italic"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "right",
+                "center",
+                "decimal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        }
+      },
+      "title": "CellStyle",
+      "type": "object"
+    },
+    "Grid": {
+      "additionalProperties": false,
+      "properties": {
+        "balance": {
+          "default": false,
+          "title": "Balance",
+          "type": "boolean"
+        },
+        "widths": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Widths"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "items": {
+                "enum": [
+                  "left",
+                  "right",
+                  "center",
+                  "decimal"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        },
+        "banded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Banded"
+        },
+        "header": {
+          "default": "caps",
+          "enum": [
+            "caps",
+            "plain"
+          ],
+          "title": "Header",
+          "type": "string"
+        },
+        "padding": {
+          "default": 2.5,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Padding",
+          "type": "number"
+        }
+      },
+      "title": "Grid",
+      "type": "object"
+    },
+    "HandoutType": {
+      "additionalProperties": false,
+      "description": "Writing area inside the handout's safe frame, measured in points.",
+      "properties": {
+        "face": {
+          "default": "i",
+          "enum": [
+            "r",
+            "i",
+            "b",
+            "bi",
+            "hand"
+          ],
+          "title": "Face",
+          "type": "string"
+        },
+        "size": {
+          "default": 12,
+          "maximum": 28,
+          "minimum": 8,
+          "title": "Size",
+          "type": "number"
+        },
+        "leading": {
+          "default": 17,
+          "maximum": 42,
+          "minimum": 9,
+          "title": "Leading",
+          "type": "number"
+        },
+        "title": {
+          "default": 20,
+          "maximum": 34,
+          "minimum": 12,
+          "title": "Title",
+          "type": "number"
+        },
+        "title_leading": {
+          "default": 29,
+          "maximum": 54,
+          "minimum": 14,
+          "title": "Title Leading",
+          "type": "number"
+        },
+        "indent": {
+          "default": 0,
+          "maximum": 40,
+          "minimum": 0,
+          "title": "Indent",
+          "type": "number"
+        },
+        "before": {
+          "default": 12,
+          "maximum": 54,
+          "minimum": 0,
+          "title": "Before",
+          "type": "number"
+        },
+        "after": {
+          "default": 7,
+          "maximum": 28,
+          "minimum": 0,
+          "title": "After",
+          "type": "number"
+        },
+        "offset": {
+          "default": 0,
+          "maximum": 20,
+          "minimum": -20,
+          "title": "Offset",
+          "type": "number"
+        },
+        "align": {
+          "default": "justify",
+          "enum": [
+            "left",
+            "justify",
+            "center",
+            "right"
+          ],
+          "title": "Align",
+          "type": "string"
+        }
+      },
+      "title": "HandoutType",
+      "type": "object"
+    },
+    "Hierarchy": {
+      "additionalProperties": false,
+      "properties": {
+        "publisher": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Style"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Publisher"
+        },
+        "series": {
+          "additionalProperties": true,
+          "title": "Series",
+          "type": "object"
+        },
+        "book": {
+          "additionalProperties": true,
+          "title": "Book",
+          "type": "object"
+        },
+        "chapters": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxProperties": 256,
+          "title": "Chapters",
+          "type": "object"
+        },
+        "tables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Grid"
+          },
+          "maxProperties": 512,
+          "title": "Tables",
+          "type": "object"
+        },
+        "sheets": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxProperties": 512,
+          "title": "Sheets",
+          "type": "object"
+        },
+        "approved": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved"
+        }
+      },
+      "required": [
+        "publisher"
+      ],
+      "title": "Hierarchy",
+      "type": "object"
+    },
+    "PanelPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Order",
+          "type": "array"
+        },
+        "frames": {
+          "additionalProperties": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "maxProperties": 6,
+          "title": "Frames",
+          "type": "object"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "title": "PanelPlan",
+      "type": "object"
+    },
+    "Picture": {
+      "additionalProperties": false,
+      "properties": {
+        "min_ppi": {
+          "anyOf": [
+            {
+              "maximum": 360,
+              "minimum": 72,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Ppi"
+        },
+        "offset_x": {
+          "default": 0,
+          "maximum": 24,
+          "minimum": -24,
+          "title": "Offset X",
+          "type": "number"
+        },
+        "overscan_mm": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overscan Mm"
+        },
+        "edge": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "hard",
+            "soft",
+            "bottom"
+          ],
+          "title": "Edge",
+          "type": "string"
+        },
+        "feather_mm": {
+          "default": 4.5,
+          "maximum": 15,
+          "minimum": 0.5,
+          "title": "Feather Mm",
+          "type": "number"
+        },
+        "inset": {
+          "default": 0,
+          "maximum": 36,
+          "minimum": 0,
+          "title": "Inset",
+          "type": "number"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "focus": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focus"
+        },
+        "zoom": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Zoom",
+          "type": "number"
+        },
+        "caption": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "panel",
+            "ink",
+            "reverse"
+          ],
+          "title": "Caption",
+          "type": "string"
+        },
+        "corner": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "se",
+            "sw",
+            "ne",
+            "nw"
+          ],
+          "title": "Corner",
+          "type": "string"
+        },
+        "placement": {
+          "default": "source",
+          "enum": [
+            "source",
+            "half",
+            "plate",
+            "spread",
+            "auto"
+          ],
+          "title": "Placement",
+          "type": "string"
+        }
+      },
+      "title": "Picture",
+      "type": "object"
+    },
+    "Style": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "kernfinch.style/1",
+          "default": "kernfinch.style/1",
+          "title": "Format",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 320,
+          "title": "Description",
+          "type": "string"
+        },
+        "ink": {
+          "default": "#231f1b",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Ink",
+          "type": "string"
+        },
+        "headings": {
+          "default": "#836727",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Headings",
+          "type": "string"
+        },
+        "accent": {
+          "default": "#8A3B2E",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "rule": {
+          "default": "#B59A5C",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "paper": {
+          "default": "#F9F5EB",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Paper",
+          "type": "string"
+        },
+        "layout": {
+          "default": "heritage",
+          "enum": [
+            "heritage",
+            "nordic",
+            "ember"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "body_font": {
+          "default": "project",
+          "enum": [
+            "project",
+            "spectral"
+          ],
+          "title": "Body Font",
+          "type": "string"
+        },
+        "display_font": {
+          "default": "match",
+          "enum": [
+            "match",
+            "body",
+            "dm-serif",
+            "dm-italic",
+            "plex"
+          ],
+          "title": "Display Font",
+          "type": "string"
+        },
+        "caption": {
+          "default": "small_caps",
+          "enum": [
+            "classic",
+            "small_caps",
+            "rubric"
+          ],
+          "title": "Caption",
+          "type": "string"
+        },
+        "figures": {
+          "default": "tabular",
+          "enum": [
+            "tabular",
+            "oldstyle",
+            "proportional"
+          ],
+          "title": "Figures",
+          "type": "string"
+        },
+        "title": {
+          "default": 21,
+          "maximum": 30,
+          "minimum": 16,
+          "title": "Title",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1,
+          "maximum": 1.08,
+          "minimum": 0.92,
+          "title": "Scale",
+          "type": "number"
+        },
+        "leading": {
+          "default": 1,
+          "maximum": 1.08,
+          "minimum": 0.96,
+          "title": "Leading",
+          "type": "number"
+        },
+        "measure": {
+          "default": 0,
+          "maximum": 15,
+          "minimum": -12,
+          "title": "Measure",
+          "type": "number"
+        },
+        "banded": {
+          "default": false,
+          "title": "Banded",
+          "type": "boolean"
+        },
+        "outside": {
+          "default": false,
+          "title": "Outside",
+          "type": "boolean"
+        },
+        "initials": {
+          "default": true,
+          "title": "Initials",
+          "type": "boolean"
+        },
+        "tabs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Tabs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Style",
+      "type": "object"
+    },
+    "TableStyle": {
+      "additionalProperties": false,
+      "description": "A reusable look for tables. Unset fields come from the style it is based on.",
+      "properties": {
+        "based_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Based On"
+        },
+        "header": {
+          "anyOf": [
+            {
+              "enum": [
+                "caps",
+                "plain"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header"
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "maximum": 8,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Padding"
+        },
+        "banded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Banded"
+        },
+        "balance": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Balance"
+        },
+        "band": {
+          "anyOf": [
+            {
+              "pattern": "^(#[0-9a-fA-F]{6}|ink|gilt|rule|pale|accent|none)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Band"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "pattern": "^(#[0-9a-fA-F]{6}|ink|gilt|rule|pale|accent|none)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "rule_weight": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Weight"
+        },
+        "header_rule_weight": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header Rule Weight"
+        },
+        "column_rule_weight": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column Rule Weight"
+        },
+        "header_cells": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Header Cells"
+        },
+        "body_cells": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Cells"
+        },
+        "first_column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Column"
+        },
+        "last_row": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Row"
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "maxItems": 16,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Columns"
+        }
+      },
+      "title": "TableStyle",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "finish_pages": {
+      "default": false,
+      "description": "Refine spacing and redistribute short continuations on unlocked, single-column pages.",
+      "title": "Finish Pages",
+      "type": "boolean"
+    },
+    "writing": {
+      "additionalProperties": {
+        "$ref": "#/$defs/HandoutType"
+      },
+      "maxProperties": 256,
+      "title": "Writing",
+      "type": "object"
+    },
+    "hand_font": {
+      "anyOf": [
+        {
+          "pattern": "^[\\w .-]+\\.[Tt][Tt][Ff]$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hand Font"
+    },
+    "baseline_step": {
+      "default": 0,
+      "maximum": 26,
+      "minimum": 0,
+      "title": "Baseline Step",
+      "type": "number"
+    },
+    "baseline_tolerance": {
+      "default": 0.6,
+      "maximum": 1.25,
+      "minimum": 0,
+      "title": "Baseline Tolerance",
+      "type": "number"
+    },
+    "refine_endings": {
+      "default": true,
+      "title": "Refine Endings",
+      "type": "boolean"
+    },
+    "whole_word_endings": {
+      "default": false,
+      "description": "In quality mode allow an intact last word spanning at least 6 em and 18% of the measure. These endings remain separately visible in the report.",
+      "title": "Whole Word Endings",
+      "type": "boolean"
+    },
+    "copyfit_spacing": {
+      "default": 0,
+      "description": "Optional extended tracking (em) and glyph scaling budget for final copyfitting only. Zero retains existing rescue budgets.",
+      "maximum": 0.025,
+      "minimum": 0,
+      "title": "Copyfit Spacing",
+      "type": "number"
+    },
+    "copyfit_limit": {
+      "default": 0.025,
+      "description": "Maximum fractional size adjustment on remaining flagged quality paragraphs. Zero disables the final pass.",
+      "maximum": 0.06,
+      "minimum": 0,
+      "title": "Copyfit Limit",
+      "type": "number"
+    },
+    "panel_plans": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PanelPlan"
+      },
+      "maxProperties": 1024,
+      "title": "Panel Plans",
+      "type": "object"
+    },
+    "balloons": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Balloon"
+      },
+      "maxProperties": 4096,
+      "title": "Balloons",
+      "type": "object"
+    },
+    "version": {
+      "default": "1.1",
+      "enum": [
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "1.0",
+        "1.1"
+      ],
+      "title": "Version",
+      "type": "string"
+    },
+    "style": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Style"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A whole house style: a library key such as \"press\" (see layout_edition_styles) or a style object. Sets fonts, layout and colours together"
+    },
+    "hierarchy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Hierarchy"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "locks": {
+      "additionalProperties": {
+        "pattern": "^[a-f0-9]{64}$",
+        "type": "string"
+      },
+      "maxProperties": 512,
+      "title": "Locks",
+      "type": "object"
+    },
+    "breaks": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "maxProperties": 128,
+      "title": "Breaks",
+      "type": "object"
+    },
+    "break_compounds": {
+      "default": false,
+      "title": "Break Compounds",
+      "type": "boolean"
+    },
+    "hyphen_language": {
+      "default": "en_US",
+      "pattern": "^[a-zA-Z]{2,3}(_[A-Za-z]{2,5})?$",
+      "title": "Hyphen Language",
+      "type": "string"
+    },
+    "hyphen_exceptions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 1000,
+      "title": "Hyphen Exceptions",
+      "type": "object"
+    },
+    "spelling_language": {
+      "default": "auto",
+      "pattern": "^(auto|off|[a-zA-Z]{2,3}(_[A-Za-z]{2,5})?)$",
+      "title": "Spelling Language",
+      "type": "string"
+    },
+    "spelling_words": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5000,
+      "title": "Spelling Words",
+      "type": "array"
+    },
+    "paragraph_fit": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "maxProperties": 512,
+      "title": "Paragraph Fit",
+      "type": "object"
+    },
+    "rhythm": {
+      "default": true,
+      "title": "Rhythm",
+      "type": "boolean"
+    },
+    "rescue_tracking": {
+      "default": 0.021,
+      "maximum": 0.025,
+      "minimum": 0,
+      "title": "Rescue Tracking",
+      "type": "number"
+    },
+    "rescue_expansion": {
+      "default": 0.022,
+      "maximum": 0.025,
+      "minimum": 0,
+      "title": "Rescue Expansion",
+      "type": "number"
+    },
+    "lettering": {
+      "default": false,
+      "title": "Lettering",
+      "type": "boolean"
+    },
+    "voices": {
+      "additionalProperties": {
+        "items": {
+          "enum": [
+            "bal",
+            "cap",
+            "card",
+            "off",
+            "sfx",
+            "shout"
+          ],
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "maxProperties": 4096,
+      "title": "Voices",
+      "type": "object"
+    },
+    "speakers": {
+      "additionalProperties": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "maxProperties": 4096,
+      "title": "Speakers",
+      "type": "object"
+    },
+    "facing": {
+      "default": true,
+      "title": "Facing",
+      "type": "boolean"
+    },
+    "fold_mm": {
+      "default": 4,
+      "maximum": 18,
+      "minimum": 0,
+      "title": "Fold Mm",
+      "type": "number"
+    },
+    "proof_art": {
+      "default": true,
+      "title": "Proof Art",
+      "type": "boolean"
+    },
+    "direction": {
+      "default": "heritage",
+      "enum": [
+        "heritage",
+        "nordic",
+        "ember",
+        "legacy"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "page_balance": {
+      "default": true,
+      "title": "Page Balance",
+      "type": "boolean"
+    },
+    "spread_overscan_mm": {
+      "anyOf": [
+        {
+          "maximum": 2,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spread Overscan Mm"
+    },
+    "subject_focus": {
+      "default": true,
+      "title": "Subject Focus",
+      "type": "boolean"
+    },
+    "contour_wrap": {
+      "default": true,
+      "title": "Contour Wrap",
+      "type": "boolean"
+    },
+    "wrap_gap": {
+      "default": 8,
+      "maximum": 24,
+      "minimum": 4,
+      "title": "Wrap Gap",
+      "type": "number"
+    },
+    "caption_style": {
+      "default": "small_caps",
+      "enum": [
+        "classic",
+        "small_caps",
+        "rubric"
+      ],
+      "title": "Caption Style",
+      "type": "string"
+    },
+    "caption_tracking": {
+      "default": 0.68,
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Caption Tracking",
+      "type": "number"
+    },
+    "features": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "propertyNames": {
+        "enum": [
+          "kern",
+          "onum",
+          "lnum",
+          "tnum",
+          "pnum",
+          "zero",
+          "ss01",
+          "ss02",
+          "ss03",
+          "ss04"
+        ]
+      },
+      "title": "Features",
+      "type": "object"
+    },
+    "expansion": {
+      "default": 0.018,
+      "maximum": 0.025,
+      "minimum": 0,
+      "title": "Expansion",
+      "type": "number"
+    },
+    "repair": {
+      "default": true,
+      "title": "Repair",
+      "type": "boolean"
+    },
+    "soft_edges": {
+      "default": true,
+      "title": "Soft Edges",
+      "type": "boolean"
+    },
+    "mirror_binding": {
+      "default": true,
+      "title": "Mirror Binding",
+      "type": "boolean"
+    },
+    "handout_binding": {
+      "default": false,
+      "title": "Handout Binding",
+      "type": "boolean"
+    },
+    "map_overscan_mm": {
+      "default": 0.12,
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Map Overscan Mm",
+      "type": "number"
+    },
+    "repair_limit": {
+      "default": 24,
+      "maximum": 80,
+      "minimum": 0,
+      "title": "Repair Limit",
+      "type": "integer"
+    },
+    "keep_breaks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Keep Breaks",
+      "type": "array"
+    },
+    "overscan_mm": {
+      "default": 0.4,
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Overscan Mm",
+      "type": "number"
+    },
+    "art_direction": {
+      "default": "adaptive",
+      "enum": [
+        "source",
+        "adaptive"
+      ],
+      "title": "Art Direction",
+      "type": "string"
+    },
+    "table_mode": {
+      "default": "preserve",
+      "enum": [
+        "legacy",
+        "preserve",
+        "flow"
+      ],
+      "title": "Table Mode",
+      "type": "string"
+    },
+    "pictures": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Picture"
+      },
+      "title": "Pictures",
+      "type": "object"
+    },
+    "grids": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Grid"
+      },
+      "title": "Grids",
+      "type": "object"
+    },
+    "table_styles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/TableStyle"
+      },
+      "maxProperties": 64,
+      "title": "Table Styles",
+      "type": "object"
+    },
+    "cell_styles": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CellStyle"
+      },
+      "maxProperties": 128,
+      "title": "Cell Styles",
+      "type": "object"
+    },
+    "table_style": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Table Style"
+    },
+    "tab_sets": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 64,
+      "title": "Tab Sets",
+      "type": "object"
+    },
+    "auto_styles": {
+      "items": {
+        "$ref": "#/$defs/AutoStyle"
+      },
+      "maxItems": 64,
+      "title": "Auto Styles",
+      "type": "array"
+    },
+    "composer": {
+      "default": "preserve",
+      "enum": [
+        "legacy",
+        "preserve",
+        "quality"
+      ],
+      "title": "Composer",
+      "type": "string"
+    },
+    "optical": {
+      "default": true,
+      "title": "Optical",
+      "type": "boolean"
+    },
+    "hyphen_limit": {
+      "default": 1,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Hyphen Limit",
+      "type": "integer"
+    },
+    "space_min": {
+      "default": 0.84,
+      "maximum": 1,
+      "minimum": 0.72,
+      "title": "Space Min",
+      "type": "number"
+    },
+    "letter_space": {
+      "default": 0.014,
+      "maximum": 0.025,
+      "minimum": 0,
+      "title": "Letter Space",
+      "type": "number"
+    },
+    "space_max": {
+      "default": 2.35,
+      "maximum": 2.8,
+      "minimum": 1.2,
+      "title": "Space Max",
+      "type": "number"
+    },
+    "name": {
+      "default": "Folio",
+      "title": "Name",
+      "type": "string"
+    },
+    "trim_mm": {
+      "default": [
+        178,
+        254
+      ],
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Trim Mm",
+      "type": "array"
+    },
+    "bleed_mm": {
+      "default": 3,
+      "maximum": 8,
+      "minimum": 0,
+      "title": "Bleed Mm",
+      "type": "number"
+    },
+    "binding_mm": {
+      "default": 17,
+      "maximum": 35,
+      "minimum": 0,
+      "title": "Binding Mm",
+      "type": "number"
+    },
+    "edge_mm": {
+      "default": 5,
+      "maximum": 18,
+      "minimum": 0,
+      "title": "Edge Mm",
+      "type": "number"
+    },
+    "inner": {
+      "default": 70,
+      "maximum": 130,
+      "minimum": 20,
+      "title": "Inner",
+      "type": "number"
+    },
+    "literary_inner": {
+      "default": 76,
+      "maximum": 130,
+      "minimum": 20,
+      "title": "Literary Inner",
+      "type": "number"
+    },
+    "literary_outer": {
+      "default": 91,
+      "maximum": 130,
+      "minimum": 20,
+      "title": "Literary Outer",
+      "type": "number"
+    },
+    "outer": {
+      "default": 63,
+      "maximum": 130,
+      "minimum": 20,
+      "title": "Outer",
+      "type": "number"
+    },
+    "top": {
+      "default": 68,
+      "maximum": 128,
+      "minimum": 48,
+      "title": "Top",
+      "type": "number"
+    },
+    "bottom": {
+      "default": 68,
+      "maximum": 128,
+      "minimum": 52,
+      "title": "Bottom",
+      "type": "number"
+    },
+    "body": {
+      "default": 10.5,
+      "maximum": 14,
+      "minimum": 9,
+      "title": "Body",
+      "type": "number"
+    },
+    "leading": {
+      "default": 14.1,
+      "maximum": 22,
+      "minimum": 11,
+      "title": "Leading",
+      "type": "number"
+    },
+    "literary": {
+      "default": 11,
+      "maximum": 15,
+      "minimum": 9,
+      "title": "Literary",
+      "type": "number"
+    },
+    "literary_leading": {
+      "default": 15.2,
+      "maximum": 24,
+      "minimum": 11,
+      "title": "Literary Leading",
+      "type": "number"
+    },
+    "table": {
+      "default": 9.2,
+      "maximum": 12,
+      "minimum": 8,
+      "title": "Table",
+      "type": "number"
+    },
+    "title": {
+      "default": 21,
+      "maximum": 30,
+      "minimum": 16,
+      "title": "Title",
+      "type": "number"
+    },
+    "indent": {
+      "default": 13,
+      "maximum": 28,
+      "minimum": 0,
+      "title": "Indent",
+      "type": "number"
+    },
+    "balance": {
+      "default": true,
+      "title": "Balance",
+      "type": "boolean"
+    },
+    "notes": {
+      "default": "foot",
+      "enum": [
+        "foot",
+        "end"
+      ],
+      "title": "Notes",
+      "type": "string"
+    },
+    "float_art": {
+      "default": true,
+      "title": "Float Art",
+      "type": "boolean"
+    },
+    "hyphenate": {
+      "default": true,
+      "title": "Hyphenate",
+      "type": "boolean"
+    },
+    "drop_caps": {
+      "default": true,
+      "title": "Drop Caps",
+      "type": "boolean"
+    },
+    "opening_caps": {
+      "default": 0,
+      "maximum": 8,
+      "minimum": 0,
+      "title": "Opening Caps",
+      "type": "integer"
+    },
+    "outer_folios": {
+      "default": false,
+      "title": "Outer Folios",
+      "type": "boolean"
+    },
+    "band_rows": {
+      "default": false,
+      "title": "Band Rows",
+      "type": "boolean"
+    },
+    "dm_label": {
+      "default": "",
+      "maxLength": 50,
+      "title": "Dm Label",
+      "type": "string"
+    },
+    "paper_white": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Paper White",
+      "type": "object"
+    },
+    "tab_start": {
+      "default": 64,
+      "maximum": 150,
+      "minimum": 0,
+      "title": "Tab Start",
+      "type": "number"
+    },
+    "tab_pitch": {
+      "default": 91,
+      "maximum": 150,
+      "minimum": 30,
+      "title": "Tab Pitch",
+      "type": "number"
+    },
+    "tab_width": {
+      "default": 15,
+      "maximum": 24,
+      "minimum": 1,
+      "title": "Tab Width",
+      "type": "number"
+    },
+    "ink": {
+      "default": "#231f1b",
+      "description": "Body text colour",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Ink",
+      "type": "string"
+    },
+    "gilt": {
+      "default": "#836727",
+      "description": "Heading colour: chapter and section titles, contents, title page, page numbers, ornaments",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Gilt",
+      "type": "string"
+    },
+    "rule": {
+      "default": "#b59a5c",
+      "description": "Colour of thin rules and lines",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Rule",
+      "type": "string"
+    },
+    "pale": {
+      "default": "#f9f5eb",
+      "description": "Tint behind panels, bands and captions on art",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Pale",
+      "type": "string"
+    },
+    "accent": {
+      "default": "#8A3B2E",
+      "description": "Accent colour: note labels and rules, map numbers, small ornaments",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Accent",
+      "type": "string"
+    },
+    "ornament": {
+      "default": "&",
+      "description": "Ornament on the title page and under fiction chapter titles; empty for none",
+      "maxLength": 3,
+      "title": "Ornament",
+      "type": "string"
+    },
+    "fonts": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Fonts",
+      "type": "object"
+    },
+    "scale": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Scale",
+      "type": "object"
+    },
+    "tab_colors": {
+      "default": [
+        "#9D7B30",
+        "#395865",
+        "#8A3B2E",
+        "#262422",
+        "#395865",
+        "#9D7B30"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Tab Colors",
+      "type": "array"
+    }
+  },
+  "title": "Design",
+  "type": "object"
+}

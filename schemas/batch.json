@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "Edit": {
+      "additionalProperties": false,
+      "description": "One change. \"set\" updates properties; \"add\", \"remove\" and \"move\" change structure.\n\nPositions: pages and items go before or after a sibling ID, or at the end when neither\nis given. Items live \"in\" a page ID or a parent ID. A document edit sets title, size,\nbleed or language and takes no ID. A font is {\"file\": \"Name.ttf\", \"italic\": key}: list the files\nwith layout_fonts, then set a style's font to the font's ID. A char_style is {\"font\",\n\"color\"}; apply it with a paragraph's spans: [{\"start\", \"end\", \"style\"}].",
+      "properties": {
+        "op": {
+          "default": "set",
+          "enum": [
+            "set",
+            "add",
+            "remove",
+            "move"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "item",
+            "story",
+            "style",
+            "char_style",
+            "page",
+            "color",
+            "font",
+            "parent",
+            "document"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "set": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "maxProperties": 32,
+              "minProperties": 1,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Set"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "into": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Into"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z][\\w-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Edit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "revision": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Revision the edits were written against. Omit to use the document given",
+      "title": "Revision"
+    },
+    "edits": {
+      "items": {
+        "$ref": "#/$defs/Edit"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Edits",
+      "type": "array"
+    }
+  },
+  "required": [
+    "edits"
+  ],
+  "title": "Batch",
+  "type": "object"
+}

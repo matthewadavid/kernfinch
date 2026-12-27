@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="%%lang%%">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%%title%% · Kernfinch proof review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edece5;color:#162e30;font:17px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#123936;color:#fdf5dc;padding:36px max(6%,calc(50% - 498px))}
+header p{margin:6px 0}h1,h2,h3{font:normal 2em/1.18 Georgia,serif;margin:.6em 0}
+header h1{font-size:clamp(31px,5vw,56px);margin:.3em 0}
+nav,.folio,header b{letter-spacing:.07em;text-transform:uppercase;font:600 13px/1.5 ui-monospace,monospace}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}a{color:#00655d;text-underline-offset:3px}nav a{color:#ffe1a0}
+main{max-width:1040px;margin:auto;padding:18px}
+.panel,#reader section{background:#fffef9;padding:24px 36px;border-top:2px solid #24615b;margin:20px 0}
+summary{cursor:pointer;font-weight:bold}li{padding:.18em 0}
+article{display:grid;grid-template-columns:30% minmax(0,1fr);gap:28px;border-top:1px solid #becbc2;padding:24px 0;margin-top:12px}
+article img{width:100%;box-shadow:0 3px 12px #152e3020}
+h3{font-size:1.44em}article p,article label,.held{font-size:15px}article strong,.folio{color:#984328}
+label{display:block;margin:8px 0}select,input,textarea,button{font:inherit;padding:8px;border-radius:3px;background:white;border:1px solid #577571;color:#193d36}
+textarea,input{width:100%;display:block}input[type=checkbox]{width:auto;display:inline}input[type=file]{font-size:14px}select{margin-left:12px}button{background:#163f3c;color:white;cursor:pointer}
+button:hover{background:#22615d}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #c35b28;outline-offset:3px}
+#dock{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f5eedc;padding:12px;font-size:15px;border-bottom:1px solid #c4c1aa}
+#dock input{width:82px;display:inline}#state{font-size:14px}#reader{max-width:830px;margin:auto}
+#reader section{scroll-margin-top:105px;font:21px/1.58 Georgia,serif;padding:38px 6%}
+#reader h2{font-size:1.5em}#reader h3{font-size:1.22em}.figure{display:block;color:#385751;font-style:italic;padding:16px;border:1px solid #acc4bb}
+table{border-collapse:collapse;text-align:left;font-size:17px}th,td{vertical-align:top;padding:7px;border:1px solid #acbab4}th{background:#e8f0eb}.scroll{overflow:auto}
+@media(max-width:640px){.panel{padding:18px}article{grid-template-columns:1fr}article img{max-width:270px}#reader section{font-size:18px;scroll-margin-top:175px}main{padding:8px}#dock{gap:6px}}
+</style>
+<header><b>Kernfinch &nbsp; / &nbsp; Reading proof</b><h1>%%title%%</h1>
+<p>%%pages%% pages &nbsp; · &nbsp; %%links%% links</p><nav><a href="#reader">Read the proof</a><a href="#art">Check pictures</a><a href="#intent">Check space</a></nav></header>
+<main>
+<div class="panel"><h2>Reading order</h2>
+<p>The reading copy follows the PDF tag tree. Use your screen reader to check the heading outline, link names, table cells and transitions between pages. Confirm the results in the PDF itself before approval.</p><ul>%%findings%%</ul>
+<details id="intent"><summary>Page purpose and open space</summary><ul>%%intent%%</ul></details></div>
+<div class="panel" id="art"><h2>Illustrations</h2>
+<p>Confirm the subject and the passage. Check resolution at the final size. Choose keep to update a description or replace to select a local image. Approve each change individually. A move or omission stays a proposal. Export notes before closing. Keep the chosen files together for the next build. The manuscript and proof stay unchanged.</p>
+<button id="save">Export review notes</button> <span role="status" id="saved"></span>%%art%%</div>
+<div id="dock"><label>Page <input id="page" type="number" min="1" max="%%pages%%" value="1"></label>
+<button id="go">Go</button><button id="listen">Read aloud</button><button id="stop">Stop</button><a href="#art">Art</a>
+<span id="state" role="status"></span></div>
+<div id="reader">%%sequence%%</div>
+</main>
+<script>
+const form=%%answers%%, $=id=>document.getElementById(id), speaker=window.speechSynthesis;
+function follow(){
+ const n=location.hash.slice(6);
+ if(location.hash.startsWith('#page-')&&$(location.hash.slice(1))){$('page').value=n;$(location.hash.slice(1)).focus()}
+ if(location.hash==='#intent')$('intent').open=true
+}
+window.addEventListener('hashchange',follow);follow()
+function jump(){const p=$('page');if(!p.value||!p.reportValidity())return;const el=$('page-'+p.value);if(!el)return;location.hash=el.id;el.focus();el.scrollIntoView();return el}
+$('page').onkeydown=e=>{if(e.key==='Enter')jump()}
+$('go').onclick=jump
+for(const a of document.querySelectorAll('article[data-index]')){
+ const approve=a.querySelector('[type=checkbox]'),file=a.querySelector('[type=file]')
+ const prior=form.notes[a.dataset.index]||{}
+ a.dataset.filename=prior.replacement||'';a.dataset.sha=prior.sha256||''
+ a.addEventListener('input',e=>{if(e.target!==approve)approve.checked=false})
+ file.onchange=()=>{a.dataset.filename='';a.dataset.sha='';a.querySelector('.filename').textContent=file.files[0]?.name||''}
+}
+$('save').onclick=async()=>{
+ const save=$('save')
+ save.disabled=true
+ try{
+ for(const a of document.querySelectorAll('article[data-index]')){
+  const image=a.querySelector('[type=file]').files[0]
+  if(image){
+    const hash=await crypto.subtle.digest('SHA-256',await image.arrayBuffer())
+    if(a.querySelector('[type=file]').files[0]!==image)throw Error('Image changed. Export again.')
+    a.dataset.filename=image.name
+    a.dataset.sha=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+  }
+  if(a.querySelector('[type=checkbox]').checked){
+   const decision=a.querySelector('select').value
+   if(!['keep','replace'].includes(decision)||!a.querySelector('textarea').value.trim()||(decision==='replace'&&!a.dataset.sha)){
+    a.querySelector('select').focus()
+    throw Error('Approvals need keep or replace, a description and any replacement file.')
+   }
+  }
+ }
+ document.querySelectorAll('[data-index]').forEach(a=>{
+ const field=s=>a.querySelector(s).value;
+ form.notes[a.dataset.index]={decision:field('select'),alt:field('textarea'),comment:field('input'),approved:a.querySelector('[type=checkbox]').checked,replacement:a.dataset.filename,sha256:a.dataset.sha}
+ })
+ const url=URL.createObjectURL(new Blob([JSON.stringify(form,null,2)],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='review-'+form.proof.slice(0,12)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ $('saved').textContent='Export prepared for this proof.'
+ }catch(e){$('saved').textContent=e.message}finally{save.disabled=false}
+}
+let serial=0;
+function stop(){serial++;if(speaker)speaker.cancel();$('state').textContent=''}
+$('stop').onclick=stop;
+if(speaker)speaker.getVoices()
+$('listen').onclick=()=>{
+ stop();const current=serial, target=jump();if(!target)return;
+ const voice=speaker&&speaker.getVoices().find(v=>v.localService&&v.lang.split(/[-_]/)[0]===document.documentElement.lang.split(/[-_]/)[0])
+ if(!voice){$('state').textContent='No matching local voice. Use your screen reader.';return}
+ const parts=target.innerText.match(/[\s\S]{1,170}(?:\s|$)|[\s\S]{1,170}/g)||[]
+ function next(){if(serial!==current)return;if(!parts.length){$('state').textContent='Finished';return}
+ const text=new SpeechSynthesisUtterance(parts.shift());text.voice=voice;text.lang=voice.lang;text.onend=next
+ text.onerror=()=>{if(serial===current)$('state').textContent='Voice unavailable'}
+ speaker.speak(text)}
+ $('state').textContent='Reading page '+$('page').value;next()
+}
+</script></html>

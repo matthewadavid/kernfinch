@@ -1,0 +1,206 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "treatment": {
+      "default": "classic",
+      "enum": [
+        "classic",
+        "arch",
+        "atlas",
+        "panorama",
+        "poster",
+        "celestial",
+        "rosette"
+      ],
+      "title": "Treatment",
+      "type": "string"
+    },
+    "title_scale": {
+      "default": 1,
+      "maximum": 1.5,
+      "minimum": 0.55,
+      "title": "Title Scale",
+      "type": "number"
+    },
+    "uppercase": {
+      "default": false,
+      "title": "Uppercase",
+      "type": "boolean"
+    },
+    "kicker": {
+      "default": "",
+      "maxLength": 72,
+      "pattern": "^[^\\x00-\\x1f]*$",
+      "title": "Kicker",
+      "type": "string"
+    },
+    "focus_x": {
+      "default": 0.5,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Focus X",
+      "type": "number"
+    },
+    "focus_y": {
+      "default": 0.5,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Focus Y",
+      "type": "number"
+    },
+    "petals": {
+      "default": 14,
+      "maximum": 36,
+      "minimum": 6,
+      "title": "Petals",
+      "type": "integer"
+    },
+    "profiles": {
+      "items": {
+        "enum": [
+          "bookvault",
+          "kdp",
+          "ingram"
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Profiles",
+      "type": "array"
+    },
+    "artwork": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9_-]{1,140}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Artwork"
+    },
+    "motif": {
+      "default": "plate",
+      "enum": [
+        "plate",
+        "orbit",
+        "type",
+        "drawing",
+        "lantern",
+        "ship",
+        "bridge",
+        "tide",
+        "snow",
+        "forest",
+        "mountain",
+        "city",
+        "tower",
+        "moon",
+        "compass",
+        "maze",
+        "door",
+        "flame",
+        "bird",
+        "key",
+        "crown",
+        "sword",
+        "eye",
+        "clock",
+        "house",
+        "tree",
+        "flower",
+        "skull",
+        "mask",
+        "bottle",
+        "bell",
+        "book",
+        "rosette",
+        "fan",
+        "tiles"
+      ],
+      "title": "Motif",
+      "type": "string"
+    },
+    "spine_mm": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spine Mm"
+    },
+    "case_spine_mm": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 110,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Case Spine Mm"
+    },
+    "caliper_mm": {
+      "default": 0.1,
+      "maximum": 0.3,
+      "minimum": 0.04,
+      "title": "Caliper Mm",
+      "type": "number"
+    },
+    "hinge_mm": {
+      "default": 7,
+      "maximum": 22,
+      "minimum": 0,
+      "title": "Hinge Mm",
+      "type": "number"
+    },
+    "overhang_mm": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Overhang Mm",
+      "type": "number"
+    },
+    "turn_in_mm": {
+      "default": 17,
+      "maximum": 40,
+      "minimum": 8,
+      "title": "Turn In Mm",
+      "type": "number"
+    },
+    "flap_mm": {
+      "default": 80,
+      "maximum": 125,
+      "minimum": 35,
+      "title": "Flap Mm",
+      "type": "number"
+    },
+    "bleed_mm": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 0,
+      "title": "Bleed Mm",
+      "type": "number"
+    },
+    "blurb": {
+      "default": "",
+      "maxLength": 600,
+      "pattern": "^[^\\x00-\\x1f]*$",
+      "title": "Blurb",
+      "type": "string"
+    }
+  },
+  "title": "Binding",
+  "type": "object"
+}

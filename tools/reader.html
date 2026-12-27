@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernfinch 3.7 · Project reader</title>
+<link rel="icon" type="image/png" href="brand/kernfinch-icon.png">
+<style>
+@font-face{font-family:Display;src:url("src/kernfinch/fonts/DMSerifDisplay-Regular.ttf")}
+@font-face{font-family:Display;src:url("src/kernfinch/fonts/DMSerifDisplay-Italic.ttf");font-style:italic}
+@font-face{font-family:Text;src:url("src/kernfinch/fonts/Spectral-Regular.ttf")}
+@font-face{font-family:Mono;src:url("src/kernfinch/fonts/IBMPlexMono-Medium.ttf")}
+:root{--ink:#0a2b36;--paper:#faf9f5;--red:#ae351c;--rule:#bdc8c4;--mono:Mono,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);margin:0;font:18px/1.5 Text,Georgia,serif}
+header,main,footer{width:min(1180px,91%);margin:auto}
+header,footer,nav,.controls,.filters,.links{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:16px 0}
+header{border-bottom:1.5px solid var(--ink)}
+footer{border-top:1px solid var(--rule);margin-top:38px}
+a{color:var(--red);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+nav,button,.links,input,select,td,th{font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+nav a,.brand{color:inherit;text-decoration:none}
+nav a[aria-current],nav a:hover{box-shadow:0 2px 0 var(--red);color:var(--red)}
+.brand img{display:block;width:216px;max-width:100%;height:auto}
+h1 i{color:var(--red)}
+h1,h2,h3{font:normal 2em/1.1 Display,Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5vw,66px);max-width:22ch;margin:32px 0 24px}
+h2{font-size:32px;margin:1.5em 0 .5em}
+h3{font-size:25px}
+#proof{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-top:38px}
+#proof h1{font-size:clamp(54px,6vw,83px);line-height:1.02;margin:22px 0;letter-spacing:-.035em}
+#proof p{font-size:21px;max-width:44ch}
+.eyebrow,footer,figcaption,#count{font:12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{color:var(--red)}
+figure{margin:0;display:flex;flex-direction:column;align-items:center}
+#sheet{width:min(100%,52vh,465px);position:relative;box-shadow:0 5px 18px #112d3617,0 0 0 1px #182c3910}
+#sheet img{width:100%;display:block}
+.box{position:absolute;outline:1px solid #d03c79;box-shadow:inset 0 0 0 1px #fff8;background:#eb337628}
+.controls{margin-top:22px;gap:14px;justify-content:center}
+button,.primary,select,input{color:inherit;background:transparent;border:1px solid var(--rule);border-radius:3px;padding:8px 13px}
+button,.primary{cursor:pointer}
+button:hover,button[aria-pressed=true],.primary{background:var(--ink);color:white}
+.primary{text-decoration:none;padding:12px 18px}
+.primary:hover{color:white;background:var(--red)}
+.links{gap:18px;margin:30px 0 38px}
+dl{padding:0;margin:0;max-width:500px;font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+dl div{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding:12px 0}
+dd{font-family:var(--mono);font-size:13px;margin:0}
+article{padding:16px 0 20px;overflow-wrap:anywhere}
+article p,article li{max-width:82ch}
+article li{margin:.8em 0}
+article>h1+p{color:#425b60;font-size:16px}
+table{border-collapse:collapse;width:100%;margin-top:18px;text-align:left}
+th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-weight:600}
+th{font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.scroll{overflow:auto}
+code,pre{font:14px/1.6 var(--mono);background:#eaf0ed}
+pre{padding:18px;overflow:auto}
+#map{padding:20px 0}
+input{width:min(400px,100%)}
+#map td:first-child{width:26%}
+.filters{gap:12px}
+@media(max-width:840px){nav{gap:15px;font-size:14px}header{gap:15px}#proof{grid-template-columns:1fr;gap:35px}#proof p{font-size:19px}#sheet{width:min(100%,435px)}dl{max-width:none}.links{margin:25px 0}table{min-width:720px}.controls{gap:8px}button{padding:8px}.filters select{max-width:100%}footer{font-size:10px}}
+</style>
+<header>
+<a class="brand" href="#proof"><img src="brand/kernfinch-logo.svg" width="216" height="48" alt="Kernfinch"></a>
+<nav aria-label="Project">
+<a href="#proof">Proof</a><a href="#release37">3.7</a><a href="#release361">3.6.1</a><a href="#release36">3.6</a><a href="#release35">3.5</a><a href="#release345">3.4.5</a><a href="#release344">3.4.4</a><a href="#release343">3.4.3</a><a href="#release342">3.4.2</a><a href="#release341">3.4.1</a><a href="#release34">3.4</a><a href="#release33">3.3</a><a href="#release32">3.2</a><a href="#release31">3.1</a><a href="#release30">3.0</a><a href="#release29">2.9</a><a href="#release28">2.8</a><a href="#release27">2.7</a><a href="#release26">2.6</a><a href="#release25">2.5</a><a href="#release24">2.4</a><a href="#release23">2.3</a><a href="#release22">2.2</a><a href="#release21">2.1</a><a href="#release20">2.0</a><a href="#release19">1.9</a><a href="#release18">1.8</a><a href="#release17">1.7</a><a href="#release161">1.6.1</a><a href="#release16">1.6</a><a href="#release15">1.5</a><a href="#release141">1.4.1</a><a href="#interchange">Word &amp; IDML</a><a href="#release14">1.4</a><a href="#release13">1.3</a><a href="#release12">1.2</a><a href="#kernfinch">1.1</a><a href="#release">Designer</a><a href="#identity">Identity</a><a href="#styles">Styles</a><a href="#design">Design</a><a href="#refinement">Review</a><a href="#direction">Editor</a><a href="#quality">Composition</a><a href="#native">Native books</a><a href="#production">JSON books</a><a href="#research">Research</a><a href="#draft">First plan</a><a href="#audit">Audit</a><a href="#plan">Revised plan</a><a href="#map">Feature map</a><a href="#build">Build notes</a>
+</nav></header>
+<main>
+<section id="proof">
+<div>
+<div class="eyebrow">Intelligent layout &nbsp; / &nbsp; v3.7</div>
+<h1>Page design<br>for <i>AI agents.</i></h1>
+<p>Kernfinch turns an editable manuscript into measured pages. An agent can inspect a line break, try a change, and check the resulting PDF without opening a design app.</p>
+<div class="links"><a class="primary" href="#release37">What’s new in 3.7</a><a href="output/pdf/soundings/proof.pdf">Soundings ↗</a></div>
+<dl>
+<div><dt>Specimen</dt><dd>Soundings · 4 pages</dd></div>
+<div><dt>Story coverage</dt><dd>353 of 353 words</dd></div>
+<div><dt>Proof checks</dt><dd>0 errors · 0 warnings</dd></div>
+<div><dt>Agent interfaces</dt><dd>CLI + MCP</dd></div>
+</dl>
+</div>
+<figure><div id="sheet"><img width="747" style="height:auto" src="output/pdf/soundings/page-01.png" id="preview" alt="Soundings cover"></div>
+<div class="controls"><button id="prev" aria-label="Previous page">←</button><figcaption id="caption" aria-live="polite">01 / 04</figcaption><button id="next" aria-label="Next page">→</button><button id="frames" aria-pressed="false">Show frames</button></div>
+</figure>
+</section>
+<!--CHAPTERS-->
+<section id="map" hidden>
+<h1>Feature map</h1>
+<p>Search 608 Adobe help topics by task, capability or section. Each row shows the proposed treatment and a representative test for the feature family. The letters refer to maturity gates in the <a href="#plan">revised plan</a>. They describe future scope. <a href="docs/feature-map.csv">Download CSV</a></p>
+<div class="filters">
+<input id="query" type="search" placeholder="Try footnotes, flex layout or preflight" aria-label="Search topics">
+<select id="gate" aria-label="Delivery gate"><option value="">All gates</option><option value="B">B · Page design</option><option value="C">C · Books</option><option value="D">D · Print</option><option value="E">E · Digital</option><option value="F">F · Studio</option></select>
+<select id="group" aria-label="Adobe guide section"><option value="">All sections</option></select>
+<span id="count" aria-live="polite"></span></div>
+<div class="scroll"><table><thead><tr><th>Adobe topic ↗</th><th>Gate</th><th>Treatment</th><th>Kernfinch capability</th><th>Family test</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<footer><span>Kernfinch / 3.7</span><span>Local project reader &nbsp; · &nbsp; RGB proof</span></footer>
+<script>
+const $=id=>document.getElementById(id), boxes=/*BOXES*/, guide=/*GUIDE*/;
+let current=0,show=false;
+function display(step){
+ current=(current+step+4)%4;
+ $('preview').src='output/pdf/soundings/page-0'+(current+1)+'.png';
+ $('preview').alt=['Soundings cover','A road under the sea, first page','The crossing, illustrated continuation','Fictional tide chart'][current];
+ $('caption').textContent='0'+(current+1)+' / 04';
+ document.querySelectorAll('.box').forEach(b=>b.remove());
+ if(show)for(const [name,x,y,w,h] of boxes[current]){
+  const b=document.createElement('div');b.className='box';b.title=name;
+  Object.assign(b.style,{left:(x+9)*100/498+'%',top:(y+9)*100/678+'%',width:w*100/498+'%',height:h*100/678+'%'});
+  $('sheet').appendChild(b);
+ }
+}
+$('prev').onclick=()=>display(-1);$('next').onclick=()=>display(1);
+$('frames').onclick=()=>{show=!show;$('frames').setAttribute('aria-pressed',show);$('frames').textContent=show?'Hide frames':'Show frames';display(0)};
+window.addEventListener('keydown',e=>{if(!$('proof').hidden && ['ArrowLeft','ArrowRight'].includes(e.key))display(e.key==='ArrowRight'?1:-1)});
+function label(s){return s.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase())}
+for(const g of [...new Set(guide.map(r=>r.guide_section))].sort())$('group').add(new Option(label(g),g));
+function filter(){
+ const search=$('query').value.toLowerCase().trim().split(/\s+/),section=$('group').value,g=$('gate').value;
+ const frag=document.createDocumentFragment();let n=0;
+ for(const r of guide){
+  const text=Object.values(r).join(' ').toLowerCase().replaceAll('-',' ');
+  if((section&&r.guide_section!==section)||(g&&r.full_family_gate!==g)||!search.every(w=>text.includes(w)))continue;
+  const row=document.createElement('tr'),a=document.createElement('a');a.href=r.source;a.textContent=label(r.topic_slug);a.rel='noopener';a.target='_blank';row.insertCell().append(a);
+  for(const key of ['full_family_gate','treatment','proposed_capability','representative_family_test'])row.insertCell().textContent=r[key];
+  frag.append(row);n++;
+ }
+ $('rows').replaceChildren(frag);$('count').textContent=n+' topics';
+}
+for(const key of ['query','group','gate'])$(key).addEventListener('input',filter);
+function route(){
+ const pages=[...document.querySelectorAll('main > *')];
+ const key=pages.some(p=>p.id===location.hash.slice(1))?location.hash.slice(1):'proof';
+ for(const el of pages)el.hidden=el.id!==key;
+ for(const el of document.querySelectorAll('nav a')){
+  if(el.hash==='#'+key)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
+ }
+ if(key==='map')filter();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</html>
