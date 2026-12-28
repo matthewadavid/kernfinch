@@ -799,6 +799,10 @@ def anchored(line, key):
     return f"{line.removesuffix(end)} {{#{key}}}{end}"
 
 
+# A lone ">" is the empty line between two paragraphs of a quotation.
+EMPTY = ("", ">")
+
+
 def read_blocks(text, name):
     # A numbered item below this comment starts a new list with its own number.
     fresh = {n for n, v in enumerate(text.splitlines(), 1) if NEW_LIST.fullmatch(v)}
@@ -809,7 +813,7 @@ def read_blocks(text, name):
     while n < len(lines):
         line = lines[n].strip()
         n += 1
-        if not line:
+        if line in EMPTY:
             continue
         src = f"{name}:{n}"
         if line.startswith(":::"):
@@ -836,7 +840,7 @@ def read_blocks(text, name):
             while n < len(lines) and lines[n].strip() != ":::":
                 n += 1
             require(n < len(lines), "directive", "Unclosed directive", source=src)
-            body = [v.strip() for v in lines[start:n] if v.strip()]
+            body = [v.strip() for v in lines[start:n] if v.strip() not in EMPTY]
             if kind == "tabs":
                 # Keep a leading tab: it leaves the first field empty.
                 body = [v.rstrip() for v in lines[start:n] if v.strip()]

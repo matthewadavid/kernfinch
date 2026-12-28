@@ -10,6 +10,7 @@ The newest release is first. Each guide says what to look at before you update.
 - **Samples** have new pictures, and a page that shows [one text in many sizes and styles](formats/README.md).
 - **Fixed:** a dollar sign in bold type stopped a book in *Greenhouse* and in other designs that use the typefaces Alegreya or Outfit.
 - **Fixed:** after the one-line install on a new computer, a new terminal did not find the command `kernfinch`.
+- **Fixed:** in a book folder, the empty line between two paragraphs of a quotation (`>`) printed as a ">" of its own, in the text and in boxes.
 
 ## New in 3.7
 
