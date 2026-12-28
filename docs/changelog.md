@@ -9,6 +9,7 @@ The newest release is first. Each guide says what to look at before you update.
 - **Covers with a picture** keep more of it: the shade under the title is lighter, and a picture with a light head and a dark foot gets words in both colors.
 - **Samples** have new pictures, and a page that shows [one text in many sizes and styles](formats/README.md).
 - **Fixed:** a dollar sign in bold type stopped a book in *Greenhouse* and in other designs that use the typefaces Alegreya or Outfit.
+- **Fixed:** after the one-line install on a new computer, a new terminal did not find the command `kernfinch`.
 
 ## New in 3.7
 

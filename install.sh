@@ -6,6 +6,7 @@
 set -eu
 source=${KERNFINCH_SOURCE:-https://github.com/matthewadavid/kernfinch/archive/refs/heads/main.zip}
 
+before=$PATH
 PATH="$HOME/.local/bin:$PATH"
 export PATH
 if ! command -v uv >/dev/null 2>&1; then
@@ -14,7 +15,9 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 uv tool install --force --python 3.13 "kernfinch @ $source"
-uv tool update-shell >/dev/null 2>&1 || true
+# uv looks at PATH to decide whether new terminals need the folder, so show it the PATH from before.
+uv=$(command -v uv)
+PATH="$before" "$uv" tool update-shell >/dev/null 2>&1 || true
 
 echo
 kernfinch
